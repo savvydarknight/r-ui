@@ -8,7 +8,7 @@ interface StatusBadgeProps {
 
 export default function StatusBadge({ status, days, size = 'sm' }: StatusBadgeProps) {
   const label = STATUS_LABELS[status] ?? status
-  const cls = STATUS_BG[status] ?? 'bg-gray-500/10 text-gray-400 border-gray-500/20'
+  const cls = STATUS_BG[status] ?? 'bg-gray-500/10 text-gray-400'
   const px = size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
 
   return (
