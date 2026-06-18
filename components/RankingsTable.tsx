@@ -135,7 +135,7 @@ export default function RankingsTable({ rows, countries }: Props) {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-2">
-        <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-[#7d8590]">
+        <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-[#7d8590] justify-end">
           <span className="text-[#3fb950]">VF</span>
           <span className="text-[#d29922]">VOA</span>
           <span className="text-[#a371f7]">eVisa</span>
