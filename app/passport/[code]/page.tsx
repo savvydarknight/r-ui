@@ -14,7 +14,7 @@ import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
 
 interface Props {
-  params: { code: string }
+  params: Promise<{ code: string }>
 }
 
 export async function generateStaticParams() {
@@ -23,15 +23,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { code } = await params
   const [countries, rankings, visaFreeCounts] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchVisaFreeCounts(),
   ])
-  const name = countries[params.code]
+  const name = countries[code]
   if (!name) return {}
-  const rank = rankings.find((r) => r.passport === params.code)
-  const vf = visaFreeCounts[params.code] ?? 0
+  const rank = rankings.find((r) => r.passport === code)
+  const vf = visaFreeCounts[code] ?? 0
   return {
     title: `${name} Passport — Rank #${rank?.rank ?? '?'} | Passport Index`,
     description: `${name} passport holders can visit ${vf} countries visa-free. Rank #${rank?.rank ?? '?'}, mobility score ${rank?.score ?? '?'}.`,
@@ -39,24 +40,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PassportDetailPage({ params }: Props) {
+  const { code } = await params
   const [countries, rankings, scores, visaFreeCounts, routes] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
     fetchVisaFreeCounts(),
-    getPassportRoutes(params.code),
+    getPassportRoutes(code),
   ])
 
-  const name = countries[params.code]
+  const name = countries[code]
   if (!name) notFound()
 
-  const rankEntry = rankings.find((r) => r.passport === params.code)
+  const rankEntry = rankings.find((r) => r.passport === code)
   const rank = rankEntry?.rank ?? 0
-  const score = scores[params.code] ?? 0
+  const score = scores[code] ?? 0
   const counts = countRoutesByStatus(routes)
 
   // Nearby passports
-  const nearby = rankings.filter((r) => Math.abs(r.rank - rank) <= 3 && r.passport !== params.code)
+  const nearby = rankings.filter((r) => Math.abs(r.rank - rank) <= 3 && r.passport !== code)
 
   const STAT_CARDS = [
     { key: 'vf', label: 'Visa Free', color: '#3fb950' },
@@ -71,7 +73,7 @@ export default async function PassportDetailPage({ params }: Props) {
       {/* Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end gap-6">
         <div className="flex items-center gap-4 flex-1">
-          <FlagImg code={params.code} size={48} className="rounded" />
+          <FlagImg code={code} size={48} className="rounded" />
           <div>
             <h1 className="text-3xl font-bold text-[#e6edf3]">{name}</h1>
             <div className="flex items-center gap-3 mt-1 text-sm text-[#7d8590]">
@@ -82,7 +84,7 @@ export default async function PassportDetailPage({ params }: Props) {
           </div>
         </div>
         <Link
-          href={`/compare?a=${params.code}&b=US`}
+          href={`/compare?a=${code}&b=US`}
           className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl text-sm text-[#7d8590] hover:text-[#e6edf3] hover:border-[#2f81f7]/50 transition-colors"
         >
           Compare with another passport
@@ -122,7 +124,7 @@ export default async function PassportDetailPage({ params }: Props) {
                   key={r.passport}
                   href={`/passport/${r.passport}`}
                   className={`flex-shrink-0 flex items-center gap-2 px-4 py-2.5 border rounded-xl text-sm transition-colors ${
-                    r.passport === params.code
+                    r.passport === code
                       ? 'bg-[#2f81f7]/10 border-[#2f81f7]/40 text-[#2f81f7]'
                       : 'bg-[#161b22] border-[#30363d] text-[#7d8590] hover:text-[#e6edf3]'
                   }`}
