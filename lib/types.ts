@@ -1,0 +1,39 @@
+export interface PassportOption {
+  code: string
+  name: string
+}
+
+export interface RankEntry {
+  rank: number
+  passport: string
+  score: number
+}
+
+export interface Route {
+  passport: string
+  destination: string
+  status: 'vf' | 'vo' | 'ev' | 'et' | 'vr'
+  days: string
+}
+
+export interface PassportData {
+  code: string
+  name: string
+  rank: number
+  score: number
+  visaFreeCount: number
+  routes: Route[]
+}
+
+export type CountryMap = Record<string, string>
+export type ScoresMap = Record<string, number>
+export type VisaFreeCountsMap = Record<string, number>
+export type Matrix = Record<string, Record<string, string[]>>
+
+export interface StatusCounts {
+  vf: number
+  vo: number
+  ev: number
+  et: number
+  vr: number
+}
