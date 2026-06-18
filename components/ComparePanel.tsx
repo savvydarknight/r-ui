@@ -81,9 +81,9 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
     <div className="space-y-8">
       {/* Selectors */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-        <PassportSelect options={options} value={codeA} onChange={handleA} className="flex-1" />
+        <PassportSelect excludeCode={codeB} options={options} value={codeA} onChange={handleA} className="flex-1" />
         <span className="text-center text-[#7d8590] font-medium">vs</span>
-        <PassportSelect options={options} value={codeB} onChange={handleB} className="flex-1" />
+        <PassportSelect excludeCode={codeA} options={options} value={codeB} onChange={handleB} className="flex-1" />
         <button
           onClick={share}
           className="px-4 py-3 bg-[#21262d] border border-[#30363d] text-[#7d8590] rounded-xl text-sm hover:text-[#e6edf3] transition-colors"
