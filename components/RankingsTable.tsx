@@ -134,7 +134,7 @@ export default function RankingsTable({ rows, countries }: Props) {
       </div>
 
       {/* Mobile cards */}
-      <div className="md:hidden space-y-2">
+      <div className="md:hidden">
         <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-[#7d8590] justify-end">
           <span className="text-[#3fb950]">VF</span>
           <span className="text-[#d29922]">VOA</span>
@@ -146,7 +146,7 @@ export default function RankingsTable({ rows, countries }: Props) {
           <Link
             key={row.passport}
             href={`/passport/${row.passport}`}
-            className="flex items-center gap-3 p-4 bg-[#161b22] border border-[#30363d] rounded-xl hover:border-[#2f81f7]/50 transition-colors"
+            className="flex items-center gap-3 p-4 border-b border-[#30363d] transition-colors"
           >
             <span className="font-mono text-xs text-[#7d8590] w-8 shrink-0">#{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
