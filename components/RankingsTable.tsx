@@ -18,7 +18,7 @@ interface Props {
 
 type SortKey = 'rank' | 'score' | 'vf' | 'vo' | 'ev' | 'et' | 'vr'
 
-const REGION_FILTERS = ['All', 'Top 10', 'Top 50', ...CONTINENTS]
+const REGION_FILTERS = ['All', 'Top 10', ...CONTINENTS]
 
 export default function RankingsTable({ rows, countries }: Props) {
   const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: 'rank', asc: true })
@@ -77,7 +77,7 @@ export default function RankingsTable({ rows, countries }: Props) {
         />
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide">
         {REGION_FILTERS.map((f) => (
           <button
             key={f}
@@ -142,11 +142,12 @@ export default function RankingsTable({ rows, countries }: Props) {
           <span className="text-[#58a6ff]">ETA</span>
           <span className="text-[#f85149]">Req</span>
         </div>
+        <div className="border-t border-[#30363d]">
         {filtered.map((row) => (
           <Link
             key={row.passport}
             href={`/passport/${row.passport}`}
-            className="flex items-center gap-3 p-4 border-b border-[#30363d] first:border-t last:border-b-0 transition-colors"
+            className="flex items-center gap-3 p-4 border-b border-[#30363d] last:border-b-0 transition-colors"
           >
             <span className="font-mono text-xs text-[#7d8590] w-8 shrink-0">#{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
@@ -163,6 +164,7 @@ export default function RankingsTable({ rows, countries }: Props) {
             </div>
           </Link>
         ))}
+        </div>
       </div>
     </div>
   )
