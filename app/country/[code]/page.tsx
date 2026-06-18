@@ -6,7 +6,7 @@ import FlagImg from '@/components/FlagImg'
 import DestinationList from '@/components/DestinationList'
 
 interface Props {
-  params: { code: string }
+  params: Promise<{ code: string }>
 }
 
 export async function generateStaticParams() {
@@ -15,8 +15,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { code } = await params
   const countries = await fetchCountries()
-  const name = countries[params.code]
+  const name = countries[code]
   if (!name) return {}
   return {
     title: `${name} — Destination Access | Passport Index`,
@@ -25,12 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CountryDetailPage({ params }: Props) {
+  const { code } = await params
   const [countries, routes] = await Promise.all([
     fetchCountries(),
-    getCountryInboundRoutes(params.code),
+    getCountryInboundRoutes(code),
   ])
 
-  const name = countries[params.code]
+  const name = countries[code]
   if (!name) notFound()
 
   const counts = countRoutesByStatus(routes)
@@ -47,7 +49,7 @@ export default async function CountryDetailPage({ params }: Props) {
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10">
       {/* Hero */}
       <section className="flex items-center gap-4">
-        <FlagImg code={params.code} size={48} className="rounded" />
+        <FlagImg code={code} size={48} className="rounded" />
         <div>
           <h1 className="text-3xl font-bold text-[#e6edf3]">{name}</h1>
           <p className="text-sm text-[#7d8590] mt-1">
