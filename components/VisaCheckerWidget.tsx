@@ -34,6 +34,7 @@ export default function VisaCheckerWidget({ options, matrix }: VisaCheckerWidget
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <PassportSelect
+          excludeCode={destCode}
           options={options}
           value={passportCode}
           onChange={setPassportCode}
@@ -44,6 +45,7 @@ export default function VisaCheckerWidget({ options, matrix }: VisaCheckerWidget
           <ArrowIcon />
         </div>
         <PassportSelect
+          excludeCode={passportCode}
           options={options}
           value={destCode}
           onChange={setDestCode}
