@@ -25,6 +25,8 @@ const TABS = [
 export default function DestinationList({ routes, countries, mode }: Props) {
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
+  const [shown, setShown] = useState(50)
+  const PAGE = 50
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: routes.length, vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
@@ -33,6 +35,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   }, [routes])
 
   const filtered = useMemo(() => {
+    setShown(50)
     let result = tab === 'all' ? routes : routes.filter((r) => r.status === tab)
     if (query) {
       const q = query.toLowerCase()
@@ -50,6 +53,8 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       return nameA.localeCompare(nameB)
     })
   }, [routes, tab, query, mode, countries])
+
+  const visible = filtered.slice(0, shown)
 
   return (
     <div className="space-y-4">
@@ -78,7 +83,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-        {filtered.map((route) => {
+        {visible.map((route) => {
           const code = mode === 'destination' ? route.destination : route.passport
           const name = countries[code] ?? code
           const href = mode === 'destination' ? `/country/${code}` : `/passport/${code}`
@@ -98,6 +103,15 @@ export default function DestinationList({ routes, countries, mode }: Props) {
           )
         })}
       </div>
+
+      {shown < filtered.length && (
+        <button
+          onClick={() => setShown((s) => s + PAGE)}
+          className="w-full py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl text-sm text-[#7d8590] hover:text-[#e6edf3] hover:border-[#2f81f7]/40 transition-colors"
+        >
+          Show more ({filtered.length - shown} remaining)
+        </button>
+      )}
 
       {filtered.length === 0 && (
         <p className="text-sm text-[#7d8590] py-8 text-center">No results</p>

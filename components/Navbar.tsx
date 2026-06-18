@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import PassportIndexLogo from './PassportIndexLogo'
+import ThemeToggle from './ThemeToggle'
 
 const NAV_LINKS = [
   { href: '/rankings', label: 'Rankings' },
@@ -29,6 +30,7 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
+          <ThemeToggle />
         </nav>
       </div>
     </header>

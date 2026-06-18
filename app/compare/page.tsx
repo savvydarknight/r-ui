@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { fetchCountries, fetchRankings, fetchScores, fetchVisaFreeCounts } from '@/lib/data'
+import { fetchCountries, fetchRankings, fetchScores, fetchVisaFreeCounts, fetchMatrix } from '@/lib/data'
 import ComparePanel from '@/components/ComparePanel'
 
 export const metadata: Metadata = {
@@ -9,11 +9,12 @@ export const metadata: Metadata = {
 }
 
 export default async function ComparePage() {
-  const [countries, rankings, scores, visaFreeCounts] = await Promise.all([
+  const [countries, rankings, scores, visaFreeCounts, matrix] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
     fetchVisaFreeCounts(),
+    fetchMatrix(),
   ])
 
   const options = Object.entries(countries)
@@ -34,6 +35,7 @@ export default async function ComparePage() {
           rankings={rankings}
           scores={scores}
           visaFreeCounts={visaFreeCounts}
+          matrix={matrix}
         />
       </Suspense>
     </div>

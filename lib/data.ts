@@ -27,26 +27,6 @@ export async function fetchMatrix(): Promise<Matrix> {
   return res.json()
 }
 
-export async function fetchMasterCSV(): Promise<Route[]> {
-  const res = await fetch(`${BASE}/data/master.csv`, { next: { revalidate: 86400 } })
-  const text = await res.text()
-  const lines = text.trim().split('\n')
-  const header = lines[0].split(',')
-  const passportIdx = header.indexOf('Passport')
-  const destIdx = header.indexOf('Destination')
-  const statusIdx = header.indexOf('Requirement')
-  const daysIdx = header.indexOf('Duration')
-
-  return lines.slice(1).map((line) => {
-    const cols = line.split(',')
-    return {
-      passport: cols[passportIdx]?.trim() ?? '',
-      destination: cols[destIdx]?.trim() ?? '',
-      status: (cols[statusIdx]?.trim() ?? 'vr') as Route['status'],
-      days: cols[daysIdx]?.trim() ?? '',
-    }
-  }).filter(r => r.passport && r.destination)
-}
 
 export async function getPassportOptions(): Promise<PassportOption[]> {
   const countries = await fetchCountries()

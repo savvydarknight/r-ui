@@ -1,11 +1,14 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import type { PassportOption, CountryMap, RankEntry } from '@/lib/types'
+import { countRoutesByStatus } from '@/lib/utils'
+import type { Route } from '@/lib/types'
 import PassportSelect from './PassportSelect'
 import FlagImg from './FlagImg'
-import StatusBadge from './StatusBadge'
+
+type Matrix = Record<string, Record<string, string[]>>
 
 interface Props {
   options: PassportOption[]
@@ -13,27 +16,15 @@ interface Props {
   rankings: RankEntry[]
   scores: Record<string, number>
   visaFreeCounts: Record<string, number>
+  matrix: Matrix
 }
 
-type Matrix = Record<string, Record<string, string[]>>
-
-export default function ComparePanel({ options, countries, rankings, scores, visaFreeCounts }: Props) {
+export default function ComparePanel({ options, countries, rankings, scores, visaFreeCounts, matrix }: Props) {
   const searchParams = useSearchParams()
   const router = useRouter()
 
   const [codeA, setCodeA] = useState(searchParams?.get('a') ?? 'KE')
   const [codeB, setCodeB] = useState(searchParams?.get('b') ?? 'US')
-  const [matrix, setMatrix] = useState<Matrix>({})
-  const [loading, setLoading] = useState(false)
-
-  useEffect(() => {
-    if (!codeA || !codeB) return
-    setLoading(true)
-    fetch('https://raw.githubusercontent.com/cictehro/passport-index/main/data/passport_matrix.json')
-      .then((r) => r.json())
-      .then((data) => { setMatrix(data); setLoading(false) })
-      .catch(() => setLoading(false))
-  }, [])
 
   function updateURL(a: string, b: string) {
     router.replace(`/compare?a=${a}&b=${b}`, { scroll: false })
@@ -44,28 +35,42 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
 
   const rankA = rankings.find((r) => r.passport === codeA)
   const rankB = rankings.find((r) => r.passport === codeB)
-  const scoreA = scores[codeA] ?? 0
-  const scoreB = scores[codeB] ?? 0
-  const vfA = visaFreeCounts[codeA] ?? 0
-  const vfB = visaFreeCounts[codeB] ?? 0
   const nameA = countries[codeA] ?? codeA
   const nameB = countries[codeB] ?? codeB
 
-  const destA = Object.keys(matrix[codeA] ?? {})
-  const destB = Object.keys(matrix[codeB] ?? {})
-  const vfDestA = destA.filter((d) => matrix[codeA]?.[d]?.[0] === 'vf')
-  const vfDestB = destB.filter((d) => matrix[codeB]?.[d]?.[0] === 'vf')
+  // Compute status counts from matrix for both passports
+  const routesA: Route[] = Object.entries(matrix[codeA] ?? {}).map(([dest, statuses]) => ({
+    passport: codeA, destination: dest,
+    status: (statuses[0] ?? 'vr') as Route['status'],
+    days: statuses[1] ?? '',
+  }))
+  const routesB: Route[] = Object.entries(matrix[codeB] ?? {}).map(([dest, statuses]) => ({
+    passport: codeB, destination: dest,
+    status: (statuses[0] ?? 'vr') as Route['status'],
+    days: statuses[1] ?? '',
+  }))
+  const countsA = countRoutesByStatus(routesA)
+  const countsB = countRoutesByStatus(routesB)
+
+  const statRows = [
+    { label: 'Rank', a: rankA?.rank ? `#${rankA.rank}` : '—', b: rankB?.rank ? `#${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
+    { label: 'Score', a: String(scores[codeA] ?? 0), b: String(scores[codeB] ?? 0), aVal: scores[codeA] ?? 0, bVal: scores[codeB] ?? 0, lowerBetter: false },
+    { label: 'Visa Free', a: String(countsA.vf), b: String(countsB.vf), aVal: countsA.vf, bVal: countsB.vf, lowerBetter: false },
+    { label: 'On Arrival', a: String(countsA.vo), b: String(countsB.vo), aVal: countsA.vo, bVal: countsB.vo, lowerBetter: false },
+    { label: 'eVisa', a: String(countsA.ev), b: String(countsB.ev), aVal: countsA.ev, bVal: countsB.ev, lowerBetter: false },
+    { label: 'ETA', a: String(countsA.et), b: String(countsB.et), aVal: countsA.et, bVal: countsB.et, lowerBetter: false },
+    { label: 'Visa Req\'d', a: String(countsA.vr), b: String(countsB.vr), aVal: countsA.vr, bVal: countsB.vr, lowerBetter: true },
+  ]
+
+  const vfDestA = routesA.filter((r) => r.status === 'vf').map((r) => r.destination)
+  const vfDestB = routesB.filter((r) => r.status === 'vf').map((r) => r.destination)
+  const allDests = new Set([...Object.keys(matrix[codeA] ?? {}), ...Object.keys(matrix[codeB] ?? {})])
 
   const bothVF = vfDestA.filter((d) => vfDestB.includes(d))
   const onlyA = vfDestA.filter((d) => !vfDestB.includes(d))
   const onlyB = vfDestB.filter((d) => !vfDestA.includes(d))
-  const neitherCount = Object.keys(countries).length - new Set([...vfDestA, ...vfDestB]).size
-
-  const statRows = [
-    { label: 'Rank', a: rankA?.rank ? `#${rankA.rank}` : '—', b: rankB?.rank ? `#${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
-    { label: 'Score', a: String(scoreA), b: String(scoreB), aVal: scoreA, bVal: scoreB, lowerBetter: false },
-    { label: 'Visa Free', a: String(vfA), b: String(vfB), aVal: vfA, bVal: vfB, lowerBetter: false },
-  ]
+  const vfSet = new Set([...vfDestA, ...vfDestB])
+  const neither = [...allDests].filter((d) => !vfSet.has(d))
 
   function share() {
     const url = `${window.location.origin}/compare?a=${codeA}&b=${codeB}`
@@ -104,7 +109,7 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
           const aWins = lowerBetter ? aVal < bVal : aVal > bVal
           const bWins = lowerBetter ? bVal < aVal : bVal > aVal
           return (
-            <div key={label} className="grid grid-cols-3 border-b border-[#30363d]/50">
+            <div key={label} className="grid grid-cols-3 border-b border-[#30363d]/50 last:border-0">
               <div className="px-4 py-3 text-sm text-[#7d8590]">{label}</div>
               <div className={`px-4 py-3 border-l border-[#30363d]/50 text-sm font-semibold ${aWins ? 'text-[#3fb950]' : 'text-[#e6edf3]'}`}>
                 {a}
@@ -117,38 +122,28 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
         })}
       </div>
 
-      {/* Visa-free breakdown */}
-      {!loading && matrix[codeA] && (
-        <div className="space-y-3">
-          <CompareSection
-            title={`Both get Visa Free`}
-            count={bothVF.length}
-            codes={bothVF}
-            countries={countries}
-          />
-          <CompareSection
-            title={`Only ${nameA} gets Visa Free`}
-            count={onlyA.length}
-            codes={onlyA}
-            countries={countries}
-          />
-          <CompareSection
-            title={`Only ${nameB} gets Visa Free`}
-            count={onlyB.length}
-            codes={onlyB}
-            countries={countries}
-          />
-        </div>
-      )}
-      {loading && (
-        <div className="text-sm text-[#7d8590] text-center py-8">Loading comparison data…</div>
-      )}
+      {/* Visa-free breakdown — 4 sections */}
+      <div className="space-y-3">
+        <CompareSection title="Both get Visa Free" count={bothVF.length} codes={bothVF} countries={countries} />
+        <CompareSection title={`Only ${nameA} gets Visa Free`} count={onlyA.length} codes={onlyA} countries={countries} />
+        <CompareSection title={`Only ${nameB} gets Visa Free`} count={onlyB.length} codes={onlyB} countries={countries} />
+        <CompareSection title="Neither gets Visa Free" count={neither.length} codes={neither} countries={countries} defaultOpen={false} />
+      </div>
     </div>
   )
 }
 
-function CompareSection({ title, count, codes, countries }: { title: string; count: number; codes: string[]; countries: CountryMap }) {
-  const [open, setOpen] = useState(true)
+// #5 — Show all toggle instead of hard cap
+function CompareSection({
+  title, count, codes, countries, defaultOpen = true
+}: {
+  title: string; count: number; codes: string[]; countries: CountryMap; defaultOpen?: boolean
+}) {
+  const [open, setOpen] = useState(defaultOpen)
+  const [showAll, setShowAll] = useState(false)
+  const CAP = 60
+  const visible = showAll ? codes : codes.slice(0, CAP)
+
   return (
     <div className="bg-[#161b22] border border-[#30363d] rounded-xl overflow-hidden">
       <button
@@ -163,19 +158,26 @@ function CompareSection({ title, count, codes, countries }: { title: string; cou
         </svg>
       </button>
       {open && (
-        <div className="px-5 pb-4 flex flex-wrap gap-2">
-          {codes.slice(0, 60).map((code) => (
-            <a
-              key={code}
-              href={`/country/${code}`}
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-[#21262d] border border-[#30363d] rounded-lg text-xs text-[#e6edf3] hover:border-[#2f81f7]/50 transition-colors"
+        <div className="px-5 pb-4 space-y-3">
+          <div className="flex flex-wrap gap-2">
+            {visible.map((code) => (
+              <a
+                key={code}
+                href={`/country/${code}`}
+                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#21262d] border border-[#30363d] rounded-lg text-xs text-[#e6edf3] hover:border-[#2f81f7]/50 transition-colors"
+              >
+                <FlagImg code={code} size={12} />
+                {countries[code] ?? code}
+              </a>
+            ))}
+          </div>
+          {codes.length > CAP && (
+            <button
+              onClick={() => setShowAll((s) => !s)}
+              className="text-xs text-[#7d8590] hover:text-[#2f81f7] transition-colors"
             >
-              <FlagImg code={code} size={12} />
-              {countries[code] ?? code}
-            </a>
-          ))}
-          {codes.length > 60 && (
-            <span className="px-2.5 py-1 text-xs text-[#7d8590]">+{codes.length - 60} more</span>
+              {showAll ? 'Show less' : `Show all ${codes.length}`}
+            </button>
           )}
         </div>
       )}

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import FlagImg from './FlagImg'
 import { STATUS_COLORS, getContinent, CONTINENTS } from '@/lib/utils'
 import type { RankEntry, CountryMap, StatusCounts } from '@/lib/types'
@@ -23,6 +24,7 @@ export default function RankingsTable({ rows, countries }: Props) {
   const [sort, setSort] = useState<{ key: SortKey; asc: boolean }>({ key: 'rank', asc: true })
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
+  const router = useRouter()
 
   const filtered = useMemo(() => {
     let result = rows
@@ -112,7 +114,7 @@ export default function RankingsTable({ rows, countries }: Props) {
               <tr
                 key={row.passport}
                 className="border-b border-[#30363d]/50 hover:bg-[#21262d] transition-colors cursor-pointer group"
-                onClick={() => { window.location.href = `/passport/${row.passport}` }}
+                onClick={() => router.push(`/passport/${row.passport}`)}
               >
                 <td className="px-4 py-3 font-mono text-[#7d8590] text-xs">{row.rank}</td>
                 <td className="px-4 py-3"><FlagImg code={row.passport} size={18} /></td>
@@ -133,6 +135,13 @@ export default function RankingsTable({ rows, countries }: Props) {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-2">
+        <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-[#7d8590]">
+          <span className="text-[#3fb950]">VF</span>
+          <span className="text-[#d29922]">VOA</span>
+          <span className="text-[#a371f7]">eVisa</span>
+          <span className="text-[#58a6ff]">ETA</span>
+          <span className="text-[#f85149]">Req</span>
+        </div>
         {filtered.map((row) => (
           <Link
             key={row.passport}
@@ -149,6 +158,8 @@ export default function RankingsTable({ rows, countries }: Props) {
               <span className="text-[#3fb950]">{row.counts.vf}</span>
               <span className="text-[#d29922]">{row.counts.vo}</span>
               <span className="text-[#a371f7]">{row.counts.ev}</span>
+              <span className="text-[#58a6ff]">{row.counts.et}</span>
+              <span className="text-[#f85149]">{row.counts.vr}</span>
             </div>
           </Link>
         ))}

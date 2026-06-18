@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import type { PassportOption } from '@/lib/types'
 import FlagImg from './FlagImg'
 
@@ -21,7 +21,10 @@ export default function PassportSelect({
 }: PassportSelectProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [activeIdx, setActiveIdx] = useState(-1)
   const ref = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const selected = options.find((o) => o.code === value)
   const filtered = query
@@ -40,11 +43,36 @@ export default function PassportSelect({
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
+  // Reset active index when filtered changes
+  useEffect(() => { setActiveIdx(-1) }, [filtered.length])
+
+  // Scroll active item into view
+  useEffect(() => {
+    if (activeIdx < 0 || !listRef.current) return
+    const item = listRef.current.children[activeIdx] as HTMLElement
+    item?.scrollIntoView({ block: 'nearest' })
+  }, [activeIdx])
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (!open) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter') { setOpen(true); e.preventDefault() }
+      return
+    }
+    if (e.key === 'Escape') { setOpen(false); e.preventDefault() }
+    else if (e.key === 'ArrowDown') { setActiveIdx((i) => Math.min(i + 1, filtered.length - 1)); e.preventDefault() }
+    else if (e.key === 'ArrowUp') { setActiveIdx((i) => Math.max(i - 1, 0)); e.preventDefault() }
+    else if (e.key === 'Enter' && activeIdx >= 0) {
+      const opt = filtered[activeIdx]
+      if (opt) { onChange(opt.code); setOpen(false); setQuery('') }
+      e.preventDefault()
+    }
+  }
+
   return (
-    <div ref={ref} className={`relative ${className}`}>
+    <div ref={ref} className={`relative ${className}`} onKeyDown={handleKeyDown}>
       <button
         type="button"
-        onClick={() => { setOpen(!open); setQuery('') }}
+        onClick={() => { setOpen(!open); setQuery(''); setActiveIdx(-1) }}
         className="w-full flex items-center gap-2.5 px-4 py-3 bg-[#161b22] border border-[#30363d] rounded-xl text-left text-sm hover:border-[#2f81f7]/60 focus:outline-none focus:border-[#2f81f7] transition-colors"
       >
         {selected ? (
@@ -63,6 +91,7 @@ export default function PassportSelect({
         <div className="absolute z-50 mt-1.5 w-full bg-[#161b22] border border-[#30363d] rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
           <div className="p-2 border-b border-[#30363d]">
             <input
+              ref={inputRef}
               autoFocus
               type="text"
               value={query}
@@ -71,17 +100,21 @@ export default function PassportSelect({
               className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
             />
           </div>
-          <ul className="max-h-64 overflow-y-auto py-1">
+          <ul ref={listRef} className="max-h-64 overflow-y-auto py-1">
             {filtered.length === 0 ? (
               <li className="px-4 py-3 text-sm text-[#7d8590]">No results</li>
             ) : (
-              filtered.map((o) => (
+              filtered.map((o, idx) => (
                 <li key={o.code}>
                   <button
                     type="button"
                     onClick={() => { onChange(o.code); setOpen(false); setQuery('') }}
-                    className={`w-full flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-[#21262d] transition-colors ${
-                      o.code === value ? 'bg-[#21262d] text-[#2f81f7]' : 'text-[#e6edf3]'
+                    className={`w-full flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors ${
+                      idx === activeIdx
+                        ? 'bg-[#21262d] text-[#2f81f7]'
+                        : o.code === value
+                        ? 'bg-[#21262d] text-[#2f81f7]'
+                        : 'text-[#e6edf3] hover:bg-[#21262d]'
                     }`}
                   >
                     <FlagImg code={o.code} size={16} />
