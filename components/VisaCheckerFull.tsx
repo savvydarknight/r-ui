@@ -44,6 +44,7 @@ export default function VisaCheckerFull({ options, matrix, visaFreeCounts, count
       {/* Inputs */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <PassportSelect
+          excludeCode={destCode}
           options={options}
           value={passportCode}
           onChange={setPassportCode}
@@ -56,6 +57,7 @@ export default function VisaCheckerFull({ options, matrix, visaFreeCounts, count
           </svg>
         </div>
         <PassportSelect
+          excludeCode={passportCode}
           options={options}
           value={destCode}
           onChange={setDestCode}
