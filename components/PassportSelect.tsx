@@ -10,6 +10,7 @@ interface PassportSelectProps {
   onChange: (code: string) => void
   placeholder?: string
   className?: string
+  excludeCode?: string
 }
 
 export default function PassportSelect({
@@ -18,6 +19,7 @@ export default function PassportSelect({
   onChange,
   placeholder = 'Select passport…',
   className = '',
+  excludeCode,
 }: PassportSelectProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -26,14 +28,15 @@ export default function PassportSelect({
   const listRef = useRef<HTMLUListElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const selected = options.find((o) => o.code === value)
+  const available = excludeCode ? options.filter((o) => o.code !== excludeCode) : options
+  const selected = available.find((o) => o.code === value)
   const filtered = query
-    ? options.filter(
+    ? available.filter(
         (o) =>
           o.name.toLowerCase().includes(query.toLowerCase()) ||
           o.code.toLowerCase().includes(query.toLowerCase())
       )
-    : options
+    : available
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
