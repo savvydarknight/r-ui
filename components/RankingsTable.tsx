@@ -146,7 +146,7 @@ export default function RankingsTable({ rows, countries }: Props) {
           <Link
             key={row.passport}
             href={`/passport/${row.passport}`}
-            className="flex items-center gap-3 p-4 border-b border-[#30363d] transition-colors"
+            className="flex items-center gap-3 p-4 border-b border-[#30363d] first:border-t last:border-b-0 transition-colors"
           >
             <span className="font-mono text-xs text-[#7d8590] w-8 shrink-0">#{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
