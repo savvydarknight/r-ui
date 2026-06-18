@@ -7,21 +7,22 @@ export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 interface Props {
-  params: { code: string }
+  params: Promise<{ code: string }>
 }
 
 export default async function PassportOGImage({ params }: Props) {
+  const { code } = await params
   const [countries, rankings, scores] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
   ])
 
-  const name = countries[params.code] ?? params.code
-  const rankEntry = rankings.find((r) => r.passport === params.code)
+  const name = countries[code] ?? code
+  const rankEntry = rankings.find((r) => r.passport === code)
   const rank = rankEntry?.rank ?? '—'
-  const score = scores[params.code] ?? '—'
-  const flagUrl = `https://flagcdn.com/w160/${params.code.toLowerCase()}.png`
+  const score = scores[code] ?? '—'
+  const flagUrl = `https://flagcdn.com/w160/${code.toLowerCase()}.png`
 
   return new ImageResponse(
     (
@@ -54,7 +55,7 @@ export default async function PassportOGImage({ params }: Props) {
             width={96}
             height={72}
             style={{ borderRadius: '6px', objectFit: 'cover' }}
-            alt={params.code}
+            alt={code}
           />
           <span style={{ color: '#e6edf3', fontSize: '72px', fontWeight: 700, lineHeight: 1 }}>
             {name}
