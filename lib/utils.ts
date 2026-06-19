@@ -6,7 +6,7 @@ export function flagImg(code: string): string {
 
 export const STATUS_LABELS: Record<string, string> = {
   vf: 'Visa Free',
-  vo: 'On Arrival',
+  vo: 'VOA',
   ev: 'eVisa',
   et: 'ETA',
   vr: 'Visa Required',
