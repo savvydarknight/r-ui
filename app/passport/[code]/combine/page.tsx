@@ -1,134 +1,36 @@
-'use client'
-
-import { useMemo, useState } from 'react'
-import type { CountryMap, Matrix, PassportOption } from '@/lib/types'
-import { STATUS_LABELS, STATUS_COLORS } from '@/lib/utils'
-import FlagImg from './FlagImg'
-import PassportSelect from './PassportSelect'
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { fetchCountries, fetchMatrix, getPassportOptions } from '@/lib/data'
+import PassportCombinePanel from '@/components/PassportCombinePanel'
 
 interface Props {
-  baseCode: string
-  countries: CountryMap
-  options: PassportOption[]
-  matrix: Matrix
+  params: Promise<{ code: string }>
 }
 
-const MAX_PASSPORTS = 5
+export const metadata: Metadata = {
+  title: 'Combine Passports | Passport Index',
+}
 
-// Ease ranking used to pick the "best" route into a destination when more
-// than one passport in the set can reach it. Higher = easier entry.
-const EASE: Record<string, number> = { vf: 4, vo: 3, et: 2, ev: 1, vr: 0 }
-const STATUS_ORDER: ('vf' | 'vo' | 'ev' | 'et')[] = ['vf', 'vo', 'ev', 'et']
+export default async function PassportCombinePage({ params }: Props) {
+  const { code } = await params
+  const [countries, matrix, options] = await Promise.all([
+    fetchCountries(),
+    fetchMatrix(),
+    getPassportOptions(),
+  ])
 
-export default function PassportCombinePanel({ baseCode, countries, options, matrix }: Props) {
-  const [selected, setSelected] = useState<string[]>([baseCode])
-
-  // Computed incrementally in selection order so each passport's marginal
-  // ("global unlock") contribution can be attributed correctly.
-  const { totals, unlocks } = useMemo(() => {
-    const bestByDest: Record<string, string> = {}
-    const unlockCounts: Record<string, number> = {}
-
-    selected.forEach((code) => {
-      const routes = matrix[code] ?? {}
-      let newUnlocks = 0
-      Object.entries(routes).forEach(([dest, statusArr]) => {
-        const status = statusArr[0] ?? 'vr'
-        const prev = bestByDest[dest] ?? 'vr'
-        const wasAccessible = prev !== 'vr'
-        if (EASE[status] > (EASE[prev] ?? 0)) {
-          bestByDest[dest] = status
-        }
-        const nowAccessible = (bestByDest[dest] ?? 'vr') !== 'vr'
-        if (!wasAccessible && nowAccessible) newUnlocks++
-      })
-      unlockCounts[code] = newUnlocks
-    })
-
-    const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
-    Object.values(bestByDest).forEach((status) => {
-      totals[status] = (totals[status] ?? 0) + 1
-    })
-
-    return { totals, unlocks: unlockCounts }
-  }, [selected, matrix])
-
-  const availableOptions = options.filter((o) => !selected.includes(o.code))
-
-  function addPassport(code: string) {
-    if (!code || selected.includes(code) || selected.length >= MAX_PASSPORTS) return
-    setSelected((s) => [...s, code])
-  }
-
-  function removePassport(code: string) {
-    if (code === baseCode) return
-    setSelected((s) => s.filter((c) => c !== code))
-  }
+  const name = countries[code]
+  if (!name) notFound()
 
   return (
-    <div className="space-y-6">
-      {/* Selected passports */}
-      <div className="flex flex-wrap gap-2">
-        {selected.map((code) => (
-          <div
-            key={code}
-            className="flex items-center gap-2 pl-3 pr-2 py-2 bg-[#161b22] border border-[#30363d] rounded-xl text-sm"
-          >
-            <FlagImg code={code} size={16} />
-            <span className="text-[#e6edf3]">{countries[code] ?? code}</span>
-            {code !== baseCode && (
-              <button
-                onClick={() => removePassport(code)}
-                className="text-[#7d8590] hover:text-[#f85149] transition-colors ml-1 leading-none"
-                aria-label={`Remove ${countries[code] ?? code}`}
-              >
-                ×
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
-
-      {selected.length < MAX_PASSPORTS && (
-        <PassportSelect
-          options={availableOptions}
-          value=""
-          onChange={addPassport}
-          placeholder={`Add a passport (${selected.length}/${MAX_PASSPORTS})…`}
-        />
-      )}
-
-      {/* Combined totals */}
-      <div className="flex items-center justify-between gap-2 py-3 border-y border-[#30363d] overflow-x-auto scrollbar-hide">
-        {STATUS_ORDER.map((key) => (
-          <div key={key} className="flex flex-col items-center gap-0.5 shrink-0 px-2">
-            <span className="text-xl font-bold" style={{ color: STATUS_COLORS[key] }}>
-              {totals[key] ?? 0}
-            </span>
-            <span className="text-[11px] text-[#7d8590]">{STATUS_LABELS[key]}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Per-passport unlock contribution */}
-      <div className="space-y-2">
-        <h3 className="text-sm font-semibold text-[#e6edf3]">Global unlocks per passport</h3>
-        <p className="text-xs text-[#7d8590]">
-          New visa-free, on-arrival, eVisa, or ETA destinations each passport adds that weren't already covered by the others.
+    <div className="max-w-[700px] mx-auto px-4 md:px-6 py-10 space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-[#e6edf3]">Combine with {name}</h1>
+        <p className="text-sm text-[#7d8590] mt-1">
+          Add up to 5 passports to see combined mobility — total reachable destinations and what each one uniquely unlocks.
         </p>
-        <div>
-          {selected.map((code) => (
-            <div
-              key={code}
-              className="flex items-center gap-3 px-3 py-2.5 border-b border-[#30363d] last:border-b-0"
-            >
-              <FlagImg code={code} size={16} />
-              <span className="flex-1 text-sm text-[#e6edf3]">{countries[code] ?? code}</span>
-              <span className="text-sm font-semibold text-[#2f81f7]">+{unlocks[code] ?? 0}</span>
-            </div>
-          ))}
-        </div>
       </div>
+      <PassportCombinePanel baseCode={code} countries={countries} options={options} matrix={matrix} />
     </div>
   )
 }
