@@ -62,10 +62,10 @@ export default async function PassportDetailPage({ params }: Props) {
 
   const STAT_CARDS = [
     { key: 'vf', label: 'Visa Free', color: '#3fb950' },
-    { key: 'vo', label: 'On Arrival', color: '#d29922' },
+    { key: 'vo', label: 'Visa on Arrival', color: '#d29922' },
     { key: 'ev', label: 'eVisa', color: '#a371f7' },
     { key: 'et', label: 'ETA', color: '#58a6ff' },
-    { key: 'vr', label: 'Visa Req\'d', color: '#f85149' },
+    { key: 'vr', label: 'Visa Required', color: '#f85149' },
   ]
 
   return (
@@ -92,19 +92,15 @@ export default async function PassportDetailPage({ params }: Props) {
         </Link>
       </section>
 
-      {/* Stat cards */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        {STAT_CARDS.map(({ key, label, color }) => (
-          <div
-            key={key}
-            className="flex flex-col items-center gap-1 py-5 bg-[#161b22] border border-[#30363d] rounded-xl"
-            style={{ borderTopColor: color, borderTopWidth: 2 }}
-          >
-            <span className="text-2xl font-bold" style={{ color }}>{counts[key as keyof typeof counts]}</span>
-            <span className="text-xs text-[#7d8590] text-center">{label}</span>
-          </div>
-        ))}
-      </section>
+      {/* Stat strip */}
+<section className="flex items-center justify-between gap-2 py-3 border-y border-[#30363d] overflow-x-auto scrollbar-hide">
+  {STAT_CARDS.map(({ key, label, color }) => (
+    <div key={key} className="flex flex-col items-center gap-0.5 shrink-0 px-2">
+      <span className="text-xl font-bold" style={{ color }}>{counts[key as keyof typeof counts]}</span>
+      <span className="text-[11px] text-[#7d8590]">{label}</span>
+    </div>
+  ))}
+</section>
 
       {/* Destination list */}
       <section className="space-y-4">
