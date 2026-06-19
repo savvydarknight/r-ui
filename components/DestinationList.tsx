@@ -96,7 +96,6 @@ export default function DestinationList({ routes, countries, mode }: Props) {
               <FlagImg code={code} size={18} />
               <div className="flex-1 min-w-0">
                 <span className="text-sm text-[#e6edf3] group-hover:text-[#2f81f7] transition-colors font-medium">{name}</span>
-                <span className="font-mono text-xs text-[#7d8590] ml-2">{code}</span>
               </div>
               <StatusBadge status={route.status} days={route.days} />
             </Link>
