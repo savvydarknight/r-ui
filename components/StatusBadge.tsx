@@ -4,7 +4,7 @@ interface StatusBadgeProps {
   status: string
   days?: string
   size?: 'sm' | 'md'
-}
+} 
 
 export default function StatusBadge({ status, days, size = 'sm' }: StatusBadgeProps) {
   const label = STATUS_LABELS[status] ?? status
