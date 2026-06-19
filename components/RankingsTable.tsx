@@ -77,7 +77,7 @@ export default function RankingsTable({ rows, countries }: Props) {
         />
       </div>
 
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+      <div className="flex gap-2 mb-2 overflow-x-auto scrollbar-hide">
         {REGION_FILTERS.map((f) => (
           <button
             key={f}
