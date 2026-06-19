@@ -69,7 +69,21 @@ export default async function PassportDetailPage({ params }: Props) {
   ]
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10">
+    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10 relative">
+
+      <Link
+  href={`/passport/${code}/combine`}
+  className="absolute top-4 right-4 md:right-6 p-2 text-[#7d8590] hover:text-[#2f81f7] transition-colors"
+  aria-label="Combine with other passports"
+>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="9" cy="7" r="4" />
+    <path d="M2 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2" />
+    <line x1="19" y1="8" x2="19" y2="14" />
+    <line x1="16" y1="11" x2="22" y2="11" />
+  </svg>
+</Link>
+      
       {/* Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end gap-6">
         <div className="flex items-center gap-4 flex-1">
