@@ -151,9 +151,9 @@ export default function RankingsTable({ rows, countries }: Props) {
           >
             <span className="font-mono text-xs text-[#7d8590] w-8 shrink-0">#{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
-            <div className="flex-1 min-w-0">
-              <div className="font-medium text-[#e6edf3] truncate">{countries[row.passport] ?? row.passport}</div>
-              <div className="text-xs text-[#7d8590] mt-0.5">Score {row.score}</div>
+            <div className="flex-1 min-w-0 flex items-baseline gap-2">
+              <span className="text-sm font-medium text-[#e6edf3] truncate">{countries[row.passport] ?? row.passport}</span>
+              <span className="text-xs text-[#7d8590] shrink-0">Score {row.score}</span>
             </div>
             <div className="flex items-center gap-2 text-xs shrink-0">
               <span className="text-[#3fb950]">{row.counts.vf}</span>
