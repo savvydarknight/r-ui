@@ -87,7 +87,7 @@ export default async function PassportDetailPage({ params }: Props) {
       {/* Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end gap-6">
         <div className="flex items-center gap-4 flex-1">
-          <FlagImg code={code} size={48} className="rounded" />
+          <FlagImg code={code} size={96} className="rounded" />
           <div>
             <h1 className="text-3xl font-bold text-[#e6edf3]">{name}</h1>
             <div className="flex items-center gap-3 mt-1 text-sm text-[#7d8590]">
