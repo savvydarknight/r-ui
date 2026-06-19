@@ -16,7 +16,7 @@ interface Props {
 const TABS = [
   { key: 'all', label: 'All' },
   { key: 'vf', label: 'Visa Free' },
-  { key: 'vo', label: 'On Arrival' },
+  { key: 'vo', label: 'VOA' },
   { key: 'ev', label: 'eVisa' },
   { key: 'et', label: 'ETA' },
   { key: 'vr', label: 'Required' },
@@ -58,12 +58,12 @@ export default function DestinationList({ routes, countries, mode }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide">
         {TABS.map(({ key, label }) => (
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
               tab === key
                 ? 'bg-[#2f81f7] text-white'
                 : 'bg-[#161b22] border border-[#30363d] text-[#7d8590] hover:text-[#e6edf3]'
@@ -82,17 +82,17 @@ export default function DestinationList({ routes, countries, mode }: Props) {
         className="w-full px-4 py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-        {visible.map((route) => {
-          const code = mode === 'destination' ? route.destination : route.passport
-          const name = countries[code] ?? code
-          const href = mode === 'destination' ? `/country/${code}` : `/passport/${code}`
-          return (
-            <Link
-              key={code}
-              href={href}
-              className="flex items-center gap-3 px-4 py-3 bg-[#161b22] border border-[#30363d] rounded-xl hover:border-[#2f81f7]/50 transition-colors group"
-            >
+      <div className="md:grid md:grid-cols-3 md:gap-2 border-t border-[#30363d] md:border-0">
+  {visible.map((route) => {
+    const code = mode === 'destination' ? route.destination : route.passport
+    const name = countries[code] ?? code
+    const href = mode === 'destination' ? `/country/${code}` : `/passport/${code}`
+    return (
+      <Link
+        key={code}
+        href={href}
+        className="flex items-center gap-3 px-4 py-3 border-b border-[#30363d] md:border md:rounded-xl hover:bg-[#161b22] transition-colors group"
+      >
               <FlagImg code={code} size={18} />
               <div className="flex-1 min-w-0">
                 <span className="text-sm text-[#e6edf3] group-hover:text-[#2f81f7] transition-colors font-medium">{name}</span>
