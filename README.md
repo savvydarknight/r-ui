@@ -1,7 +1,7 @@
 # passport-index-ui
 
 Public-facing read-only web app for exploring passport mobility data.
-
+ 
 ## Stack
 
 - **Next.js 14** (App Router) — SSG, all pages pre-rendered at build time
