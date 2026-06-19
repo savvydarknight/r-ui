@@ -12,8 +12,7 @@ export default function StatusBadge({ status, days, size = 'sm' }: StatusBadgePr
   const px = size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
 
   return (
-    <span className={`inline-flex items-center border rounded-full font-medium ${px} ${cls}`}>
-      <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80 shrink-0" />
+    <span className={`inline-flex items-center rounded-full font-medium ${px} ${cls}`}>
       {label}{days && days !== '0' ? <span className="opacity-80">· {days}d</span> : null}
     </span>
   )
