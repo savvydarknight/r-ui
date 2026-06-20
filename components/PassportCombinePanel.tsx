@@ -1,6 +1,7 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import type { CountryMap, Matrix, PassportOption } from '@/lib/types'
 import { STATUS_LABELS, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from './FlagImg'
@@ -14,48 +15,59 @@ interface Props {
 }
 
 const MAX_PASSPORTS = 5
-
-// Ease ranking used to pick the "best" route into a destination when more
-// than one passport in the set can reach it. Higher = easier entry.
 const EASE: Record<string, number> = { vf: 4, vo: 3, et: 2, ev: 1, vr: 0 }
 const STATUS_ORDER: ('vf' | 'vo' | 'ev' | 'et')[] = ['vf', 'vo', 'ev', 'et']
 
 export default function PassportCombinePanel({ baseCode, countries, options, matrix }: Props) {
-  const [selected, setSelected] = useState<string[]>([baseCode])
+  const searchParams = useSearchParams()
+  const router = useRouter()
 
-  // Computed incrementally in selection order so each passport's marginal
-  // ("global unlock") contribution can be attributed correctly.
+  const initial = useMemo(() => {
+    const fromUrl = searchParams?.get('passports')
+    if (fromUrl) {
+      const codes = fromUrl.split(',').filter((c) => countries[c])
+      if (codes.length && codes[0] === baseCode) return codes.slice(0, MAX_PASSPORTS)
+    }
+    return [baseCode]
+  }, [])
+
+  const [selected, setSelected] = useState<string[]>(initial)
+
+  useEffect(() => {
+    router.replace(`/passport/${baseCode}/combine?passports=${selected.join(',')}`, { scroll: false })
+  }, [selected, baseCode, router])
+
   const { totals, unlocks } = useMemo(() => {
-  const homeSet = new Set(selected)
-  const bestByDest: Record<string, string> = {}
-  const unlockLists: Record<string, string[]> = {}
+    const homeSet = new Set(selected)
+    const bestByDest: Record<string, string> = {}
+    const unlockLists: Record<string, string[]> = {}
 
-  selected.forEach((code) => {
-    const routes = matrix[code] ?? {}
-    const newDests: string[] = []
-    Object.entries(routes).forEach(([dest, statusArr]) => {
-      if (homeSet.has(dest)) return // skip — you already hold this passport
-      const status = statusArr[0] ?? 'vr'
-      const prev = bestByDest[dest] ?? 'vr'
-      const wasAccessible = prev !== 'vr'
-      if (EASE[status] > (EASE[prev] ?? 0)) {
-        bestByDest[dest] = status
-      }
-      const nowAccessible = (bestByDest[dest] ?? 'vr') !== 'vr'
-      if (!wasAccessible && nowAccessible) newDests.push(dest)
+    selected.forEach((code) => {
+      const routes = matrix[code] ?? {}
+      const newDests: string[] = []
+      Object.entries(routes).forEach(([dest, statusArr]) => {
+        if (homeSet.has(dest)) return
+        const status = statusArr[0] ?? 'vr'
+        const prev = bestByDest[dest] ?? 'vr'
+        const wasAccessible = prev !== 'vr'
+        if (EASE[status] > (EASE[prev] ?? 0)) {
+          bestByDest[dest] = status
+        }
+        const nowAccessible = (bestByDest[dest] ?? 'vr') !== 'vr'
+        if (!wasAccessible && nowAccessible) newDests.push(dest)
+      })
+      unlockLists[code] = newDests.sort((a, b) =>
+        (countries[a] ?? a).localeCompare(countries[b] ?? b)
+      )
     })
-    unlockLists[code] = newDests.sort((a, b) =>
-      (countries[a] ?? a).localeCompare(countries[b] ?? b)
-    )
-  })
 
-  const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
-  Object.values(bestByDest).forEach((status) => {
-    totals[status] = (totals[status] ?? 0) + 1
-  })
+    const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
+    Object.values(bestByDest).forEach((status) => {
+      totals[status] = (totals[status] ?? 0) + 1
+    })
 
-  return { totals, unlocks: unlockLists }
-}, [selected, matrix, countries])
+    return { totals, unlocks: unlockLists }
+  }, [selected, matrix, countries])
 
   const availableOptions = options.filter((o) => !selected.includes(o.code))
 
@@ -69,18 +81,31 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
     setSelected((s) => s.filter((c) => c !== code))
   }
 
+  function share() {
+    const url = `${window.location.origin}/passport/${baseCode}/combine?passports=${selected.join(',')}`
+    navigator.clipboard.writeText(url).catch(() => {})
+  }
+
   return (
     <div className="space-y-6">
-      {selected.length < MAX_PASSPORTS && (
-        <PassportSelect
-          options={availableOptions}
-          value=""
-          onChange={addPassport}
-          placeholder={`Add a passport (${selected.length}/${MAX_PASSPORTS})…`}
-        />
-      )}
+      <div className="flex gap-2">
+        {selected.length < MAX_PASSPORTS && (
+          <PassportSelect
+            options={availableOptions}
+            value=""
+            onChange={addPassport}
+            placeholder={`Add a passport (${selected.length}/${MAX_PASSPORTS})…`}
+            className="flex-1"
+          />
+        )}
+        <button
+          onClick={share}
+          className="px-4 py-3 bg-[#21262d] border border-[#30363d] text-[#7d8590] rounded-xl text-sm hover:text-[#e6edf3] transition-colors shrink-0"
+        >
+          Share
+        </button>
+      </div>
 
-      {/* Combined totals */}
       <div className="flex items-center justify-between gap-2 py-3 border-y border-[#30363d] overflow-x-auto scrollbar-hide">
         {STATUS_ORDER.map((key) => (
           <div key={key} className="flex flex-col items-center gap-0.5 shrink-0 px-2">
@@ -92,7 +117,6 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
         ))}
       </div>
 
-      {/* Per-passport unlock table */}
       <div className="space-y-2">
         <h3 className="text-sm font-semibold text-[#e6edf3]">Global unlocks per passport</h3>
         <p className="text-xs text-[#7d8590]">
