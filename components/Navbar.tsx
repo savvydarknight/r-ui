@@ -9,7 +9,6 @@ import ThemeToggle from './ThemeToggle'
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/rankings', label: 'Rankings' },
-  { href: '/passport/SG', label: 'Passport' },
   { href: '/compare', label: 'Compare' },
   { href: '/visa-checker', label: 'Visa Checker' },
 ]
@@ -74,11 +73,16 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Full-screen mobile menu overlay */}
+      {/* Full-screen mobile menu overlay — circular reveal expanding from the toggle */}
       <div
-        className={`md:hidden fixed inset-0 z-40 bg-[#0d1117] flex flex-col items-center justify-center gap-2 transition-all duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] ${
-          open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-[#0d1117] flex flex-col items-center justify-center gap-2 transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+          open ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
+        style={{
+          clipPath: open
+            ? 'circle(150% at calc(100% - 20px) 0%)'
+            : 'circle(0% at calc(100% - 20px) 0%)',
+        }}
       >
         {NAV_LINKS.map(({ href, label }, i) => {
           const active = pathname === href
@@ -86,20 +90,29 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`text-2xl font-semibold px-6 py-3 transition-all duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+              className={`text-2xl font-semibold px-6 py-3 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 active ? 'text-[#2f81f7]' : 'text-[#e6edf3] hover:text-[#2f81f7]'
               }`}
               style={{
-                transitionDelay: open ? `${i * 40}ms` : '0ms',
+                transitionDelay: open ? `${150 + i * 60}ms` : '0ms',
                 opacity: open ? 1 : 0,
-                transform: open ? 'translateY(0)' : 'translateY(8px)',
+                filter: open ? 'blur(0px)' : 'blur(6px)',
+                transform: open ? 'scale(1)' : 'scale(0.9)',
               }}
             >
               {label}
             </Link>
           )
         })}
-        <div className="mt-6">
+        <div
+          className="mt-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          style={{
+            transitionDelay: open ? `${150 + NAV_LINKS.length * 60}ms` : '0ms',
+            opacity: open ? 1 : 0,
+            filter: open ? 'blur(0px)' : 'blur(6px)',
+            transform: open ? 'scale(1)' : 'scale(0.9)',
+          }}
+        >
           <ThemeToggle />
         </div>
       </div>
