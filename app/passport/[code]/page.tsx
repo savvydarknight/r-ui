@@ -113,7 +113,7 @@ export default async function PassportDetailPage({ params }: Props) {
 
       {/* Access breakdown */}
 <section className="space-y-3">
-  <div className="flex h-3 rounded-full overflow-hidden bg-[#161b22]">
+  <div className="flex h-2 rounded-full overflow-hidden bg-[#161b22]">
     {STAT_CARDS.map(({ key, color }) => {
       const pct = (counts[key as keyof typeof counts] / routes.length) * 100
       return pct > 0 ? <div key={key} style={{ width: `${pct}%`, backgroundColor: color }} /> : null
@@ -142,7 +142,7 @@ export default async function PassportDetailPage({ params }: Props) {
     {continentReach.map(({ continent, total, accessible, pct }) => (
       <div key={continent} className="flex items-center gap-3">
         <span className="text-sm text-[#e6edf3] w-24 shrink-0">{continent}</span>
-        <div className="flex-1 h-2 rounded-full bg-[#161b22] overflow-hidden">
+        <div className="flex-1 h-1 rounded-full bg-[#161b22] overflow-hidden">
           <div className="h-full bg-[#2f81f7] rounded-full" style={{ width: `${pct}%` }} />
         </div>
         <span className="text-xs text-[#7d8590] w-20 shrink-0 text-right">{accessible}/{total} · {pct}%</span>
