@@ -74,20 +74,7 @@ export default async function PassportDetailPage({ params }: Props) {
   ]
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10 relative">
-
-      <Link
-  href={`/passport/${code}/combine`}
-  className="absolute top-4 right-4 md:right-6 p-2 text-[#7d8590] hover:text-[#2f81f7] transition-colors"
-  aria-label="Combine with other passports"
->
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="9" cy="7" r="4" />
-    <path d="M2 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2" />
-    <line x1="19" y1="8" x2="19" y2="14" />
-    <line x1="16" y1="11" x2="22" y2="11" />
-  </svg>
-</Link>
+    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10">
       
       {/* Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end gap-6">
@@ -109,6 +96,19 @@ export default async function PassportDetailPage({ params }: Props) {
           Compare with another passport
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </Link>
+        
+        <Link
+  href={`/passport/${code}/combine`}
+  className="inline-flex items-center justify-center w-[42px] h-[42px] shrink-0 bg-[#161b22] border border-[#30363d] rounded-xl text-[#7d8590] hover:text-[#2f81f7] hover:border-[#2f81f7]/50 transition-colors"
+  aria-label="Combine with other passports"
+>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="9" cy="7" r="4" />
+    <path d="M2 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2" />
+    <line x1="19" y1="8" x2="19" y2="14" />
+    <line x1="16" y1="11" x2="22" y2="11" />
+  </svg>
+</Link>
       </section>
 
       {/* Access breakdown */}
