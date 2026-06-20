@@ -49,18 +49,20 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
     status: (statuses[0] ?? 'vr') as Route['status'],
     days: statuses[1] ?? '',
   }))
-  const countsA = countRoutesByStatus(routesA)
-  const countsB = countRoutesByStatus(routesB)
+  
+  const reachA = routesA.length ? Math.round(((routesA.length - countsA.vr) / routesA.length) * 100) : 0
+const reachB = routesB.length ? Math.round(((routesB.length - countsB.vr) / routesB.length) * 100) : 0
 
-  const statRows = [
-    { label: 'Rank', a: rankA?.rank ? `#${rankA.rank}` : '—', b: rankB?.rank ? `#${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
-    { label: 'Score', a: String(scores[codeA] ?? 0), b: String(scores[codeB] ?? 0), aVal: scores[codeA] ?? 0, bVal: scores[codeB] ?? 0, lowerBetter: false },
-    { label: 'Visa Free', a: String(countsA.vf), b: String(countsB.vf), aVal: countsA.vf, bVal: countsB.vf, lowerBetter: false },
-    { label: 'On Arrival', a: String(countsA.vo), b: String(countsB.vo), aVal: countsA.vo, bVal: countsB.vo, lowerBetter: false },
-    { label: 'eVisa', a: String(countsA.ev), b: String(countsB.ev), aVal: countsA.ev, bVal: countsB.ev, lowerBetter: false },
-    { label: 'ETA', a: String(countsA.et), b: String(countsB.et), aVal: countsA.et, bVal: countsB.et, lowerBetter: false },
-    { label: 'Visa Required', a: String(countsA.vr), b: String(countsB.vr), aVal: countsA.vr, bVal: countsB.vr, lowerBetter: true },
-  ]
+const statRows = [
+  { label: 'Rank', a: rankA?.rank ? `#${rankA.rank}` : '—', b: rankB?.rank ? `#${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
+  { label: 'Score', a: String(scores[codeA] ?? 0), b: String(scores[codeB] ?? 0), aVal: scores[codeA] ?? 0, bVal: scores[codeB] ?? 0, lowerBetter: false },
+  { label: 'Visa Free', a: String(countsA.vf), b: String(countsB.vf), aVal: countsA.vf, bVal: countsB.vf, lowerBetter: false },
+  { label: 'On Arrival', a: String(countsA.vo), b: String(countsB.vo), aVal: countsA.vo, bVal: countsB.vo, lowerBetter: false },
+  { label: 'eVisa', a: String(countsA.ev), b: String(countsB.ev), aVal: countsA.ev, bVal: countsB.ev, lowerBetter: false },
+  { label: 'ETA', a: String(countsA.et), b: String(countsB.et), aVal: countsA.et, bVal: countsB.et, lowerBetter: false },
+  { label: 'Visa Required', a: String(countsA.vr), b: String(countsB.vr), aVal: countsA.vr, bVal: countsB.vr, lowerBetter: true },
+  { label: 'Global Reach', a: `${reachA}%`, b: `${reachB}%`, aVal: reachA, bVal: reachB, lowerBetter: false },
+]
 
   const vfDestA = routesA.filter((r) => r.status === 'vf').map((r) => r.destination)
   const vfDestB = routesB.filter((r) => r.status === 'vf').map((r) => r.destination)
