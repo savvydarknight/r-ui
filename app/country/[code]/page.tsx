@@ -60,7 +60,7 @@ export default async function CountryDetailPage({ params }: Props) {
 
       {/* Access breakdown */}
 <section className="space-y-3">
-  <div className="flex h-2 rounded-full overflow-hidden bg-[#161b22]">
+  <div className="flex h-1 rounded-full overflow-hidden bg-[#161b22]">
     {STAT_CARDS.map(({ key, color }) => {
       const pct = (counts[key as keyof typeof counts] / routes.length) * 100
       return pct > 0 ? (
