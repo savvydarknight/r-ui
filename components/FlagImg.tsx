@@ -39,13 +39,12 @@ export default function FlagImg({ code, size = 20, className = '' }: FlagImgProp
 
   return (
     <img
-      src={src}
-      width={size}
-      height={Math.round(size * 0.75)}
-      alt={code}
-      loading="lazy"
-      className={`inline-block rounded-[2px] object-cover ${className}`}
-      onError={() => setSrc(flagUrl)}
-    />
+  src={src}
+  style={{ width: size, height: Math.round(size * 0.75), objectFit: 'cover' }}
+  alt={code}
+  loading="lazy"
+  className={`inline-block rounded-[2px] ${className}`}
+  onError={() => setSrc(flagUrl)}
+/>
   )
 }
