@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
-import BottomNav from '@/components/BottomNav'
 import Providers from '@/components/Providers'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -23,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} font-sans bg-[#0d1117] text-[#e6edf3] antialiased`}>
         <Providers>
           <Navbar />
-          <main className="min-h-screen pb-20 md:pb-0">
+          <main className="min-h-screen">
             {children}
           </main>
           <BottomNav />
