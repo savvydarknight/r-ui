@@ -50,6 +50,9 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
     days: statuses[1] ?? '',
   }))
   
+  const countsA = countRoutesByStatus(routesA)
+const countsB = countRoutesByStatus(routesB)
+  
   const reachA = routesA.length ? Math.round(((routesA.length - countsA.vr) / routesA.length) * 100) : 0
 const reachB = routesB.length ? Math.round(((routesB.length - countsB.vr) / routesB.length) * 100) : 0
 
