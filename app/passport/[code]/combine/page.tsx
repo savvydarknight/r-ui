@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { fetchCountries, fetchMatrix, getPassportOptions } from '@/lib/data'
@@ -30,7 +31,9 @@ export default async function PassportCombinePage({ params }: Props) {
           Add up to 5 passports to see combined mobility — total reachable destinations and what each one uniquely unlocks.
         </p>
       </div>
-      <PassportCombinePanel baseCode={code} countries={countries} options={options} matrix={matrix} />
+      <Suspense fallback={null}>
+        <PassportCombinePanel baseCode={code} countries={countries} options={options} matrix={matrix} />
+      </Suspense>
     </div>
   )
 }
