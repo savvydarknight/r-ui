@@ -64,7 +64,7 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
 
   const vfDestA = routesA.filter((r) => r.status === 'vf').map((r) => r.destination)
   const vfDestB = routesB.filter((r) => r.status === 'vf').map((r) => r.destination)
-  const allDests = new Set([...Object.keys(matrix[codeA] ?? {}), ...Object.keys(matrix[codeB] ?? {})])
+  const allDests = new Set([...Object.keys(matrix[codeA] ?? {}), ...Object.keys(matrix[codeB] ?? {})].filter((d) => d !== codeA && d !== codeB))
 
   const bothVF = vfDestA.filter((d) => vfDestB.includes(d))
   const onlyA = vfDestA.filter((d) => !vfDestB.includes(d))
