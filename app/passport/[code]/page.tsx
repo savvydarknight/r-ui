@@ -102,12 +102,7 @@ export default async function PassportDetailPage({ params }: Props) {
   className="inline-flex items-center justify-center w-[42px] h-[42px] shrink-0 bg-[#161b22] border border-[#30363d] rounded-xl text-[#7d8590] hover:text-[#2f81f7] hover:border-[#2f81f7]/50 transition-colors"
   aria-label="Combine with other passports"
 >
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="9" cy="7" r="4" />
-    <path d="M2 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2" />
-    <line x1="19" y1="8" x2="19" y2="14" />
-    <line x1="16" y1="11" x2="22" y2="11" />
-  </svg>
+  Improve
 </Link>
       </section>
 
