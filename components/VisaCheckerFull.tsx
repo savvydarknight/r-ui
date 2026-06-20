@@ -73,10 +73,10 @@ export default function VisaCheckerFull({ options, matrix, visaFreeCounts, count
       {result && passportName && destName && (
         <div className="p-6 bg-[#161b22] border border-[#30363d] rounded-2xl space-y-4">
           <div className="flex items-center gap-2 text-sm text-[#7d8590]">
-            <FlagImg code={passportCode} size={18} />
+            {/*<FlagImg code={passportCode} size={18} />*/}
             <span className="text-[#e6edf3] font-medium">{passportName}</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <FlagImg code={destCode} size={18} />
+            {/*<FlagImg code={destCode} size={18} />*/}
             <span className="text-[#e6edf3] font-medium">{destName}</span>
           </div>
 
