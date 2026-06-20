@@ -73,7 +73,7 @@ export default function RankingsTable({ rows, countries }: Props) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search country or code…"
-          className="flex-1 px-4 py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
+          className="flex-1 px-4 py-2.5 bg-[#161b22] rounded-xl text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
         />
       </div>
 
