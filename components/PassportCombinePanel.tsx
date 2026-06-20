@@ -27,11 +27,11 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
   // ("global unlock") contribution can be attributed correctly.
   const { totals, unlocks } = useMemo(() => {
     const bestByDest: Record<string, string> = {}
-    const unlockCounts: Record<string, number> = {}
+    const unlockLists: Record<string, string[]> = {}
 
     selected.forEach((code) => {
       const routes = matrix[code] ?? {}
-      let newUnlocks = 0
+      const newDests: string[] = []
       Object.entries(routes).forEach(([dest, statusArr]) => {
         const status = statusArr[0] ?? 'vr'
         const prev = bestByDest[dest] ?? 'vr'
@@ -40,9 +40,11 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
           bestByDest[dest] = status
         }
         const nowAccessible = (bestByDest[dest] ?? 'vr') !== 'vr'
-        if (!wasAccessible && nowAccessible) newUnlocks++
+        if (!wasAccessible && nowAccessible) newDests.push(dest)
       })
-      unlockCounts[code] = newUnlocks
+      unlockLists[code] = newDests.sort((a, b) =>
+        (countries[a] ?? a).localeCompare(countries[b] ?? b)
+      )
     })
 
     const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
@@ -50,8 +52,8 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
       totals[status] = (totals[status] ?? 0) + 1
     })
 
-    return { totals, unlocks: unlockCounts }
-  }, [selected, matrix])
+    return { totals, unlocks: unlockLists }
+  }, [selected, matrix, countries])
 
   const availableOptions = options.filter((o) => !selected.includes(o.code))
 
@@ -67,28 +69,6 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
 
   return (
     <div className="space-y-6">
-      {/* Selected passports */}
-      <div className="flex flex-wrap gap-2">
-        {selected.map((code) => (
-          <div
-            key={code}
-            className="flex items-center gap-2 pl-3 pr-2 py-2 bg-[#161b22] border border-[#30363d] rounded-xl text-sm"
-          >
-            <FlagImg code={code} size={16} />
-            <span className="text-[#e6edf3]">{countries[code] ?? code}</span>
-            {code !== baseCode && (
-              <button
-                onClick={() => removePassport(code)}
-                className="text-[#7d8590] hover:text-[#f85149] transition-colors ml-1 leading-none"
-                aria-label={`Remove ${countries[code] ?? code}`}
-              >
-                ×
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
-
       {selected.length < MAX_PASSPORTS && (
         <PassportSelect
           options={availableOptions}
@@ -110,21 +90,33 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
         ))}
       </div>
 
-      {/* Per-passport unlock contribution */}
+      {/* Per-passport unlock table */}
       <div className="space-y-2">
         <h3 className="text-sm font-semibold text-[#e6edf3]">Global unlocks per passport</h3>
         <p className="text-xs text-[#7d8590]">
-          New visa-free, on-arrival, eVisa, or ETA destinations each passport adds that weren't already covered by the others.
+          New visa-free, on-arrival, eVisa, or ETA destinations each passport adds that weren't already covered by the others. Click a passport to remove it.
         </p>
-        <div>
+        <div className="flex gap-px overflow-x-auto scrollbar-hide bg-[#30363d] border border-[#30363d] rounded-xl">
           {selected.map((code) => (
-            <div
-              key={code}
-              className="flex items-center gap-3 px-3 py-2.5 border-b border-[#30363d] last:border-b-0"
-            >
-              <FlagImg code={code} size={16} />
-              <span className="flex-1 text-sm text-[#e6edf3]">{countries[code] ?? code}</span>
-              <span className="text-sm font-semibold text-[#2f81f7]">+{unlocks[code] ?? 0}</span>
+            <div key={code} className="flex-1 min-w-[140px] bg-[#0d1117] flex flex-col">
+              <button
+                onClick={() => removePassport(code)}
+                disabled={code === baseCode}
+                className={`flex items-center gap-2 px-3 py-2.5 border-b border-[#30363d] text-left ${
+                  code === baseCode ? 'cursor-default' : 'hover:bg-[#161b22] cursor-pointer'
+                }`}
+              >
+                <FlagImg code={code} size={16} />
+                <span className="flex-1 min-w-0 text-sm text-[#e6edf3] truncate">{countries[code] ?? code}</span>
+                <span className="text-sm font-semibold text-[#2f81f7] shrink-0">+{unlocks[code]?.length ?? 0}</span>
+              </button>
+              <div className="flex-1 px-3 py-2 space-y-1.5 max-h-80 overflow-y-auto">
+                {(unlocks[code] ?? []).map((dest) => (
+                  <div key={dest} className="text-xs text-[#7d8590] truncate">
+                    {countries[dest] ?? dest}
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
