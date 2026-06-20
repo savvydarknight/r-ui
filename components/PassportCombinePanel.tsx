@@ -26,34 +26,36 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
   // Computed incrementally in selection order so each passport's marginal
   // ("global unlock") contribution can be attributed correctly.
   const { totals, unlocks } = useMemo(() => {
-    const bestByDest: Record<string, string> = {}
-    const unlockLists: Record<string, string[]> = {}
+  const homeSet = new Set(selected)
+  const bestByDest: Record<string, string> = {}
+  const unlockLists: Record<string, string[]> = {}
 
-    selected.forEach((code) => {
-      const routes = matrix[code] ?? {}
-      const newDests: string[] = []
-      Object.entries(routes).forEach(([dest, statusArr]) => {
-        const status = statusArr[0] ?? 'vr'
-        const prev = bestByDest[dest] ?? 'vr'
-        const wasAccessible = prev !== 'vr'
-        if (EASE[status] > (EASE[prev] ?? 0)) {
-          bestByDest[dest] = status
-        }
-        const nowAccessible = (bestByDest[dest] ?? 'vr') !== 'vr'
-        if (!wasAccessible && nowAccessible) newDests.push(dest)
-      })
-      unlockLists[code] = newDests.sort((a, b) =>
-        (countries[a] ?? a).localeCompare(countries[b] ?? b)
-      )
+  selected.forEach((code) => {
+    const routes = matrix[code] ?? {}
+    const newDests: string[] = []
+    Object.entries(routes).forEach(([dest, statusArr]) => {
+      if (homeSet.has(dest)) return // skip — you already hold this passport
+      const status = statusArr[0] ?? 'vr'
+      const prev = bestByDest[dest] ?? 'vr'
+      const wasAccessible = prev !== 'vr'
+      if (EASE[status] > (EASE[prev] ?? 0)) {
+        bestByDest[dest] = status
+      }
+      const nowAccessible = (bestByDest[dest] ?? 'vr') !== 'vr'
+      if (!wasAccessible && nowAccessible) newDests.push(dest)
     })
+    unlockLists[code] = newDests.sort((a, b) =>
+      (countries[a] ?? a).localeCompare(countries[b] ?? b)
+    )
+  })
 
-    const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
-    Object.values(bestByDest).forEach((status) => {
-      totals[status] = (totals[status] ?? 0) + 1
-    })
+  const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
+  Object.values(bestByDest).forEach((status) => {
+    totals[status] = (totals[status] ?? 0) + 1
+  })
 
-    return { totals, unlocks: unlockLists }
-  }, [selected, matrix, countries])
+  return { totals, unlocks: unlockLists }
+}, [selected, matrix, countries])
 
   const availableOptions = options.filter((o) => !selected.includes(o.code))
 
