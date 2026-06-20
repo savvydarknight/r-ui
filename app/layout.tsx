@@ -25,7 +25,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="min-h-screen">
             {children}
           </main>
-          <BottomNav />
         </Providers>
       </body>
     </html>
