@@ -99,7 +99,7 @@ export default async function PassportDetailPage({ params }: Props) {
         
         <Link
   href={`/passport/${code}/combine`}
-  className="inline-flex items-center justify-center w-[42px] h-[42px] shrink-0 bg-[#161b22] border border-[#30363d] rounded-xl text-[#7d8590] hover:text-[#2f81f7] hover:border-[#2f81f7]/50 transition-colors"
+  className="inline-flex items-center justify-center bg-[#161b22] border border-[#30363d] rounded-xl text-[#7d8590] hover:text-[#2f81f7] hover:border-[#2f81f7]/50 transition-colors"
   aria-label="Combine with other passports"
 >
   Improve
