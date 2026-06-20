@@ -24,11 +24,11 @@ function loadCovers() {
 }
 
 export default function FlagImg({ code, size = 20, className = '' }: FlagImgProps) {
-  const flagUrl = `https://flagcdn.com/w40/${code.toLowerCase()}.png`
-  const [src, setSrc] = useState(flagUrl)
+  const [src, setSrc] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
+    setSrc(null)
     loadCovers().then((covers) => {
       if (cancelled) return
       const url = getCoverUrl(covers, code)
@@ -37,13 +37,26 @@ export default function FlagImg({ code, size = 20, className = '' }: FlagImgProp
     return () => { cancelled = true }
   }, [code])
 
+  const dims = { width: size, height: Math.round(size * 0.75) }
+
+  if (!src) {
+    return (
+      <span
+        style={dims}
+        className={`inline-block rounded-[2px] bg-[#161b22] ${className}`}
+        aria-label={code}
+      />
+    )
+  }
+
   return (
     <img
-  src={src}
-  style={{ width: size, height: Math.round(size * 0.75), objectFit: 'cover' }}
-  alt={code}
-  loading="lazy"
-  className={`inline-block rounded-[2px] ${className}`}
-/>
+      src={src}
+      style={{ ...dims, objectFit: 'cover' }}
+      alt={code}
+      loading="lazy"
+      className={`inline-block rounded-[2px] ${className}`}
+      onError={() => setSrc(null)}
+    />
   )
 }
