@@ -44,7 +44,6 @@ export default function FlagImg({ code, size = 20, className = '' }: FlagImgProp
   alt={code}
   loading="lazy"
   className={`inline-block rounded-[2px] ${className}`}
-  onError={() => setSrc(flagUrl)}
 />
   )
 }
