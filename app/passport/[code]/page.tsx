@@ -8,11 +8,10 @@ import {
   fetchVisaFreeCounts,
   getPassportRoutes,
 } from '@/lib/data'
-import { countRoutesByStatus, STATUS_LABELS, STATUS_COLORS } from '@/lib/utils'
+import { countRoutesByStatus, STATUS_LABELS, STATUS_COLORS, getContinent, CONTINENTS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
-import { countRoutesByStatus, STATUS_LABELS, STATUS_COLORS, getContinent, CONTINENTS } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ code: string }>
