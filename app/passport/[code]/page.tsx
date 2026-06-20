@@ -12,6 +12,7 @@ import { countRoutesByStatus, STATUS_LABELS, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
+import { countRoutesByStatus, STATUS_LABELS, STATUS_COLORS, getContinent, CONTINENTS } from '@/lib/utils'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -56,6 +57,11 @@ export default async function PassportDetailPage({ params }: Props) {
   const rank = rankEntry?.rank ?? 0
   const score = scores[code] ?? 0
   const counts = countRoutesByStatus(routes)
+  const continentReach = CONTINENTS.map((continent) => {
+  const total = Object.keys(countries).filter((c) => getContinent(c) === continent).length
+  const accessible = routes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr').length
+  return { continent, total, accessible, pct: total ? Math.round((accessible / total) * 100) : 0 }
+})
 
   // Nearby passports
   const nearby = rankings.filter((r) => Math.abs(r.rank - rank) <= 3 && r.passport !== code)
@@ -106,14 +112,44 @@ export default async function PassportDetailPage({ params }: Props) {
         </Link>
       </section>
 
-      {/* Stat strip */}
-<section className="flex items-center justify-between gap-2 py-3 border-y border-[#30363d] overflow-x-auto scrollbar-hide">
-  {STAT_CARDS.map(({ key, label, color }) => (
-    <div key={key} className="flex flex-col items-center gap-0.5 shrink-0 px-2">
-      <span className="text-xl font-bold" style={{ color }}>{counts[key as keyof typeof counts]}</span>
-      <span className="text-[11px] text-[#7d8590]">{label}</span>
-    </div>
-  ))}
+      {/* Access breakdown */}
+<section className="space-y-3">
+  <div className="flex h-3 rounded-full overflow-hidden bg-[#161b22]">
+    {STAT_CARDS.map(({ key, color }) => {
+      const pct = (counts[key as keyof typeof counts] / routes.length) * 100
+      return pct > 0 ? <div key={key} style={{ width: `${pct}%`, backgroundColor: color }} /> : null
+    })}
+  </div>
+  <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-3">
+    {STAT_CARDS.map(({ key, label, color }) => {
+      const count = counts[key as keyof typeof counts]
+      const pct = Math.round((count / routes.length) * 100)
+      return (
+        <div key={key} className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
+          <span className="text-sm font-semibold text-[#e6edf3]">{count}</span>
+          <span className="text-xs text-[#7d8590]">{label}</span>
+          <span className="text-xs text-[#7d8590] ml-auto">{pct}%</span>
+        </div>
+      )
+    })}
+  </div>
+</section>
+
+{/* World reach */}
+<section className="space-y-3">
+  <h2 className="text-lg font-semibold text-[#e6edf3]">World reach</h2>
+  <div className="space-y-2.5">
+    {continentReach.map(({ continent, total, accessible, pct }) => (
+      <div key={continent} className="flex items-center gap-3">
+        <span className="text-sm text-[#e6edf3] w-24 shrink-0">{continent}</span>
+        <div className="flex-1 h-2 rounded-full bg-[#161b22] overflow-hidden">
+          <div className="h-full bg-[#2f81f7] rounded-full" style={{ width: `${pct}%` }} />
+        </div>
+        <span className="text-xs text-[#7d8590] w-20 shrink-0 text-right">{accessible}/{total} · {pct}%</span>
+      </div>
+    ))}
+  </div>
 </section>
 
       {/* Destination list */}
