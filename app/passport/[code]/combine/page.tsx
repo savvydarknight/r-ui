@@ -28,7 +28,7 @@ export default async function PassportCombinePage({ params }: Props) {
       <div>
         <h1 className="text-2xl font-bold text-[#e6edf3]">Combine with {name}</h1>
         <p className="text-sm text-[#7d8590] mt-1">
-          Add up to 5 passports to see combined mobility — total reachable destinations and what each one uniquely unlocks.
+          Add up to 5 passports to see combined mobility.
         </p>
       </div>
       <Suspense fallback={null}>
