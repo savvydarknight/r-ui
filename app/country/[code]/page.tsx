@@ -39,7 +39,7 @@ export default async function CountryDetailPage({ params }: Props) {
 
   const STAT_CARDS = [
     { key: 'vf', label: 'Visa Free', color: '#3fb950' },
-    { key: 'vo', label: 'On Arrival', color: '#d29922' },
+    { key: 'vo', label: 'Visa On Arrival', color: '#d29922' },
     { key: 'ev', label: 'eVisa', color: '#a371f7' },
     { key: 'et', label: 'ETA', color: '#58a6ff' },
     { key: 'vr', label: 'Visa Required', color: '#f85149' },
@@ -58,19 +58,31 @@ export default async function CountryDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Access breakdown cards */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        {STAT_CARDS.map(({ key, label, color }) => (
-          <div
-            key={key}
-            className="flex flex-col items-center gap-1 py-5 bg-[#161b22] border border-[#30363d] rounded-xl"
-            style={{ borderTopColor: color, borderTopWidth: 2 }}
-          >
-            <span className="text-2xl font-bold" style={{ color }}>{counts[key as keyof typeof counts]}</span>
-            <span className="text-xs text-[#7d8590] text-center">{label}</span>
-          </div>
-        ))}
-      </section>
+      {/* Access breakdown */}
+<section className="space-y-3">
+  <div className="flex h-3 rounded-full overflow-hidden bg-[#161b22]">
+    {STAT_CARDS.map(({ key, color }) => {
+      const pct = (counts[key as keyof typeof counts] / routes.length) * 100
+      return pct > 0 ? (
+        <div key={key} style={{ width: `${pct}%`, backgroundColor: color }} />
+      ) : null
+    })}
+  </div>
+  <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-3">
+    {STAT_CARDS.map(({ key, label, color }) => {
+      const count = counts[key as keyof typeof counts]
+      const pct = Math.round((count / routes.length) * 100)
+      return (
+        <div key={key} className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
+          <span className="text-sm font-semibold text-[#e6edf3]">{count}</span>
+          <span className="text-xs text-[#7d8590]">{label}</span>
+          <span className="text-xs text-[#7d8590] ml-auto">{pct}%</span>
+        </div>
+      )
+    })}
+  </div>
+</section>
 
       {/* Passport list */}
       <section className="space-y-4">
