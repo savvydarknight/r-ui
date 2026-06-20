@@ -122,8 +122,8 @@ export default async function PassportDetailPage({ params }: Props) {
         <div key={key} className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
           <span className="text-sm font-semibold text-[#e6edf3]">{count}</span>
-          <span className="text-xs text-[#7d8590]">{label}</span>
-          <span className="text-xs text-[#7d8590] ml-auto">{pct}%</span>
+          <span className="text-sm text-[#7d8590]">{label}</span>
+          <span className="text-sm text-[#7d8590] ml-auto">{pct}%</span>
         </div>
       )
     })}
