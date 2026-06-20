@@ -76,7 +76,7 @@ export default function PassportSelect({
       <button
         type="button"
         onClick={() => { setOpen(!open); setQuery(''); setActiveIdx(-1) }}
-        className="w-full flex items-center gap-2.5 px-4 py-3 bg-[#161b22] border border-[#30363d] rounded-xl text-left text-sm hover:border-[#2f81f7]/60 focus:outline-none focus:border-[#2f81f7] transition-colors"
+        className="w-full flex items-center gap-2.5 px-4 py-3 bg-[#161b22] rounded-xl text-left text-sm hover:border-[#2f81f7]/60 focus:outline-none focus:border-[#2f81f7] transition-colors"
       >
         {selected ? (
           <>
@@ -91,7 +91,7 @@ export default function PassportSelect({
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-1.5 w-full bg-[#161b22] border border-[#30363d] rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
+        <div className="absolute z-50 mt-1.5 w-full bg-[#161b22] rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
           <div className="p-2 border-b border-[#30363d]">
             <input
               ref={inputRef}
@@ -100,7 +100,7 @@ export default function PassportSelect({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search…"
-              className="w-full px-3 py-2 bg-[#0d1117] border border-[#30363d] rounded-lg text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
+              className="w-full px-3 py-2 bg-[#0d1117] rounded-lg text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
             />
           </div>
           <ul ref={listRef} className="max-h-64 overflow-y-auto py-1">
