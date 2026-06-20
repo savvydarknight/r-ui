@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import type { PassportOption, CountryMap } from '@/lib/types'
 import PassportSelect from './PassportSelect'
@@ -20,11 +20,14 @@ export default function VisaCheckerFull({ options, matrix, visaFreeCounts, count
   const [destCode, setDestCode] = useState('')
   const [result, setResult] = useState<{ status: string; days: string } | null>(null)
 
-  function check() {
-    if (!passportCode || !destCode) return
-    const entry = matrix[passportCode]?.[destCode]
-    setResult({ status: entry?.[0] ?? 'vr', days: entry?.[1] ?? '' })
+  useEffect(() => {
+  if (!passportCode || !destCode) {
+    setResult(null)
+    return
   }
+  const entry = matrix[passportCode]?.[destCode]
+  setResult({ status: entry?.[0] ?? 'vr', days: entry?.[1] ?? '' })
+}, [passportCode, destCode, matrix])
 
   // Random visa-free suggestions for this passport
   const suggestions = useMemo(() => {
@@ -64,13 +67,6 @@ export default function VisaCheckerFull({ options, matrix, visaFreeCounts, count
           placeholder="Destination…"
           className="flex-1"
         />
-        <button
-          onClick={check}
-          disabled={!passportCode || !destCode}
-          className="px-6 py-3 bg-[#2f81f7] text-white rounded-xl text-sm font-medium hover:bg-[#388bfd] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-        >
-          Check
-        </button>
       </div>
 
       {/* Result card */}
