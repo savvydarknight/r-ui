@@ -76,7 +76,7 @@ export default function PassportSelect({
       <button
         type="button"
         onClick={() => { setOpen(!open); setQuery(''); setActiveIdx(-1) }}
-        className="w-full flex items-center gap-2.5 px-4 py-3 bg-[#161b22] rounded-xl text-left text-sm hover:border-[#2f81f7]/60 focus:outline-none focus:border-[#2f81f7] transition-colors"
+        className="w-full flex items-center gap-2.5 px-4 py-3 bg-[#161b22] rounded-xl text-left text-sm hover:border-[#2f81f7]/60 focus:outline-none transition-colors"
       >
         {selected ? (
           <>
@@ -100,7 +100,7 @@ export default function PassportSelect({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search…"
-              className="w-full px-3 py-2 bg-[#0d1117] rounded-lg text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none focus:border-[#2f81f7] transition-colors"
+              className="w-full px-3 py-2 bg-[#0d1117] rounded-lg text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none transition-colors"
             />
           </div>
           <ul ref={listRef} className="max-h-64 overflow-y-auto py-1">
