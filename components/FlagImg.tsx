@@ -37,26 +37,26 @@ export default function FlagImg({ code, size = 20, className = '' }: FlagImgProp
     return () => { cancelled = true }
   }, [code])
 
-  const dims = { width: size, height: Math.round(size * 0.75) }
+ const dims = { width: size, height: Math.round(size * 1.3) }
 
-  if (!src) {
-    return (
-      <span
-        style={dims}
-        className={`inline-block rounded-[2px] bg-[#161b22] ${className}`}
-        aria-label={code}
-      />
-    )
-  }
-
+if (!src) {
   return (
-    <img
-      src={src}
-      style={{ ...dims, objectFit: 'cover' }}
-      alt={code}
-      loading="lazy"
-      className={`inline-block rounded-[2px] ${className}`}
-      onError={() => setSrc(null)}
+    <span
+      style={dims}
+      className={`inline-block rounded-[2px] bg-[#161b22] ${className}`}
+      aria-label={code}
     />
   )
+}
+
+return (
+  <img
+    src={src}
+    style={{ ...dims, objectFit: 'contain' }}
+    alt={code}
+    loading="lazy"
+    className={`inline-block rounded-[2px] bg-[#161b22] ${className}`}
+    onError={() => setSrc(null)}
+  />
+)
 }
