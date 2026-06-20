@@ -94,7 +94,7 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
 
       {/* Stats comparison */}
       <div className="bg-[#161b22] border border-[#30363d] rounded-xl overflow-hidden">
-        <div className="grid grid-cols-[80px_1fr_1fr] border-b border-[#30363d]">
+        <div className="grid grid-cols-[120px_1fr_1fr] border-b border-[#30363d]">
           <div className="px-4 py-3 text-xs text-[#7d8590] font-medium">Metric</div>
           <div className="px-4 py-3 flex items-center gap-2 border-l border-[#30363d]">
             <FlagImg code={codeA} size={16} />
@@ -109,7 +109,7 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
           const aWins = lowerBetter ? aVal < bVal : aVal > bVal
           const bWins = lowerBetter ? bVal < aVal : bVal > aVal
           return (
-            <div key={label} className="grid grid-cols-[80px_1fr_1fr] border-b border-[#30363d]/50 last:border-0">
+            <div key={label} className="grid grid-cols-[120px_1fr_1fr] border-b border-[#30363d]/50 last:border-0">
               <div className="px-4 py-3 text-sm text-[#7d8590]">{label}</div>
               <div className={`px-4 py-3 border-l border-[#30363d]/50 text-sm font-semibold ${aWins ? 'text-[#3fb950]' : 'text-[#e6edf3]'}`}>
                 {a}
