@@ -1,5 +1,5 @@
 # passport-index-ui
- 
+
 Public-facing read-only web app for exploring passport mobility data.
  
 ## Stack
