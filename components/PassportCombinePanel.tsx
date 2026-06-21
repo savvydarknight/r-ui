@@ -124,7 +124,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
         </p>
         <div className="flex gap-px overflow-x-auto scrollbar-hide bg-border border border-border rounded-xl">
           {selected.map((code) => (
-            <div key={code} className="flex-1 min-w-[140px] bg-bg flex flex-col">
+            <div key={code} className="flex-1 min-w-[200px] bg-bg flex flex-col">
               <button
                 onClick={() => removePassport(code)}
                 disabled={code === baseCode}
