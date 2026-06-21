@@ -44,7 +44,6 @@ export default async function HomePage() {
             className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
           >
             Browse rankings
-            <ArrowRightIcon />
           </Link>
           <span className="text-border">·</span>
           <Link
@@ -52,7 +51,6 @@ export default async function HomePage() {
             className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
           >
             Compare passports
-            <ArrowRightIcon />
           </Link>
         </div>
       </section>
