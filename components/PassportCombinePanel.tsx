@@ -136,7 +136,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
                 <span className="flex-1 min-w-0 text-sm text-text truncate">{countries[code] ?? code}</span>
                 <span className="text-sm font-semibold text-accent shrink-0">+{unlocks[code]?.length ?? 0}</span>
               </button>
-              <div className="flex-1 px-3 py-2 space-y-2 max-h-200 overflow-y-auto">
+              <div className="flex-1 px-3 py-2 space-y-2 max-h-[400px] overflow-y-auto">
                 {(unlocks[code] ?? []).map((dest) => (
                   <div key={dest} className="text-sm text-muted truncate">
                     {countries[dest] ?? dest}
