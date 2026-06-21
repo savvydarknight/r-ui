@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { fetchCountries, fetchRankings, fetchScores } from '@/lib/data'
+import { colors } from '@/lib/theme'
 
 //export const runtime = 'edge'
 export const alt = 'Passport details'
@@ -28,7 +29,7 @@ export default async function PassportOGImage({ params }: Props) {
     (
       <div
         style={{
-          background: '#0d1117',
+          background: colors.bg,
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -41,8 +42,8 @@ export default async function PassportOGImage({ params }: Props) {
       >
         {/* Top bar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '48px' }}>
-          <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#2f81f7' }} />
-          <span style={{ color: '#7d8590', fontSize: '18px', letterSpacing: '0.05em' }}>
+          <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: colors.accent }} />
+          <span style={{ color: colors.muted, fontSize: '18px', letterSpacing: '0.05em' }}>
             passport-index
           </span>
         </div>
@@ -57,7 +58,7 @@ export default async function PassportOGImage({ params }: Props) {
             style={{ borderRadius: '6px', objectFit: 'cover' }}
             alt={code}
           />
-          <span style={{ color: '#e6edf3', fontSize: '72px', fontWeight: 700, lineHeight: 1 }}>
+          <span style={{ color: colors.text, fontSize: '72px', fontWeight: 700, lineHeight: 1 }}>
             {name}
           </span>
         </div>
@@ -65,13 +66,13 @@ export default async function PassportOGImage({ params }: Props) {
         {/* Stats */}
         <div style={{ display: 'flex', gap: '48px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <span style={{ color: '#7d8590', fontSize: '16px' }}>Global rank</span>
-            <span style={{ color: '#2f81f7', fontSize: '48px', fontWeight: 700 }}>#{rank}</span>
+            <span style={{ color: colors.muted, fontSize: '16px' }}>Global rank</span>
+            <span style={{ color: colors.accent, fontSize: '48px', fontWeight: 700 }}>#{rank}</span>
           </div>
-          <div style={{ width: '1px', background: '#30363d' }} />
+          <div style={{ width: '1px', background: colors.border }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <span style={{ color: '#7d8590', fontSize: '16px' }}>Mobility score</span>
-            <span style={{ color: '#e6edf3', fontSize: '48px', fontWeight: 700 }}>{score}</span>
+            <span style={{ color: colors.muted, fontSize: '16px' }}>Mobility score</span>
+            <span style={{ color: colors.text, fontSize: '48px', fontWeight: 700 }}>{score}</span>
           </div>
         </div>
       </div>

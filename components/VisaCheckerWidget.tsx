@@ -55,15 +55,15 @@ export default function VisaCheckerWidget({ options, matrix }: VisaCheckerWidget
         <button
           onClick={check}
           disabled={!passportCode || !destCode}
-          className="px-6 py-3 bg-[#2f81f7] text-white rounded-xl text-sm font-medium hover:bg-[#388bfd] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="px-6 py-3 bg-accent text-white rounded-xl text-sm font-medium hover:bg-[#388bfd] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           Check
         </button>
       </div>
 
       {result && passportName && destName && (
-        <div className="p-5 bg-[#161b22] border border-[#30363d] rounded-xl space-y-3">
-          <div className="flex items-center gap-2 text-sm text-[#7d8590]">
+        <div className="p-5 bg-surface border border-border rounded-xl space-y-3">
+          <div className="flex items-center gap-2 text-sm text-muted">
             <FlagImg code={passportCode} size={16} />
             <span>{passportName}</span>
             <span>→</span>
@@ -74,7 +74,7 @@ export default function VisaCheckerWidget({ options, matrix }: VisaCheckerWidget
             <StatusBadge status={result.status} days={result.days} size="md" />
           </div>
           {result.days && result.days !== '0' && (
-            <p className="text-sm text-[#7d8590]">Up to {result.days} days</p>
+            <p className="text-sm text-muted">Up to {result.days} days</p>
           )}
         </div>
       )}
@@ -84,7 +84,7 @@ export default function VisaCheckerWidget({ options, matrix }: VisaCheckerWidget
 
 function ArrowIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-[#7d8590]">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-muted">
       <path d="M4 10H16M16 10L12 6M16 10L12 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )

@@ -65,8 +65,8 @@ export default function DestinationList({ routes, countries, mode }: Props) {
             onClick={() => setTab(key)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
               tab === key
-                ? 'bg-[#2f81f7] text-white'
-                : 'bg-[#161b22] border border-[#30363d] text-[#7d8590] hover:text-[#e6edf3]'
+                ? 'bg-accent text-white'
+                : 'bg-surface border border-border text-muted hover:text-text'
             }`}
           >
             {label} <span className="opacity-70">({counts[key] ?? 0})</span>
@@ -79,10 +79,10 @@ export default function DestinationList({ routes, countries, mode }: Props) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={`Search ${mode === 'destination' ? 'destination' : 'passport'}…`}
-        className="w-full px-4 py-2.5 bg-[#161b22] rounded-xl text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none transition-colors"
+        className="w-full px-4 py-2.5 bg-surface rounded-xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
       />
 
-      <div className="md:grid md:grid-cols-3 md:gap-2 border-t border-[#30363d] md:border-0">
+      <div className="md:grid md:grid-cols-3 md:gap-2 border-t border-border md:border-0">
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
@@ -91,11 +91,11 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       <Link
         key={code}
         href={href}
-        className="flex items-center gap-3 px-4 py-3 border-b border-[#30363d] md:border md:rounded-xl hover:bg-[#161b22] transition-colors group"
+        className="flex items-center gap-3 px-4 py-3 border-b border-border md:border md:rounded-xl hover:bg-surface transition-colors group"
       >
               <FlagImg code={code} size={18} />
               <div className="flex-1 min-w-0">
-                <span className="text-sm text-[#e6edf3] group-hover:text-[#2f81f7] transition-colors font-medium">{name}</span>
+                <span className="text-sm text-text group-hover:text-accent transition-colors font-medium">{name}</span>
               </div>
               <StatusBadge status={route.status} days={route.days} />
             </Link>
@@ -106,14 +106,14 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       {shown < filtered.length && (
         <button
           onClick={() => setShown((s) => s + PAGE)}
-          className="w-full py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl text-sm text-[#7d8590] hover:text-[#e6edf3] hover:border-[#2f81f7]/40 transition-colors"
+          className="w-full py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/40 transition-colors"
         >
           Show more ({filtered.length - shown} remaining)
         </button>
       )}
 
       {filtered.length === 0 && (
-        <p className="text-sm text-[#7d8590] py-8 text-center">No results</p>
+        <p className="text-sm text-muted py-8 text-center">No results</p>
       )}
     </div>
   )

@@ -1,32 +1,13 @@
 import type { Route, StatusCounts } from './types'
+import { statusLabels, statusColors, statusBg } from './theme'
 
 export function flagImg(code: string): string {
   return `https://flagcdn.com/w40/${code.toLowerCase()}.png`
 }
 
-export const STATUS_LABELS: Record<string, string> = {
-  vf: 'Visa Free',
-  vo: 'VOA',
-  ev: 'eVisa',
-  et: 'ETA',
-  vr: 'Visa Required',
-}
-
-export const STATUS_COLORS: Record<string, string> = {
-  vf: '#3fb950',
-  vo: '#d29922',
-  ev: '#a371f7',
-  et: '#58a6ff',
-  vr: '#f85149',
-}
-
-export const STATUS_BG: Record<string, string> = {
-  vf: 'bg-[#3fb950]/10 text-[#3fb950] border-[#3fb950]/20',
-  vo: 'bg-[#d29922]/10 text-[#d29922] border-[#d29922]/20',
-  ev: 'bg-[#a371f7]/10 text-[#a371f7] border-[#a371f7]/20',
-  et: 'bg-[#58a6ff]/10 text-[#58a6ff] border-[#58a6ff]/20',
-  vr: 'bg-[#f85149]/10 text-[#f85149] border-[#f85149]/20',
-}
+export const STATUS_LABELS: Record<string, string> = statusLabels
+export const STATUS_COLORS: Record<string, string> = statusColors
+export const STATUS_BG: Record<string, string> = statusBg
 
 export function countRoutesByStatus(routes: Route[]): StatusCounts {
   return routes.reduce(

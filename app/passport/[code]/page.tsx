@@ -66,11 +66,11 @@ export default async function PassportDetailPage({ params }: Props) {
   const nearby = rankings.filter((r) => Math.abs(r.rank - rank) <= 3 && r.passport !== code)
 
   const STAT_CARDS = [
-    { key: 'vf', label: 'Visa Free', color: '#3fb950' },
-    { key: 'vo', label: 'Visa on Arrival', color: '#d29922' },
-    { key: 'ev', label: 'eVisa', color: '#a371f7' },
-    { key: 'et', label: 'ETA', color: '#58a6ff' },
-    { key: 'vr', label: 'Visa Required', color: '#f85149' },
+    { key: 'vf', label: 'Visa Free', color: STATUS_COLORS.vf },
+    { key: 'vo', label: 'Visa on Arrival', color: STATUS_COLORS.vo },
+    { key: 'ev', label: 'eVisa', color: STATUS_COLORS.ev },
+    { key: 'et', label: 'ETA', color: STATUS_COLORS.et },
+    { key: 'vr', label: 'Visa Required', color: STATUS_COLORS.vr },
   ]
 
   return (
@@ -81,17 +81,17 @@ export default async function PassportDetailPage({ params }: Props) {
         <div className="flex items-center gap-4 flex-1">
           <FlagImg code={code} size={96} className="rounded" />
           <div>
-            <h1 className="text-3xl font-bold text-[#e6edf3]">{name}</h1>
-            <div className="flex items-center gap-3 mt-1 text-sm text-[#7d8590]">
-              <span>Rank <span className="text-[#2f81f7] font-semibold">#{rank}</span></span>
+            <h1 className="text-3xl font-bold text-text">{name}</h1>
+            <div className="flex items-center gap-3 mt-1 text-sm text-muted">
+              <span>Rank <span className="text-accent font-semibold">#{rank}</span></span>
               <span>·</span>
-              <span>Mobility score <span className="text-[#e6edf3] font-semibold">{score}</span></span>
+              <span>Mobility score <span className="text-text font-semibold">{score}</span></span>
             </div>
           </div>
         </div>
         <Link
           href={`/compare?a=${code}&b=US`}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#161b22] border border-[#30363d] rounded-xl text-sm text-[#7d8590] hover:text-[#e6edf3] hover:border-[#2f81f7]/50 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/50 transition-colors"
         >
           Compare with another passport
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -99,7 +99,7 @@ export default async function PassportDetailPage({ params }: Props) {
         
         <Link
   href={`/passport/${code}/combine`}
-  className="inline-flex items-center justify-center px-4 py-2 bg-[#161b22] border border-[#30363d] rounded-xl text-[#7d8590] hover:text-[#2f81f7] hover:border-[#2f81f7]/50 transition-colors"
+  className="inline-flex items-center justify-center px-4 py-2 bg-surface border border-border rounded-xl text-muted hover:text-accent hover:border-accent/50 transition-colors"
   aria-label="Combine with other passports"
 >
   Improve
@@ -108,7 +108,7 @@ export default async function PassportDetailPage({ params }: Props) {
 
       {/* Access breakdown */}
 <section className="space-y-3">
-  <div className="flex h-1 rounded-full overflow-hidden bg-[#161b22]">
+  <div className="flex h-1 rounded-full overflow-hidden bg-surface">
     {STAT_CARDS.map(({ key, color }) => {
       const pct = (counts[key as keyof typeof counts] / routes.length) * 100
       return pct > 0 ? <div key={key} style={{ width: `${pct}%`, backgroundColor: color }} /> : null
@@ -121,9 +121,9 @@ export default async function PassportDetailPage({ params }: Props) {
       return (
         <div key={key} className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
-          <span className="text-sm font-semibold text-[#e6edf3]">{count}</span>
-          <span className="text-sm text-[#7d8590]">{label}</span>
-          <span className="text-sm text-[#7d8590] ml-auto">{pct}%</span>
+          <span className="text-sm font-semibold text-text">{count}</span>
+          <span className="text-sm text-muted">{label}</span>
+          <span className="text-sm text-muted ml-auto">{pct}%</span>
         </div>
       )
     })}
@@ -132,15 +132,15 @@ export default async function PassportDetailPage({ params }: Props) {
 
 {/* World reach */}
 <section className="space-y-3">
-  <h2 className="text-lg font-semibold text-[#e6edf3]">World reach</h2>
+  <h2 className="text-lg font-semibold text-text">World reach</h2>
   <div className="space-y-2.5">
     {continentReach.map(({ continent, total, accessible, pct }) => (
       <div key={continent} className="flex items-center gap-3">
-        <span className="text-sm text-[#e6edf3] w-24 shrink-0">{continent}</span>
-        <div className="flex-1 h-1 rounded-full bg-[#161b22] overflow-hidden">
-          <div className="h-full bg-[#2f81f7] rounded-full" style={{ width: `${pct}%` }} />
+        <span className="text-sm text-text w-24 shrink-0">{continent}</span>
+        <div className="flex-1 h-1 rounded-full bg-surface overflow-hidden">
+          <div className="h-full bg-accent rounded-full" style={{ width: `${pct}%` }} />
         </div>
-        <span className="text-xs text-[#7d8590] w-20 shrink-0 text-right">{accessible}/{total} · {pct}%</span>
+        <span className="text-xs text-muted w-20 shrink-0 text-right">{accessible}/{total} · {pct}%</span>
       </div>
     ))}
   </div>
@@ -148,14 +148,14 @@ export default async function PassportDetailPage({ params }: Props) {
 
       {/* Destination list */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-[#e6edf3]">Destinations</h2>
+        <h2 className="text-lg font-semibold text-text">Destinations</h2>
         <DestinationList routes={routes} countries={countries} mode="destination" />
       </section>
 
       {/* Nearby passports */}
       {nearby.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-[#e6edf3]">Passports ranked near {name}</h2>
+          <h2 className="text-lg font-semibold text-text">Passports ranked near {name}</h2>
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
             {[...rankings.filter((r) => Math.abs(r.rank - rank) <= 3)]
               .sort((a, b) => a.rank - b.rank)
@@ -165,8 +165,8 @@ export default async function PassportDetailPage({ params }: Props) {
                   href={`/passport/${r.passport}`}
                   className={`flex-shrink-0 flex items-center gap-2 px-4 py-2.5 border rounded-xl text-sm transition-colors ${
                     r.passport === code
-                      ? 'bg-[#2f81f7]/10 border-[#2f81f7]/40 text-[#2f81f7]'
-                      : 'bg-[#161b22] border-[#30363d] text-[#7d8590] hover:text-[#e6edf3]'
+                      ? 'bg-accent/10 border-accent/40 text-accent'
+                      : 'bg-surface border-border text-muted hover:text-text'
                   }`}
                 >
                   <FlagImg code={r.passport} size={16} />

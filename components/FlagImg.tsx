@@ -43,7 +43,7 @@ if (!src) {
   return (
     <span
       style={dims}
-      className={`inline-block rounded-[2px] bg-[#161b22] ${className}`}
+      className={`inline-block rounded-[2px] bg-surface ${className}`}
       aria-label={code}
     />
   )
@@ -55,7 +55,7 @@ return (
     style={{ ...dims, objectFit: 'contain' }}
     alt={code}
     loading="lazy"
-    className={`inline-block rounded-[2px] bg-[#161b22] ${className}`}
+    className={`inline-block rounded-[2px] bg-surface ${className}`}
     onError={() => setSrc(null)}
   />
 )

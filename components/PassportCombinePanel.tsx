@@ -100,45 +100,45 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
         )}
         <button
           onClick={share}
-          className="px-4 py-3 bg-[#21262d] border border-[#30363d] text-[#7d8590] rounded-xl text-sm hover:text-[#e6edf3] transition-colors shrink-0"
+          className="px-4 py-3 bg-surface2 border border-border text-muted rounded-xl text-sm hover:text-text transition-colors shrink-0"
         >
           Share
         </button>
       </div>
 
-      <div className="flex items-center justify-between gap-2 py-3 border-y border-[#30363d] overflow-x-auto scrollbar-hide">
+      <div className="flex items-center justify-between gap-2 py-3 border-y border-border overflow-x-auto scrollbar-hide">
         {STATUS_ORDER.map((key) => (
           <div key={key} className="flex flex-col items-center gap-0.5 shrink-0 px-2">
             <span className="text-xl font-bold" style={{ color: STATUS_COLORS[key] }}>
               {totals[key] ?? 0}
             </span>
-            <span className="text-[11px] text-[#7d8590]">{STATUS_LABELS[key]}</span>
+            <span className="text-[11px] text-muted">{STATUS_LABELS[key]}</span>
           </div>
         ))}
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold text-[#e6edf3]">Global unlocks per passport</h3>
-        <p className="text-xs text-[#7d8590]">
+        <h3 className="text-sm font-semibold text-text">Global unlocks per passport</h3>
+        <p className="text-xs text-muted">
           New visa-free, on-arrival, eVisa, or ETA destinations each passport adds that weren't already covered by the others. Click a passport to remove it.
         </p>
-        <div className="flex gap-px overflow-x-auto scrollbar-hide bg-[#30363d] border border-[#30363d] rounded-xl">
+        <div className="flex gap-px overflow-x-auto scrollbar-hide bg-border border border-border rounded-xl">
           {selected.map((code) => (
-            <div key={code} className="flex-1 min-w-[140px] bg-[#0d1117] flex flex-col">
+            <div key={code} className="flex-1 min-w-[140px] bg-bg flex flex-col">
               <button
                 onClick={() => removePassport(code)}
                 disabled={code === baseCode}
-                className={`flex items-center gap-2 px-3 py-2.5 border-b border-[#30363d] text-left ${
-                  code === baseCode ? 'cursor-default' : 'hover:bg-[#161b22] cursor-pointer'
+                className={`flex items-center gap-2 px-3 py-2.5 border-b border-border text-left ${
+                  code === baseCode ? 'cursor-default' : 'hover:bg-surface cursor-pointer'
                 }`}
               >
                 <FlagImg code={code} size={16} />
-                <span className="flex-1 min-w-0 text-sm text-[#e6edf3] truncate">{countries[code] ?? code}</span>
-                <span className="text-sm font-semibold text-[#2f81f7] shrink-0">+{unlocks[code]?.length ?? 0}</span>
+                <span className="flex-1 min-w-0 text-sm text-text truncate">{countries[code] ?? code}</span>
+                <span className="text-sm font-semibold text-accent shrink-0">+{unlocks[code]?.length ?? 0}</span>
               </button>
               <div className="flex-1 px-3 py-2 space-y-1.5 max-h-80 overflow-y-auto">
                 {(unlocks[code] ?? []).map((dest) => (
-                  <div key={dest} className="text-xs text-[#7d8590] truncate">
+                  <div key={dest} className="text-xs text-muted truncate">
                     {countries[dest] ?? dest}
                   </div>
                 ))}

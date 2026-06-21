@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Mirrors lib/theme.ts `colors`. If you change a value there, update here too. */
 :root {
   --bg: #0d1117;
   --surface: #161b22;

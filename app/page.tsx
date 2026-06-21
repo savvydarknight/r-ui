@@ -30,7 +30,7 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="flex flex-col items-center text-center gap-6">
 
-        <h1 className="text-4xl md:text-5xl font-bold text-[#e6edf3] leading-tight tracking-tight">
+        <h1 className="text-4xl md:text-5xl font-bold text-text leading-tight tracking-tight">
           Your passport,<br />explored.
         </h1>
 
@@ -41,15 +41,15 @@ export default async function HomePage() {
         <div className="flex items-center gap-4">
           <Link
             href="/rankings"
-            className="text-sm text-[#7d8590] hover:text-[#e6edf3] flex items-center gap-1.5 transition-colors"
+            className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
           >
             Browse rankings
             <ArrowRightIcon />
           </Link>
-          <span className="text-[#30363d]">·</span>
+          <span className="text-border">·</span>
           <Link
             href="/compare"
-            className="text-sm text-[#7d8590] hover:text-[#e6edf3] flex items-center gap-1.5 transition-colors"
+            className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
           >
             Compare passports
             <ArrowRightIcon />
@@ -59,15 +59,15 @@ export default async function HomePage() {
 
       {/* Quick visa checker */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-[#e6edf3]">Quick check</h2>
+        <h2 className="text-lg font-semibold text-text">Quick check</h2>
         <VisaCheckerWidget options={options} matrix={matrix} />
       </section>
 
       {/* Top 10 */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#e6edf3]">Top passports</h2>
-          <Link href="/rankings" className="text-sm text-[#7d8590] hover:text-[#2f81f7] transition-colors">
+          <h2 className="text-lg font-semibold text-text">Top passports</h2>
+          <Link href="/rankings" className="text-sm text-muted hover:text-accent transition-colors">
             All rankings
           </Link>
         </div>

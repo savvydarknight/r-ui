@@ -35,10 +35,10 @@ function StatItem({ value, label, suffix, active }: Stat & { active: boolean }) 
   const count = useCountUp(value, active)
   return (
     <div className="flex flex-col items-center gap-1">
-      <span className="text-3xl font-bold text-[#e6edf3] tabular-nums">
+      <span className="text-3xl font-bold text-text tabular-nums">
         {suffix === '×' ? `${count}×` : count.toLocaleString()}
       </span>
-      <span className="text-sm text-[#7d8590]">{label}</span>
+      <span className="text-sm text-muted">{label}</span>
     </div>
   )
 }
@@ -59,7 +59,7 @@ export default function StatsRow() {
   return (
     <div
       ref={ref}
-      className="grid grid-cols-2 md:grid-cols-4 gap-8 py-10 px-6 bg-[#161b22] border border-[#30363d] rounded-2xl"
+      className="grid grid-cols-2 md:grid-cols-4 gap-8 py-10 px-6 bg-surface border border-border rounded-2xl"
     >
       {STATS.map((s) => (
         <StatItem key={s.label} {...s} active={active} />

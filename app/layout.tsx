@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans bg-[#0d1117] text-[#e6edf3] antialiased`}>
+      <body className={`${inter.variable} font-sans bg-bg text-text antialiased`}>
         <Providers>
           <Navbar />
           <main className="min-h-screen">

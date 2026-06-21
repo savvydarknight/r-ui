@@ -55,7 +55,7 @@ export default function RankingsTable({ rows, countries }: Props) {
     return (
       <button
         onClick={() => toggleSort(k)}
-        className={`flex items-center gap-1 hover:text-[#e6edf3] transition-colors ${active ? 'text-[#2f81f7]' : 'text-[#7d8590]'}`}
+        className={`flex items-center gap-1 hover:text-text transition-colors ${active ? 'text-accent' : 'text-muted'}`}
       >
         {label}
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -73,7 +73,7 @@ export default function RankingsTable({ rows, countries }: Props) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search country or code…"
-          className="flex-1 px-4 py-2.5 bg-[#161b22] rounded-xl text-sm text-[#e6edf3] placeholder-[#7d8590] focus:outline-none transition-colors"
+          className="flex-1 px-4 py-2.5 bg-surface rounded-xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
         />
       </div>
 
@@ -84,8 +84,8 @@ export default function RankingsTable({ rows, countries }: Props) {
             onClick={() => setFilter(f)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               filter === f
-                ? 'bg-[#2f81f7] text-white'
-                : 'bg-[#161b22] border border-[#30363d] text-[#7d8590] hover:text-[#e6edf3] hover:border-[#7d8590]'
+                ? 'bg-accent text-white'
+                : 'bg-surface border border-border text-muted hover:text-text hover:border-muted'
             }`}
           >
             {f}
@@ -94,13 +94,13 @@ export default function RankingsTable({ rows, countries }: Props) {
       </div>
 
       {/* Desktop table */}
-      <div className="hidden md:block overflow-x-auto rounded-xl border border-[#30363d]">
+      <div className="hidden md:block overflow-x-auto rounded-xl border border-border">
         <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-[#161b22] border-b border-[#30363d]">
+          <thead className="sticky top-0 bg-surface border-b border-border">
             <tr>
               <th className="px-4 py-3 text-left"><SortBtn k="rank" label="#" /></th>
-              <th className="px-4 py-3 text-left text-[#7d8590] font-medium">Flag</th>
-              <th className="px-4 py-3 text-left text-[#7d8590] font-medium">Country</th>
+              <th className="px-4 py-3 text-left text-muted font-medium">Flag</th>
+              <th className="px-4 py-3 text-left text-muted font-medium">Country</th>
               <th className="px-4 py-3 text-right"><SortBtn k="score" label="Score" /></th>
               <th className="px-4 py-3 text-right"><SortBtn k="vf" label="VF" /></th>
               <th className="px-4 py-3 text-right"><SortBtn k="vo" label="VOA" /></th>
@@ -113,20 +113,20 @@ export default function RankingsTable({ rows, countries }: Props) {
             {filtered.map((row) => (
               <tr
                 key={row.passport}
-                className="border-b border-[#30363d]/50 hover:bg-[#21262d] transition-colors cursor-pointer group"
+                className="border-b border-border/50 hover:bg-surface2 transition-colors cursor-pointer group"
                 onClick={() => router.push(`/passport/${row.passport}`)}
               >
-                <td className="px-4 py-3 font-mono text-[#7d8590] text-xs">{row.rank}</td>
+                <td className="px-4 py-3 font-mono text-muted text-xs">{row.rank}</td>
                 <td className="px-4 py-3"><FlagImg code={row.passport} size={18} /></td>
-                <td className="px-4 py-3 text-[#e6edf3] group-hover:text-[#2f81f7] transition-colors font-medium">
+                <td className="px-4 py-3 text-text group-hover:text-accent transition-colors font-medium">
                   {countries[row.passport] ?? row.passport}
                 </td>
-                <td className="px-4 py-3 text-right font-semibold text-[#e6edf3]">{row.score}</td>
-                <td className="px-4 py-3 text-right text-[#3fb950]">{row.counts.vf}</td>
-                <td className="px-4 py-3 text-right text-[#d29922]">{row.counts.vo}</td>
-                <td className="px-4 py-3 text-right text-[#a371f7]">{row.counts.ev}</td>
-                <td className="px-4 py-3 text-right text-[#58a6ff]">{row.counts.et}</td>
-                <td className="px-4 py-3 text-right text-[#f85149]">{row.counts.vr}</td>
+                <td className="px-4 py-3 text-right font-semibold text-text">{row.score}</td>
+                <td className="px-4 py-3 text-right text-status-vf">{row.counts.vf}</td>
+                <td className="px-4 py-3 text-right text-status-vo">{row.counts.vo}</td>
+                <td className="px-4 py-3 text-right text-status-ev">{row.counts.ev}</td>
+                <td className="px-4 py-3 text-right text-status-et">{row.counts.et}</td>
+                <td className="px-4 py-3 text-right text-status-vr">{row.counts.vr}</td>
               </tr>
             ))}
           </tbody>
@@ -135,32 +135,32 @@ export default function RankingsTable({ rows, countries }: Props) {
 
       {/* Mobile cards */}
       <div className="md:hidden">
-        <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-[#7d8590] justify-end">
-          <span className="text-[#3fb950]">VF</span>
-          <span className="text-[#d29922]">VOA</span>
-          <span className="text-[#a371f7]">eVisa</span>
-          <span className="text-[#58a6ff]">ETA</span>
-          <span className="text-[#f85149]">Req</span>
+        <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-muted justify-end">
+          <span className="text-status-vf">VF</span>
+          <span className="text-status-vo">VOA</span>
+          <span className="text-status-ev">eVisa</span>
+          <span className="text-status-et">ETA</span>
+          <span className="text-status-vr">Req</span>
         </div>
-        <div className="border-t border-[#30363d]">
+        <div className="border-t border-border">
         {filtered.map((row) => (
           <Link
             key={row.passport}
             href={`/passport/${row.passport}`}
-            className="flex items-center gap-3 p-4 border-b border-[#30363d] last:border-b-0 transition-colors"
+            className="flex items-center gap-3 p-4 border-b border-border last:border-b-0 transition-colors"
           >
-            <span className="font-mono text-xs text-[#7d8590] w-8 shrink-0">#{row.rank}</span>
+            <span className="font-mono text-xs text-muted w-8 shrink-0">#{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
             <div className="flex-1 min-w-0 flex items-baseline gap-2">
-              <span className="text-sm font-medium text-[#e6edf3] truncate">{countries[row.passport] ?? row.passport}</span>
-              <span className="text-xs text-[#7d8590] shrink-0">Score {row.score}</span>
+              <span className="text-sm font-medium text-text truncate">{countries[row.passport] ?? row.passport}</span>
+              <span className="text-xs text-muted shrink-0">Score {row.score}</span>
             </div>
             <div className="flex items-center gap-2 text-xs shrink-0">
-              <span className="text-[#3fb950]">{row.counts.vf}</span>
-              <span className="text-[#d29922]">{row.counts.vo}</span>
-              <span className="text-[#a371f7]">{row.counts.ev}</span>
-              <span className="text-[#58a6ff]">{row.counts.et}</span>
-              <span className="text-[#f85149]">{row.counts.vr}</span>
+              <span className="text-status-vf">{row.counts.vf}</span>
+              <span className="text-status-vo">{row.counts.vo}</span>
+              <span className="text-status-ev">{row.counts.ev}</span>
+              <span className="text-status-et">{row.counts.et}</span>
+              <span className="text-status-vr">{row.counts.vr}</span>
             </div>
           </Link>
         ))}

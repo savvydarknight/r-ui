@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import { colors, statusColors } from './lib/theme'
 
 const config: Config = {
   content: [
@@ -13,13 +14,8 @@ const config: Config = {
         mono: ['ui-monospace', 'SF Mono', 'Consolas', 'monospace'],
       },
       colors: {
-        bg: '#0d1117',
-        surface: '#161b22',
-        surface2: '#21262d',
-        border: '#30363d',
-        text: '#e6edf3',
-        muted: '#7d8590',
-        accent: '#2f81f7',
+        ...colors,
+        status: statusColors,
       },
       maxWidth: {
         content: '1100px',

@@ -87,39 +87,39 @@ const statRows = [
       {/* Selectors */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
         <PassportSelect excludeCode={codeB} options={options} value={codeA} onChange={handleA} className="flex-1" />
-        <span className="text-center text-[#7d8590] font-medium">vs</span>
+        <span className="text-center text-muted font-medium">vs</span>
         <PassportSelect excludeCode={codeA} options={options} value={codeB} onChange={handleB} className="flex-1" />
         <button
           onClick={share}
-          className="px-4 py-3 bg-[#21262d] border border-[#30363d] text-[#7d8590] rounded-xl text-sm hover:text-[#e6edf3] transition-colors"
+          className="px-4 py-3 bg-surface2 border border-border text-muted rounded-xl text-sm hover:text-text transition-colors"
         >
           Share
         </button>
       </div>
 
       {/* Stats comparison */}
-      <div className="bg-[#161b22] border border-[#30363d] rounded-xl overflow-hidden">
-        <div className="grid grid-cols-[120px_1fr_1fr] border-b border-[#30363d]">
-          <div className="px-4 py-3 text-xs text-[#7d8590] font-medium">Metric</div>
-          <div className="px-4 py-3 flex items-center gap-2 border-l border-[#30363d]">
+      <div className="bg-surface border border-border rounded-xl overflow-hidden">
+        <div className="grid grid-cols-[120px_1fr_1fr] border-b border-border">
+          <div className="px-4 py-3 text-xs text-muted font-medium">Metric</div>
+          <div className="px-4 py-3 flex items-center gap-2 border-l border-border">
             <FlagImg code={codeA} size={16} />
-            <span className="text-sm font-medium text-[#e6edf3] truncate">{nameA}</span>
+            <span className="text-sm font-medium text-text truncate">{nameA}</span>
           </div>
-          <div className="px-4 py-3 flex items-center gap-2 border-l border-[#30363d]">
+          <div className="px-4 py-3 flex items-center gap-2 border-l border-border">
             <FlagImg code={codeB} size={16} />
-            <span className="text-sm font-medium text-[#e6edf3] truncate">{nameB}</span>
+            <span className="text-sm font-medium text-text truncate">{nameB}</span>
           </div>
         </div>
         {statRows.map(({ label, a, b, aVal, bVal, lowerBetter }) => {
           const aWins = lowerBetter ? aVal < bVal : aVal > bVal
           const bWins = lowerBetter ? bVal < aVal : bVal > aVal
           return (
-            <div key={label} className="grid grid-cols-[120px_1fr_1fr] border-b border-[#30363d]/50 last:border-0">
-              <div className="px-4 py-3 text-sm text-[#7d8590]">{label}</div>
-              <div className={`px-4 py-3 border-l border-[#30363d]/50 text-sm font-semibold ${aWins ? 'text-[#3fb950]' : 'text-[#e6edf3]'}`}>
+            <div key={label} className="grid grid-cols-[120px_1fr_1fr] border-b border-border/50 last:border-0">
+              <div className="px-4 py-3 text-sm text-muted">{label}</div>
+              <div className={`px-4 py-3 border-l border-border/50 text-sm font-semibold ${aWins ? 'text-status-vf' : 'text-text'}`}>
                 {a}
               </div>
-              <div className={`px-4 py-3 border-l border-[#30363d]/50 text-sm font-semibold ${bWins ? 'text-[#3fb950]' : 'text-[#e6edf3]'}`}>
+              <div className={`px-4 py-3 border-l border-border/50 text-sm font-semibold ${bWins ? 'text-status-vf' : 'text-text'}`}>
                 {b}
               </div>
             </div>
@@ -150,15 +150,15 @@ function CompareSection({
   const visible = showAll ? codes : codes.slice(0, CAP)
 
   return (
-    <div className="bg-[#161b22] border border-[#30363d] rounded-xl overflow-hidden">
+    <div className="bg-surface border border-border rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 hover:bg-[#21262d] transition-colors"
+        className="w-full flex items-center justify-between px-5 py-4 hover:bg-surface2 transition-colors"
       >
-        <span className="text-sm font-medium text-[#e6edf3]">
-          {title} <span className="text-[#7d8590] font-normal">({count})</span>
+        <span className="text-sm font-medium text-text">
+          {title} <span className="text-muted font-normal">({count})</span>
         </span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className={`text-[#7d8590] transition-transform ${open ? 'rotate-180' : ''}`}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className={`text-muted transition-transform ${open ? 'rotate-180' : ''}`}>
           <path d="M3 5L7 9L11 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
@@ -169,7 +169,7 @@ function CompareSection({
               <a
                 key={code}
                 href={`/country/${code}`}
-                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#21262d] border border-[#30363d] rounded-lg text-xs text-[#e6edf3] hover:border-[#2f81f7]/50 transition-colors"
+                className="flex items-center gap-1.5 px-2.5 py-1 bg-surface2 border border-border rounded-lg text-xs text-text hover:border-accent/50 transition-colors"
               >
                 <FlagImg code={code} size={12} />
                 {countries[code] ?? code}
@@ -179,7 +179,7 @@ function CompareSection({
           {codes.length > CAP && (
             <button
               onClick={() => setShowAll((s) => !s)}
-              className="text-xs text-[#7d8590] hover:text-[#2f81f7] transition-colors"
+              className="text-xs text-muted hover:text-accent transition-colors"
             >
               {showAll ? 'Show less' : `Show all ${codes.length}`}
             </button>
