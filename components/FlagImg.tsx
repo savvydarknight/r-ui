@@ -55,7 +55,7 @@ return (
     style={{ ...dims, objectFit: 'contain' }}
     alt={code}
     loading="lazy"
-    className={`inline-block rounded-[2px] bg-surface ${className}`}
+    className={`inline-block rounded-[2px] bg-none ${className}`}
     onError={() => setSrc(null)}
   />
 )
