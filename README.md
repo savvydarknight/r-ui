@@ -7,7 +7,7 @@ Public-facing read-only web app for exploring passport mobility data.
 - **Next.js 14** (App Router) — SSG, all pages pre-rendered at build time
 - **TypeScript** — strict mode
 - **Tailwind CSS** — utility-first styling
-
+-  
 ## Data
 
 All data fetched at build time from `cictehro/passport-index` via raw GitHub URLs. No database, no backend, no auth.
