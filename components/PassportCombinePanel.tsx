@@ -118,9 +118,9 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-sm font-semibold text-text">Global unlocks per passport</h3>
+        <h3 className="text-sm font-semibold text-text">Harness the power of global mobility</h3>
         <p className="text-xs text-muted">
-          New visa-free, on-arrival, eVisa, or ETA destinations each passport adds that weren't already covered by the others. Click a passport to remove it.
+          New visa-free, on-arrival, eVisa, or ETA destinations each passport adds. Click a passport to remove it.
         </p>
         <div className="flex gap-px overflow-x-auto scrollbar-hide bg-border border border-border rounded-xl">
           {selected.map((code) => (
