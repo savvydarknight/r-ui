@@ -120,19 +120,6 @@ export default async function PassportDetailPage({ params }: Props) {
         <div key={continent} className="flex flex-1 items-center gap-3">
           <span className="text-sm text-text flex-1">{continent}</span>
           <span className="text-sm text-muted">{pct}%</span>
-          <svg width="40" height="40" viewBox="0 0 40 40" className="shrink-0 -rotate-90">
-            <circle cx="20" cy="20" r={radius} fill="none" strokeWidth="3" className="stroke-surface" />
-            <circle
-              cx="20"
-              cy="20"
-              r={radius}
-              fill="none"
-              strokeWidth="3"
-              strokeLinecap="round"
-              className="stroke-accent"
-              style={{ strokeDasharray: circumference, strokeDashoffset: offset }}
-            />
-          </svg>
         </div>
       )
     })}
