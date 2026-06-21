@@ -63,7 +63,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors shrink-0 ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors shrink-0 ${
               tab === key
                 ? 'bg-accent text-white'
                 : 'bg-surface border border-border text-muted hover:text-text'
