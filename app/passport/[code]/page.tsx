@@ -117,7 +117,7 @@ export default async function PassportDetailPage({ params }: Props) {
       const circumference = 2 * Math.PI * radius
       const offset = circumference - (pct / 100) * circumference
       return (
-        <div key={continent} className="flex items-center gap-3">
+        <div key={continent} className="flex flex-1 items-center gap-3">
           <span className="text-sm text-text flex-1">{continent}</span>
           <span className="text-sm text-muted">{pct}%</span>
           <svg width="40" height="40" viewBox="0 0 40 40" className="shrink-0 -rotate-90">
@@ -145,7 +145,7 @@ export default async function PassportDetailPage({ params }: Props) {
     href={`/compare?a=${code}&b=US`}
     className="inline-flex items-center justify-center px-4 py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/50 transition-colors"
   >
-    Compare with another passport
+    Compare
   </Link>
   <Link
     href={`/passport/${code}/combine`}
