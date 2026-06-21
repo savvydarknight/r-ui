@@ -8,7 +8,7 @@ import {
   fetchVisaFreeCounts,
   getPassportRoutes,
 } from '@/lib/data'
-import { countRoutesByStatus, STATUS_LABELS, STATUS_COLORS, getContinent, CONTINENTS } from '@/lib/utils'
+import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
@@ -66,11 +66,11 @@ export default async function PassportDetailPage({ params }: Props) {
   const nearby = rankings.filter((r) => Math.abs(r.rank - rank) <= 3 && r.passport !== code)
 
   const STAT_CARDS = [
-    { key: 'vf', label: 'Visa Free', color: STATUS_COLORS.vf },
-    { key: 'vo', label: 'Visa on Arrival', color: STATUS_COLORS.vo },
-    { key: 'ev', label: 'eVisa', color: STATUS_COLORS.ev },
-    { key: 'et', label: 'ETA', color: STATUS_COLORS.et },
-    { key: 'vr', label: 'Visa Required', color: STATUS_COLORS.vr },
+    { key: 'vf', label: 'Visa Free' },
+    { key: 'vo', label: 'Visa on Arrival' },
+    { key: 'ev', label: 'eVisa' },
+    { key: 'et', label: 'ETA' },
+    { key: 'vr', label: 'Visa Required' },
   ]
 
   return (
@@ -89,38 +89,16 @@ export default async function PassportDetailPage({ params }: Props) {
             </div>
           </div>
         </div>
-        <Link
-          href={`/compare?a=${code}&b=US`}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/50 transition-colors"
-        >
-          Compare with another passport
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L8 4M11 7L8 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </Link>
-        
-        <Link
-  href={`/passport/${code}/combine`}
-  className="inline-flex items-center justify-center px-4 py-2 bg-surface border border-border rounded-xl text-muted hover:text-accent hover:border-accent/50 transition-colors"
-  aria-label="Combine with other passports"
->
-  Improve
-</Link>
       </section>
 
       {/* Access breakdown */}
 <section className="space-y-3">
-  <div className="flex h-1 rounded-full overflow-hidden bg-surface">
-    {STAT_CARDS.map(({ key, color }) => {
-      const pct = (counts[key as keyof typeof counts] / routes.length) * 100
-      return pct > 0 ? <div key={key} style={{ width: `${pct}%`, backgroundColor: color }} /> : null
-    })}
-  </div>
-  <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-3">
-    {STAT_CARDS.map(({ key, label, color }) => {
+  <div className="space-y-2">
+    {STAT_CARDS.map(({ key, label }) => {
       const count = counts[key as keyof typeof counts]
       const pct = Math.round((count / routes.length) * 100)
       return (
         <div key={key} className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
           <span className="text-sm font-semibold text-text">{count}</span>
           <span className="text-sm text-muted">{label}</span>
           <span className="text-sm text-muted ml-auto">{pct}%</span>
@@ -134,16 +112,47 @@ export default async function PassportDetailPage({ params }: Props) {
 <section className="space-y-3">
   <h2 className="text-lg font-semibold text-text">World reach</h2>
   <div className="space-y-2.5">
-    {continentReach.map(({ continent, total, accessible, pct }) => (
-      <div key={continent} className="flex items-center gap-3">
-        <span className="text-sm text-text w-24 shrink-0">{continent}</span>
-        <div className="flex-1 h-1 rounded-full bg-surface overflow-hidden">
-          <div className="h-full bg-accent rounded-full" style={{ width: `${pct}%` }} />
+    {continentReach.map(({ continent, pct }) => {
+      const radius = 16
+      const circumference = 2 * Math.PI * radius
+      const offset = circumference - (pct / 100) * circumference
+      return (
+        <div key={continent} className="flex items-center gap-3">
+          <span className="text-sm text-text flex-1">{continent}</span>
+          <span className="text-sm text-muted">{pct}%</span>
+          <svg width="40" height="40" viewBox="0 0 40 40" className="shrink-0 -rotate-90">
+            <circle cx="20" cy="20" r={radius} fill="none" strokeWidth="3" className="stroke-surface" />
+            <circle
+              cx="20"
+              cy="20"
+              r={radius}
+              fill="none"
+              strokeWidth="3"
+              strokeLinecap="round"
+              className="stroke-accent"
+              style={{ strokeDasharray: circumference, strokeDashoffset: offset }}
+            />
+          </svg>
         </div>
-        <span className="text-xs text-muted w-20 shrink-0 text-right">{accessible}/{total} · {pct}%</span>
-      </div>
-    ))}
+      )
+    })}
   </div>
+</section>
+
+{/* Compare / Improve */}
+<section className="grid grid-cols-2 gap-3">
+  <Link
+    href={`/compare?a=${code}&b=US`}
+    className="inline-flex items-center justify-center px-4 py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/50 transition-colors"
+  >
+    Compare with another passport
+  </Link>
+  <Link
+    href={`/passport/${code}/combine`}
+    className="inline-flex items-center justify-center px-4 py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-accent hover:border-accent/50 transition-colors"
+  >
+    Improve
+  </Link>
 </section>
 
       {/* Destination list */}
