@@ -16,7 +16,7 @@
 
 export const colors = {
   bg: '#0d1117',
-  surface: '#272A30',
+  surface: '#1E2125',
   surface2: '#32363A',
   border: '#30363d',
   text: '#E5EAEE',
