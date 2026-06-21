@@ -128,7 +128,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
               <button
                 onClick={() => removePassport(code)}
                 disabled={code === baseCode}
-                className={`flex items-center gap-2 px-3 py-2.5 border-b border-border text-left ${
+                className={`flex items-center gap-2 px-3 py-3 border-b border-border text-left ${
                   code === baseCode ? 'cursor-default' : 'hover:bg-surface cursor-pointer'
                 }`}
               >
@@ -136,7 +136,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
                 <span className="flex-1 min-w-0 text-sm text-text truncate">{countries[code] ?? code}</span>
                 <span className="text-sm font-semibold text-accent shrink-0">+{unlocks[code]?.length ?? 0}</span>
               </button>
-              <div className="flex-1 px-3 py-2 space-y-2 max-h-150 overflow-y-auto">
+              <div className="flex-1 px-3 py-2 space-y-2 max-h-[300px] overflow-y-auto">
                 {(unlocks[code] ?? []).map((dest) => (
                   <div key={dest} className="text-sm text-muted truncate">
                     {countries[dest] ?? dest}
