@@ -8,7 +8,7 @@ import HomePassportSearch from '@/components/HomePassportSearch'
 
 export const metadata: Metadata = {
   title: 'Passport Index — Your passport, explored.',
-  description: '199 passports. 227 destinations. Instantly explore visa requirements and mobility scores worldwide.',
+  description: 'World leading instant visa requirements and mobility scores platform.',
 }
 
 export default async function HomePage() {
