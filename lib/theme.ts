@@ -17,11 +17,11 @@
 export const colors = {
   bg: '#0d1117',
   surface: '#161b22',
-  surface2: '#21262d',
+  surface2: '#32363A',
   border: '#30363d',
-  text: '#e6edf3',
-  muted: '#7d8590',
-  accent: '#2f81f7',
+  text: '#E5EAEE',
+  muted: '#A2A9B2',
+  accent: '#3D7CD4',
 } as const
 
 export const statusColors = {
