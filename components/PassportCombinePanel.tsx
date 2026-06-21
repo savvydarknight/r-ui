@@ -100,7 +100,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
         )}
         <button
           onClick={share}
-          className="px-4 py-3 bg-surface2 border border-border text-muted rounded-xl text-sm hover:text-text transition-colors shrink-0"
+          className="px-4 py-2.5 bg-surface2 border border-border text-muted rounded-xl text-sm hover:text-text transition-colors shrink-0"
         >
           Share
         </button>
