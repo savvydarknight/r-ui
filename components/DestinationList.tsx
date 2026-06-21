@@ -79,7 +79,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={`Search ${mode === 'destination' ? 'destination' : 'passport'}…`}
-        className="w-full px-4 py-2.5 bg-surface rounded-xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
+        className="w-full px-4 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
       />
 
       <div className="md:grid md:grid-cols-3 md:gap-2 border-t border-border md:border-0">
