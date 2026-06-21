@@ -87,7 +87,6 @@ export default function PassportSelect({
         ) : (
           <span className="text-muted flex-1">{placeholder}</span>
         )}
-        <ChevronIcon open={open} />
       </button>
 
       {open && (
