@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { fetchCountries, fetchRankings, fetchMatrix, fetchScores } from '@/lib/data'
 import PassportCard from '@/components/PassportCard'
-import StatsRow from '@/components/StatsRow'
 import VisaCheckerWidget from '@/components/VisaCheckerWidget'
 import HomePassportSearch from '@/components/HomePassportSearch'
 
@@ -30,18 +29,10 @@ export default async function HomePage() {
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-16 space-y-20">
       {/* Hero */}
       <section className="flex flex-col items-center text-center gap-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#2f81f7]/10 border border-[#2f81f7]/20 rounded-full text-xs text-[#2f81f7] font-medium">
-          <GlobeIcon />
-          199 passports · 227 destinations · Updated 3x yearly
-        </div>
 
         <h1 className="text-4xl md:text-5xl font-bold text-[#e6edf3] leading-tight tracking-tight">
           Your passport,<br />explored.
         </h1>
-
-        <p className="text-[#7d8590] max-w-md text-base leading-relaxed">
-          Instant visa requirements for every passport-destination pair. No friction. No ads.
-        </p>
 
         <div className="w-full max-w-md">
           <HomePassportSearch options={options} />
@@ -93,8 +84,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Stats */}
-      <StatsRow />
     </div>
   )
 }
