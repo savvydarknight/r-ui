@@ -61,6 +61,9 @@ export default async function PassportDetailPage({ params }: Props) {
   const accessible = routes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr').length
   return { continent, total, accessible, pct: total ? Math.round((accessible / total) * 100) : 0 }
 })
+  const worldReachPct = routes.length
+    ? Math.round((routes.filter((r) => r.status !== 'vr').length / routes.length) * 100)
+    : 0
 
   // Nearby passports
   const nearby = rankings.filter((r) => Math.abs(r.rank - rank) <= 3 && r.passport !== code)
@@ -111,18 +114,18 @@ export default async function PassportDetailPage({ params }: Props) {
 {/* World reach */}
 <section className="space-y-3">
   <h2 className="text-lg font-semibold text-text">World reach</h2>
-  <div className="space-y-2.5">
-    {continentReach.map(({ continent, pct }) => {
-      const radius = 16
-      const circumference = 2 * Math.PI * radius
-      const offset = circumference - (pct / 100) * circumference
-      return (
-        <div key={continent} className="flex flex-1 items-center gap-3">
-          <span className="text-sm text-text flex-1">{continent}</span>
+  <div className="flex items-center gap-6">
+    <div className="flex-1 space-y-2.5">
+      {continentReach.map(({ continent, pct }) => (
+        <div key={continent} className="flex items-center gap-2">
+          <span className="text-sm text-text">{continent}</span>
           <span className="text-sm text-muted">{pct}%</span>
         </div>
-      )
-    })}
+      ))}
+    </div>
+    <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center flex-shrink-0">
+      <span className="text-sm font-semibold text-accent">{worldReachPct}%</span>
+    </div>
   </div>
 </section>
 
