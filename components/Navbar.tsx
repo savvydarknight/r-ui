@@ -104,17 +104,6 @@ export default function Navbar() {
             </Link>
           )
         })}
-        <div
-          className="mt-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-          style={{
-            transitionDelay: open ? `${150 + NAV_LINKS.length * 60}ms` : '0ms',
-            opacity: open ? 1 : 0,
-            filter: open ? 'blur(0px)' : 'blur(6px)',
-            transform: open ? 'scale(1)' : 'scale(0.9)',
-          }}
-        >
-          <ThemeToggle />
-        </div>
       </div>
     </>
   )
