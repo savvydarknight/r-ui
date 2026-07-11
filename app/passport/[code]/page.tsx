@@ -160,7 +160,7 @@ export default async function PassportDetailPage({ params }: Props) {
 {/* Compare / Improve */}
 <section className="grid grid-cols-2 gap-3">
   <Link
-    href={`/compare?a=${code}&b=US`}
+    href={`/compare?a=${code}`}
     className="inline-flex items-center justify-center px-4 py-2.5 border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/50 transition-colors"
   >
     Compare
