@@ -82,7 +82,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
         className="w-full px-4 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
       />
 
-      <div className="md:grid md:grid-cols-3 md:gap-2 border-t border-border md:border-0">
+      <div className="border border-border rounded-xl divide-y divide-border overflow-hidden">
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
@@ -91,7 +91,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       <Link
         key={code}
         href={href}
-        className="flex items-center gap-3 px-4 py-3 border-b border-border md:border md:rounded-xl hover:bg-surface transition-colors group"
+        className="flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group"
       >
               <FlagImg code={code} size={18} />
               <div className="flex-1 min-w-0">
