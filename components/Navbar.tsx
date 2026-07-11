@@ -86,20 +86,20 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-4 w-full px-6 py-3 text-2xl font-semibold transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`flex items-center gap-4 w-full px-6 py-3 text-2xl font-semibold transition-all duration-[380ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 active ? 'text-accent' : 'text-text hover:text-accent'
               }`}
               style={{
-                transitionDelay: open ? `${150 + i * 70}ms` : '0ms',
+                transitionDelay: open ? `${260 + i * 50}ms` : '0ms',
                 opacity: open ? 1 : 0,
-                transform: open ? 'translateX(0)' : 'translateX(-36px)',
+                transform: open ? 'translateX(0)' : 'translateX(-14px)',
               }}
             >
               <span
-                className="h-px bg-accent transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="h-px bg-accent transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 style={{
-                  width: open ? '20px' : '0px',
-                  transitionDelay: open ? `${150 + i * 70 + 130}ms` : '0ms',
+                  width: open ? '18px' : '0px',
+                  transitionDelay: open ? `${260 + i * 50 + 90}ms` : '0ms',
                 }}
               />
               {label}
