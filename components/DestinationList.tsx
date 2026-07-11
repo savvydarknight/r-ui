@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import type { Route, CountryMap } from '@/lib/types'
 import { STATUS_LABELS } from '@/lib/utils'
@@ -27,6 +27,8 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState(50)
   const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const sentinelRef = useRef<HTMLDivElement>(null)
   const PAGE = 50
 
   useEffect(() => {
@@ -70,6 +72,28 @@ export default function DestinationList({ routes, countries, mode }: Props) {
     })
   }, [routes, tab, query, mode, countries])
 
+  useEffect(() => {
+    const el = sentinelRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return
+        setShown((s) => {
+          if (s >= filtered.length) return s
+          setLoadingMore(true)
+          setTimeout(() => {
+            setShown((prev) => Math.min(prev + PAGE, filtered.length))
+            setLoadingMore(false)
+          }, 350)
+          return s
+        })
+      },
+      { rootMargin: '400px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [filtered.length])
+
   const visible = filtered.slice(0, shown)
 
   return (
@@ -99,9 +123,10 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       />
 
       <div
-        className="border border-border rounded-xl divide-y divide-border overflow-hidden lg:overflow-y-auto"
+        className="border border-border rounded-xl overflow-hidden lg:overflow-y-auto"
         style={maxHeight ? { maxHeight } : undefined}
       >
+        <div className="divide-y divide-border">
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
@@ -120,16 +145,14 @@ export default function DestinationList({ routes, countries, mode }: Props) {
             </Link>
           )
         })}
-      </div>
+        </div>
 
-      {shown < filtered.length && (
-        <button
-          onClick={() => setShown((s) => s + PAGE)}
-          className="w-full py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/40 transition-colors"
-        >
-          Show more ({filtered.length - shown} remaining)
-        </button>
-      )}
+        {(shown < filtered.length || loadingMore) && (
+          <div ref={sentinelRef} className="flex items-center justify-center py-5 border-t border-border">
+            <span className="w-5 h-5 border-2 border-border border-t-accent rounded-full animate-spin" />
+          </div>
+        )}
+      </div>
 
       {filtered.length === 0 && (
         <p className="text-sm text-muted py-8 text-center">No results</p>
