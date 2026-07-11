@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import PassportIndexLogo from './PassportIndexLogo'
-import ThemeToggle from './ThemeToggle'
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -48,7 +47,6 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
-            <ThemeToggle />
           </nav>
 
           <button
