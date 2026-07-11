@@ -80,8 +80,7 @@ export default async function PassportDetailPage({ params }: Props) {
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10">
       <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:items-start space-y-10 lg:space-y-0">
 
-      <div className="space-y-10">
-      {/* Hero */}
+      <div id="passport-first-column" className="space-y-10">
       <section className="flex flex-col sm:flex-row sm:items-end gap-6">
         <div className="flex items-center gap-4 flex-1">
           <FlagImg code={code} size={96} className="rounded" />
