@@ -24,7 +24,7 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
   const router = useRouter()
 
   const [codeA, setCodeA] = useState(searchParams?.get('a') ?? 'KE')
-  const [codeB, setCodeB] = useState(searchParams?.get('b') ?? 'US')
+  const [codeB, setCodeB] = useState(searchParams?.get('b') ?? '')
 
   function updateURL(a: string, b: string) {
     router.replace(`/compare?a=${a}&b=${b}`, { scroll: false })
@@ -97,6 +97,12 @@ const statRows = [
         </button>
       </div>
 
+      {!codeB ? (
+        <div className="border border-dashed border-border rounded-xl py-16 text-center text-sm text-muted">
+          Select a second passport to compare
+        </div>
+      ) : (
+      <>
       {/* Stats comparison */}
       <div className="bg-surface border border-border rounded-xl overflow-hidden">
         <div className="grid grid-cols-[120px_1fr_1fr] border-b border-border">
@@ -134,6 +140,8 @@ const statRows = [
         <CompareSection title={`Only ${nameB} gets Visa Free`} count={onlyB.length} codes={onlyB} countries={countries} />
         <CompareSection title="Neither gets Visa Free" count={neither.length} codes={neither} countries={countries} defaultOpen={false} />
       </div>
+      </>
+      )}
     </div>
   )
 }
