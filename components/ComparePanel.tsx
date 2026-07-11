@@ -23,7 +23,7 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
   const searchParams = useSearchParams()
   const router = useRouter()
 
-  const [codeA, setCodeA] = useState(searchParams?.get('a') ?? 'KE')
+  const [codeA, setCodeA] = useState(searchParams?.get('a') ?? '')
   const [codeB, setCodeB] = useState(searchParams?.get('b') ?? '')
 
   function updateURL(a: string, b: string) {
@@ -97,9 +97,9 @@ const statRows = [
         </button>
       </div>
 
-      {!codeB ? (
+      {!codeA || !codeB ? (
         <div className="border border-dashed border-border rounded-xl py-16 text-center text-sm text-muted">
-          Select a second passport to compare
+          Select {!codeA && !codeB ? 'two passports' : 'a second passport'} to compare
         </div>
       ) : (
       <>
