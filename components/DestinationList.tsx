@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import type { Route, CountryMap } from '@/lib/types'
 import { STATUS_LABELS } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
@@ -23,6 +24,7 @@ const TABS = [
 ]
 
 export default function DestinationList({ routes, countries, mode }: Props) {
+  const router = useRouter()
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState(50)
@@ -130,19 +132,24 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
-    const href = mode === 'destination' ? `/country/${code}` : `/passport/${code}`
     return (
-      <Link
+      <div
         key={code}
-        href={href}
-        className="flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group"
+        onClick={() => router.push(`/passport/${code}`)}
+        className="flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer"
       >
               <FlagImg code={code} size={18} />
               <div className="flex-1 min-w-0">
-                <span className="text-sm text-text group-hover:text-accent transition-colors font-medium">{name}</span>
+                <Link
+                  href={`/country/${code}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-sm text-text hover:text-accent hover:underline transition-colors font-medium"
+                >
+                  {name}
+                </Link>
               </div>
               <StatusBadge status={route.status} days={route.days} />
-            </Link>
+            </div>
           )
         })}
         </div>
