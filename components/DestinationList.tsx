@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import Link from 'next/link'
 import type { Route, CountryMap } from '@/lib/types'
 import { STATUS_LABELS } from '@/lib/utils'
@@ -26,7 +26,23 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
   const [shown, setShown] = useState(50)
+  const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined)
   const PAGE = 50
+
+  useEffect(() => {
+    function update() {
+      if (window.innerWidth < 1024) {
+        setMaxHeight(undefined)
+        return
+      }
+      const column = document.getElementById('passport-first-column')
+      const columnHeight = column?.offsetHeight ?? 0
+      setMaxHeight(Math.max(columnHeight, window.innerHeight))
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: routes.length, vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
@@ -82,7 +98,10 @@ export default function DestinationList({ routes, countries, mode }: Props) {
         className="w-full px-4 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
       />
 
-      <div className="border border-border rounded-xl divide-y divide-border overflow-hidden">
+      <div
+        className="border border-border rounded-xl divide-y divide-border overflow-hidden lg:overflow-y-auto"
+        style={maxHeight ? { maxHeight } : undefined}
+      >
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
