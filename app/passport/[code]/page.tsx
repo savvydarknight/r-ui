@@ -77,8 +77,10 @@ export default async function PassportDetailPage({ params }: Props) {
   ]
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10">
-      
+    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10">
+      <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:items-start space-y-10 lg:space-y-0">
+
+      <div className="space-y-10">
       {/* Hero */}
       <section className="flex flex-col sm:flex-row sm:items-end gap-6">
         <div className="flex items-center gap-4 flex-1">
@@ -124,9 +126,34 @@ export default async function PassportDetailPage({ params }: Props) {
       ))}
     </div>
     <div className="flex-1 flex items-center justify-center">
-      <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center flex-shrink-0">
-        <span className="text-sm font-semibold text-accent">{worldReachPct}%</span>
-      </div>
+      {(() => {
+        const size = 128
+        const stroke = 10
+        const radius = (size - stroke) / 2
+        const circumference = 2 * Math.PI * radius
+        const offset = circumference - (worldReachPct / 100) * circumference
+        return (
+          <div className="relative" style={{ width: size, height: size }}>
+            <svg width={size} height={size} className="-rotate-90">
+              <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--border)" strokeWidth={stroke} />
+              <circle
+                cx={size / 2}
+                cy={size / 2}
+                r={radius}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth={stroke}
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={offset}
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-xl font-bold text-text">{worldReachPct}%</span>
+            </div>
+          </div>
+        )
+      })()}
     </div>
   </div>
 </section>
@@ -146,7 +173,9 @@ export default async function PassportDetailPage({ params }: Props) {
     Improve
   </Link>
 </section>
+      </div>
 
+      <div className="space-y-10">
       {/* Destination list */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-text">Destinations</h2>
@@ -177,6 +206,9 @@ export default async function PassportDetailPage({ params }: Props) {
           </div>
         </section>
       )}
+      </div>
+
+      </div>
     </div>
   )
 }
