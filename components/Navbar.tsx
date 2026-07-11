@@ -73,7 +73,7 @@ export default function Navbar() {
 
       {/* Full-screen mobile menu overlay — circular reveal expanding from the toggle */}
       <div
-        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-bg flex flex-col items-center justify-center gap-2 transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-bg flex flex-col items-start justify-start pt-10 gap-1 transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${
           open ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
         style={{
@@ -88,16 +88,22 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`text-2xl font-semibold px-6 py-3 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`flex items-center gap-4 w-full px-6 py-3 text-2xl font-semibold transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 active ? 'text-accent' : 'text-text hover:text-accent'
               }`}
               style={{
-                transitionDelay: open ? `${150 + i * 60}ms` : '0ms',
+                transitionDelay: open ? `${150 + i * 70}ms` : '0ms',
                 opacity: open ? 1 : 0,
-                filter: open ? 'blur(0px)' : 'blur(6px)',
-                transform: open ? 'scale(1)' : 'scale(0.9)',
+                transform: open ? 'translateX(0)' : 'translateX(-36px)',
               }}
             >
+              <span
+                className="h-px bg-accent transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{
+                  width: open ? '20px' : '0px',
+                  transitionDelay: open ? `${150 + i * 70 + 130}ms` : '0ms',
+                }}
+              />
               {label}
             </Link>
           )
