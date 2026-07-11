@@ -118,8 +118,14 @@ export default function RankingsTable({ rows, countries }: Props) {
               >
                 <td className="px-4 py-3 font-mono text-muted text-xs">{row.rank}</td>
                 <td className="px-4 py-3"><FlagImg code={row.passport} size={18} /></td>
-                <td className="px-4 py-3 text-text group-hover:text-accent transition-colors font-medium">
-                  {countries[row.passport] ?? row.passport}
+                <td className="px-4 py-3 font-medium">
+                  <Link
+                    href={`/country/${row.passport}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-text hover:text-accent hover:underline transition-colors"
+                  >
+                    {countries[row.passport] ?? row.passport}
+                  </Link>
                 </td>
                 <td className="px-4 py-3 text-right font-semibold text-text">{row.score}</td>
                 <td className="px-4 py-3 text-right text-status-vf">{row.counts.vf}</td>
@@ -144,15 +150,21 @@ export default function RankingsTable({ rows, countries }: Props) {
         </div>
         <div className="border-t border-border">
         {filtered.map((row) => (
-          <Link
+          <div
             key={row.passport}
-            href={`/passport/${row.passport}`}
-            className="flex items-center gap-3 p-4 border-b border-border last:border-b-0 transition-colors"
+            onClick={() => router.push(`/passport/${row.passport}`)}
+            className="flex items-center gap-3 p-4 border-b border-border last:border-b-0 transition-colors cursor-pointer active:bg-surface2"
           >
             <span className="font-mono text-xs text-muted w-8 shrink-0">#{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
             <div className="flex-1 min-w-0 flex items-baseline gap-2">
-              <span className="text-sm font-medium text-text truncate">{countries[row.passport] ?? row.passport}</span>
+              <Link
+                href={`/country/${row.passport}`}
+                onClick={(e) => e.stopPropagation()}
+                className="text-sm font-medium text-text hover:text-accent hover:underline truncate transition-colors"
+              >
+                {countries[row.passport] ?? row.passport}
+              </Link>
               <span className="text-xs text-muted shrink-0">Score {row.score}</span>
             </div>
             <div className="flex items-center gap-2 text-xs shrink-0">
@@ -162,7 +174,7 @@ export default function RankingsTable({ rows, countries }: Props) {
               <span className="text-status-et">{row.counts.et}</span>
               <span className="text-status-vr">{row.counts.vr}</span>
             </div>
-          </Link>
+          </div>
         ))}
         </div>
       </div>
