@@ -114,7 +114,7 @@ export default async function PassportDetailPage({ params }: Props) {
 {/* World reach */}
 <section className="space-y-3">
   <h2 className="text-lg font-semibold text-text">World reach</h2>
-  <div className="flex items-center gap-6 max-w-xs">
+  <div className="flex items-center justify-between">
     <div className="space-y-2.5">
       {continentReach.map(({ continent, pct }) => (
         <div key={continent} className="flex items-center gap-2">
