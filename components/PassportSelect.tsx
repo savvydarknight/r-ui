@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import type { PassportOption } from '@/lib/types'
 import FlagImg from './FlagImg'
 
@@ -11,6 +11,17 @@ interface PassportSelectProps {
   placeholder?: string
   className?: string
   excludeCode?: string
+}
+
+let geoPromise: Promise<string | null> | null = null
+function getGeoCountry(): Promise<string | null> {
+  if (!geoPromise) {
+    geoPromise = fetch('/api/geo')
+      .then((r) => r.json())
+      .then((d) => d.country ?? null)
+      .catch(() => null)
+  }
+  return geoPromise
 }
 
 export default function PassportSelect({
@@ -24,19 +35,28 @@ export default function PassportSelect({
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [activeIdx, setActiveIdx] = useState(-1)
+  const [geoCode, setGeoCode] = useState<string | null>(null)
   const ref = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  useEffect(() => { getGeoCountry().then(setGeoCode) }, [])
+
   const available = excludeCode ? options.filter((o) => o.code !== excludeCode) : options
+  const ordered = useMemo(() => {
+    if (!geoCode) return available
+    const match = available.find((o) => o.code === geoCode)
+    if (!match) return available
+    return [match, ...available.filter((o) => o.code !== geoCode)]
+  }, [available, geoCode])
   const selected = available.find((o) => o.code === value)
   const filtered = query
-    ? available.filter(
+    ? ordered.filter(
         (o) =>
           o.name.toLowerCase().includes(query.toLowerCase()) ||
           o.code.toLowerCase().includes(query.toLowerCase())
       )
-    : available
+    : ordered
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -121,6 +141,9 @@ export default function PassportSelect({
                   >
                     <FlagImg code={o.code} size={16} />
                     <span className="flex-1 text-left">{o.name}</span>
+                    {geoCode === o.code && !query && (
+                      <span className="text-[10px] font-medium text-accent/80 border border-accent/30 rounded-full px-1.5 py-0.5">Recommended</span>
+                    )}
                     <span className="font-mono text-xs text-muted">{o.code}</span>
                   </button>
                 </li>
