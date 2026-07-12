@@ -1,6 +1,6 @@
 import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption } from './types'
 
-const BASE = 'https://raw.githubusercontent.com/cictehro/passport-index/main'
+const BASE = 'https://passedex.onrender.com'
 
 export async function fetchCountries(): Promise<CountryMap> {
   const res = await fetch(`${BASE}/data/countries.json`, { next: { revalidate: 86400 } })
