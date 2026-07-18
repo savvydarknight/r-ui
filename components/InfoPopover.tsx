@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 import ConditionText from './ConditionText'
 
@@ -9,27 +9,53 @@ interface Props {
   sourceUrl?: string
 }
 
+const MARGIN = 8
+const WIDTH = 340
+
 export default function InfoPopover({ notes, sourceUrl }: Props) {
   const [open, setOpen] = useState(false)
   const [pinned, setPinned] = useState(false)
-  const [coords, setCoords] = useState({ top: 0, left: 0, flip: false })
+  const [ready, setReady] = useState(false)
+  const [coords, setCoords] = useState({ top: 0, left: 0 })
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  function computeCoords() {
-    const el = triggerRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const width = 320
-    const flip = rect.bottom + 160 > window.innerHeight
-    const left = Math.min(Math.max(rect.left - width + rect.width, 8), window.innerWidth - width - 8)
-    const top = flip ? rect.top - 8 : rect.bottom + 8
-    setCoords({ top, left, flip })
-  }
+  useLayoutEffect(() => {
+    if (!open) {
+      setReady(false)
+      return
+    }
+    const trigger = triggerRef.current
+    const panel = panelRef.current
+    if (!trigger || !panel) return
+
+    const triggerRect = trigger.getBoundingClientRect()
+    const panelRect = panel.getBoundingClientRect()
+
+    let left = triggerRect.right - panelRect.width
+    left = Math.min(Math.max(left, MARGIN), window.innerWidth - panelRect.width - MARGIN)
+
+    const spaceBelow = window.innerHeight - triggerRect.bottom - MARGIN
+    const spaceAbove = triggerRect.top - MARGIN
+    let top: number
+
+    if (panelRect.height <= spaceBelow) {
+      top = triggerRect.bottom + MARGIN
+    } else if (panelRect.height <= spaceAbove) {
+      top = triggerRect.top - panelRect.height - MARGIN
+    } else {
+      top = spaceAbove >= spaceBelow ? MARGIN : window.innerHeight - panelRect.height - MARGIN
+    }
+
+    top = Math.min(Math.max(top, MARGIN), window.innerHeight - panelRect.height - MARGIN)
+
+    setCoords({ top, left })
+    setReady(true)
+  }, [open, notes])
 
   function show() {
     if (closeTimer.current) clearTimeout(closeTimer.current)
-    computeCoords()
     setOpen(true)
   }
 
@@ -38,10 +64,10 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     closeTimer.current = setTimeout(() => setOpen(false), 120)
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!pinned) return
     function onDocClick(e: MouseEvent) {
-      if (triggerRef.current?.contains(e.target as Node)) return
+      if (triggerRef.current?.contains(e.target as Node) || panelRef.current?.contains(e.target as Node)) return
       setPinned(false)
       setOpen(false)
     }
@@ -55,17 +81,6 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
       document.removeEventListener('keydown', onKey)
     }
   }, [pinned])
-
-  useEffect(() => {
-    if (!open) return
-    function onScroll() { computeCoords() }
-    window.addEventListener('scroll', onScroll, true)
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll, true)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [open])
 
   return (
     <>
@@ -83,10 +98,19 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
       </button>
       {open && typeof document !== 'undefined' && createPortal(
         <div
+          ref={panelRef}
           onMouseEnter={show}
           onMouseLeave={scheduleHide}
-          style={{ position: 'fixed', top: coords.flip ? undefined : coords.top, bottom: coords.flip ? window.innerHeight - coords.top : undefined, left: coords.left, width: 320, zIndex: 60 }}
-          className="p-4 bg-surface2 border border-border rounded-xl shadow-xl"
+          style={{
+            position: 'fixed',
+            top: coords.top,
+            left: coords.left,
+            width: `min(${WIDTH}px, calc(100vw - ${MARGIN * 2}px))`,
+            maxHeight: `calc(100vh - ${MARGIN * 2}px)`,
+            opacity: ready ? 1 : 0,
+            zIndex: 60,
+          }}
+          className="overflow-y-auto p-4 bg-surface2 border border-border rounded-xl shadow-xl transition-opacity"
         >
           <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5">Conditions</p>
           <ConditionText notes={notes} sourceUrl={sourceUrl} />
