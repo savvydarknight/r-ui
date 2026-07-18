@@ -54,6 +54,20 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     setReady(true)
   }, [open, notes])
 
+  useLayoutEffect(() => {
+    if (!open) return
+    function close() {
+      setOpen(false)
+      setPinned(false)
+    }
+    window.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
+    return () => {
+      window.removeEventListener('scroll', close, true)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
   function show() {
     if (closeTimer.current) clearTimeout(closeTimer.current)
     setOpen(true)
