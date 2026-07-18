@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
   title: 'Passport Index — Explore Global Mobility',
-  description: 'Explore passport rankings, visa requirements, and mobility scores for 199 passports and 227 destinations.',
+  description: 'Explore passport rankings, visa requirements, and mobility scores for 195 passports and 198 destinations.',
   manifest: '/manifest.webmanifest',
   icons: {
     apple: '/icons/apple-touch-icon.png',
