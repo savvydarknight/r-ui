@@ -92,10 +92,6 @@ export default function VisaCheckerFull({ options, matrix, routeMeta, visaFreeCo
             <StatusBadge status={result.status} days={result.days} size="md" />
           </div>
 
-          {result.days && result.days !== '0' && (
-            <p className="text-sm text-muted">Stay up to <span className="text-text font-medium">{result.days} days</span> without a visa.</p>
-          )}
-
           {result.notes && (
             <div className="pt-2 border-t border-border">
               <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5 pt-3">Conditions</p>
@@ -104,12 +100,12 @@ export default function VisaCheckerFull({ options, matrix, routeMeta, visaFreeCo
           )}
 
           {result.sourceUrl && (
-            <div className="flex items-center gap-2 text-xs text-muted/70">
-              <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-muted transition-colors underline underline-offset-2">
-                Source
+            <div className="flex items-center gap-2">
+              <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer" className="opacity-50 hover:opacity-80 transition-opacity" title="View source on Wikipedia">
+                <img src="https://en.wikipedia.org/static/favicon.ico" alt="Wikipedia" width={14} height={14} />
               </a>
               {result.confidence !== 'unverified' && (
-                <span className="capitalize">· {result.confidence}</span>
+                <span className="text-xs text-muted/70 capitalize">{result.confidence}</span>
               )}
             </div>
           )}

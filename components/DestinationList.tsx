@@ -30,6 +30,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   const [shown, setShown] = useState(50)
   const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [expanded, setExpanded] = useState<Set<string>>(new Set())
   const sentinelRef = useRef<HTMLDivElement>(null)
   const PAGE = 50
 
@@ -98,6 +99,15 @@ export default function DestinationList({ routes, countries, mode }: Props) {
 
   const visible = filtered.slice(0, shown)
 
+  function toggleExpanded(code: string) {
+    setExpanded((prev) => {
+      const next = new Set(prev)
+      if (next.has(code)) next.delete(code)
+      else next.add(code)
+      return next
+    })
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex gap-2 overflow-x-auto scrollbar-hide">
@@ -132,26 +142,44 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
+    const isOpen = expanded.has(code)
     return (
-      <div
-        key={code}
-        onClick={() => router.push(`/passport/${code}`)}
-        className="flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer"
-      >
-              <FlagImg code={code} size={18} />
-              <div className="flex-1 min-w-0">
-                <Link
-                  href={`/country/${code}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="text-sm text-text hover:text-accent hover:underline transition-colors font-medium"
-                >
-                  {name}
-                </Link>
-              </div>
-              <StatusBadge status={route.status} days={route.days} />
-            </div>
-          )
-        })}
+      <div key={code}>
+        <div
+          onClick={() => router.push(`/passport/${code}`)}
+          className="flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer"
+        >
+          <FlagImg code={code} size={18} />
+          <div className="flex-1 min-w-0">
+            <Link
+              href={`/country/${code}`}
+              onClick={(e) => e.stopPropagation()}
+              className="text-sm text-text hover:text-accent hover:underline transition-colors font-medium"
+            >
+              {name}
+            </Link>
+          </div>
+          {route.notes && (
+            <button
+              onClick={(e) => { e.stopPropagation(); toggleExpanded(code) }}
+              className={`w-5 h-5 flex items-center justify-center rounded-full border transition-colors shrink-0 ${
+                isOpen ? 'bg-accent border-accent text-white' : 'border-border text-muted hover:text-text'
+              }`}
+              title="View conditions"
+            >
+              <span className="text-[11px] font-medium leading-none">i</span>
+            </button>
+          )}
+          <StatusBadge status={route.status} days={route.days} />
+        </div>
+        {isOpen && route.notes && (
+          <div className="px-4 pb-3 pl-[46px] -mt-1">
+            <p className="text-sm text-muted leading-relaxed">{route.notes}</p>
+          </div>
+        )}
+      </div>
+    )
+  })}
         </div>
 
         {(shown < filtered.length || loadingMore) && (
