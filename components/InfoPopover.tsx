@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useLayoutEffect } from 'react'
+import { useState, useRef, useLayoutEffect, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import ConditionText from './ConditionText'
 
@@ -12,19 +12,33 @@ interface Props {
 const MARGIN = 8
 const WIDTH = 340
 const OUTSIDE_CLOSE_MS = 400
+const ACTIVE_CHANGE_EVENT = 'info-popover-active-change'
 
 let activePopover: { el: HTMLElement; close: () => void } | null = null
+
+function broadcastActiveChange() {
+  window.dispatchEvent(new Event(ACTIVE_CHANGE_EVENT))
+}
 
 export default function InfoPopover({ notes, sourceUrl }: Props) {
   const [open, setOpen] = useState(false)
   const [pinned, setPinned] = useState(false)
   const [ready, setReady] = useState(false)
   const [fading, setFading] = useState(false)
+  const [anyPinned, setAnyPinned] = useState(false)
   const [coords, setCoords] = useState({ top: 0, left: 0 })
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const outsideCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    function sync() {
+      setAnyPinned(activePopover !== null)
+    }
+    window.addEventListener(ACTIVE_CHANGE_EVENT, sync)
+    return () => window.removeEventListener(ACTIVE_CHANGE_EVENT, sync)
+  }, [])
 
   function reposition() {
     const trigger = triggerRef.current
@@ -32,6 +46,12 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     if (!trigger || !panel) return
 
     const triggerRect = trigger.getBoundingClientRect()
+
+    if (triggerRect.bottom < 0 || triggerRect.top > window.innerHeight) {
+      closeNow()
+      return
+    }
+
     const panelRect = panel.getBoundingClientRect()
 
     let left = triggerRect.right - panelRect.width
@@ -100,7 +120,10 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     setOpen(false)
     setPinned(false)
     setFading(false)
-    if (activePopover?.el === triggerRef.current) activePopover = null
+    if (activePopover?.el === triggerRef.current) {
+      activePopover = null
+      broadcastActiveChange()
+    }
   }
 
   function requestOutsideClose() {
@@ -110,6 +133,10 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
       setOpen(false)
       setPinned(false)
       setFading(false)
+      if (activePopover?.el === triggerRef.current) {
+        activePopover = null
+        broadcastActiveChange()
+      }
     }, OUTSIDE_CLOSE_MS)
   }
 
@@ -132,6 +159,7 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
           if (next) {
             if (activePopover && activePopover.el !== triggerRef.current) activePopover.close()
             if (triggerRef.current) activePopover = { el: triggerRef.current, close: closeNow }
+            broadcastActiveChange()
             setPinned(true)
             show()
           } else {
@@ -140,7 +168,7 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
         }}
         onMouseEnter={show}
         onMouseLeave={scheduleHoverClose}
-        className="relative z-[56] -m-2 p-2"
+        className={`relative -m-2 p-2 ${anyPinned ? 'z-[56]' : ''}`}
         title="View conditions"
       >
         <span
