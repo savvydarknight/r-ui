@@ -1,3 +1,11 @@
+function stripCitations(text: string): string {
+  return text
+    .replace(/\[\s*(?:\d+|note\s*\d+)\s*\]/gi, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:)])/g, "$1")
+    .trim();
+}
+
 interface Props {
   notes: string
   sourceUrl?: string
@@ -5,10 +13,12 @@ interface Props {
 
 export default function ConditionText({ notes, sourceUrl }: Props) {
   if (!notes) return null
+  const clean = stripCitations(notes)
+  if (!clean) return null
 
   return (
     <p className="text-sm text-muted leading-relaxed">
-      {notes}
+      {clean}
       {sourceUrl && (
         <a
           href={sourceUrl}
