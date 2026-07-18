@@ -10,13 +10,19 @@ interface Props {
   onClose: () => void
 }
 
-const DISMISS_THRESHOLD = 110
+const DISMISS_DISTANCE = 90
+const DISMISS_VELOCITY = 0.6
 
 export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
   const [visible, setVisible] = useState(false)
   const [dragY, setDragY] = useState(0)
-  const dragging = useRef(false)
+  const [dragging, setDragging] = useState(false)
+  const [closing, setClosing] = useState(false)
   const startY = useRef(0)
+  const lastY = useRef(0)
+  const lastT = useRef(0)
+  const velocity = useRef(0)
+  const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true))
@@ -33,49 +39,73 @@ export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
     }
   }, [onClose])
 
+  function dismiss() {
+    setClosing(true)
+    setVisible(false)
+    setTimeout(onClose, 260)
+  }
+
   function onPointerDown(e: React.PointerEvent) {
-    dragging.current = true
+    if ((panelRef.current?.scrollTop ?? 0) > 0) return
+    setDragging(true)
     startY.current = e.clientY
+    lastY.current = e.clientY
+    lastT.current = performance.now()
+    velocity.current = 0
     e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   function onPointerMove(e: React.PointerEvent) {
-    if (!dragging.current) return
+    if (!dragging) return
     const delta = e.clientY - startY.current
-    if (delta > 0) setDragY(delta)
+    if (delta < 0) {
+      setDragY(0)
+      return
+    }
+    const now = performance.now()
+    const dt = now - lastT.current
+    if (dt > 0) velocity.current = (e.clientY - lastY.current) / dt
+    lastY.current = e.clientY
+    lastT.current = now
+    setDragY(delta)
   }
 
   function onPointerUp() {
-    if (!dragging.current) return
-    dragging.current = false
-    if (dragY > DISMISS_THRESHOLD) {
-      onClose()
+    if (!dragging) return
+    setDragging(false)
+    if (dragY > DISMISS_DISTANCE || velocity.current > DISMISS_VELOCITY) {
+      dismiss()
     } else {
       setDragY(0)
     }
   }
 
+  const progress = Math.min(dragY / 400, 1)
+
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end md:items-center md:justify-center">
       <div
-        onClick={onClose}
-        className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}
+        onClick={dismiss}
+        style={{ opacity: visible ? Math.max(1 - progress, 0.15) : 0 }}
+        className={`absolute inset-0 bg-black/60 ${dragging ? '' : 'transition-opacity duration-300'}`}
       />
       <div
-        style={dragY > 0 ? { transform: `translateY(${dragY}px)`, transition: 'none' } : undefined}
-        className={`relative w-full md:w-[440px] max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl overflow-y-auto transition-all duration-300 ${
+        ref={panelRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        style={{
+          transform: dragY > 0 ? `translateY(${dragY}px)` : undefined,
+          transition: dragging ? 'none' : closing ? 'transform 260ms cubic-bezier(0.4, 0, 1, 1)' : 'transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+        }}
+        className={`relative w-full md:w-[440px] max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl overflow-y-auto touch-pan-y ${
           visible ? 'translate-y-0 md:opacity-100' : 'translate-y-full md:translate-y-2 md:opacity-0'
         }`}
       >
-        <div
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          className="sticky top-0 flex items-center justify-between px-5 py-4 bg-surface2 border-b border-border cursor-grab touch-none"
-        >
+        <div className="sticky top-0 flex items-center justify-between px-5 py-4 bg-surface2 border-b border-border">
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Conditions</p>
-          <button onClick={onClose} className="text-muted hover:text-text transition-colors text-xl leading-none w-6 h-6 flex items-center justify-center">
+          <button onClick={dismiss} className="text-muted hover:text-text transition-colors text-xl leading-none w-6 h-6 flex items-center justify-center">
             ×
           </button>
         </div>

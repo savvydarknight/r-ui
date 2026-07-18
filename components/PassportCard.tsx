@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import FlagImg from './FlagImg'
 
+const SHORT_NAMES: Record<string, string> = {
+  'United Arab Emirates': 'UAE',
+}
+
 interface PassportCardProps {
   code: string
   name: string
@@ -9,6 +13,7 @@ interface PassportCardProps {
 }
 
 export default function PassportCard({ code, name, rank, score }: PassportCardProps) {
+  const displayName = SHORT_NAMES[name] ?? name
   return (
     <Link
       href={`/passport/${code}`}
@@ -16,7 +21,7 @@ export default function PassportCard({ code, name, rank, score }: PassportCardPr
     >
       <FlagImg code={code} size={35} className="rounded-sm" />
       <span className="text-sm font-medium text-text text-center leading-tight group-hover:text-accent transition-colors">
-        {name}
+        {displayName}
       </span>
       <div className="flex items-center gap-1.5 text-xs text-muted">
         <span className="text-accent font-semibold">{rank}</span>

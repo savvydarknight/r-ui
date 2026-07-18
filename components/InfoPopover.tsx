@@ -11,8 +11,7 @@ interface Props {
 
 const MARGIN = 8
 const WIDTH = 340
-const AUTO_DISMISS_MS = 1200
-const FADE_MS = 300
+const OUTSIDE_CLOSE_MS = 400
 
 export default function InfoPopover({ notes, sourceUrl }: Props) {
   const [open, setOpen] = useState(false)
@@ -22,9 +21,8 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
   const [coords, setCoords] = useState({ top: 0, left: 0 })
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const outsideCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useLayoutEffect(() => {
     if (!open) {
@@ -59,52 +57,43 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     setReady(true)
   }, [open, notes])
 
-  function clearTimers() {
-    if (closeTimer.current) clearTimeout(closeTimer.current)
-    if (autoTimer.current) clearTimeout(autoTimer.current)
-    if (fadeTimer.current) clearTimeout(fadeTimer.current)
-  }
-
-  function armAutoDismiss() {
-    if (autoTimer.current) clearTimeout(autoTimer.current)
-    if (fadeTimer.current) clearTimeout(fadeTimer.current)
-    autoTimer.current = setTimeout(() => {
-      setFading(true)
-      fadeTimer.current = setTimeout(() => {
-        setOpen(false)
-        setPinned(false)
-        setFading(false)
-      }, FADE_MS)
-    }, AUTO_DISMISS_MS)
+  function clearAllTimers() {
+    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current)
+    if (outsideCloseTimer.current) clearTimeout(outsideCloseTimer.current)
   }
 
   function show() {
-    clearTimers()
+    clearAllTimers()
     setFading(false)
     setOpen(true)
-    armAutoDismiss()
   }
 
-  function scheduleHide() {
+  function scheduleHoverClose() {
     if (pinned) return
-    closeTimer.current = setTimeout(() => setOpen(false), 120)
+    hoverCloseTimer.current = setTimeout(() => setOpen(false), 120)
   }
 
-  useLayoutEffect(() => {
-    if (!pinned) return
-    function onDocClick(e: MouseEvent) {
-      if (triggerRef.current?.contains(e.target as Node) || panelRef.current?.contains(e.target as Node)) return
-      setPinned(false)
+  function closeNow() {
+    clearAllTimers()
+    setOpen(false)
+    setPinned(false)
+    setFading(false)
+  }
+
+  function requestOutsideClose() {
+    if (outsideCloseTimer.current) clearTimeout(outsideCloseTimer.current)
+    setFading(true)
+    outsideCloseTimer.current = setTimeout(() => {
       setOpen(false)
-    }
-    document.addEventListener('mousedown', onDocClick)
-    return () => document.removeEventListener('mousedown', onDocClick)
-  }, [pinned])
+      setPinned(false)
+      setFading(false)
+    }, OUTSIDE_CLOSE_MS)
+  }
 
   useLayoutEffect(() => {
     if (!open) return
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') { setPinned(false); setOpen(false) }
+      if (e.key === 'Escape') closeNow()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -114,10 +103,16 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     <>
       <button
         ref={triggerRef}
-        onClick={(e) => { e.stopPropagation(); const next = !pinned; setPinned(next); if (next) show(); else setOpen(false) }}
+        onClick={(e) => {
+          e.stopPropagation()
+          const next = !pinned
+          setPinned(next)
+          if (next) show()
+          else closeNow()
+        }}
         onMouseEnter={show}
-        onMouseLeave={scheduleHide}
-        className="relative -m-2 p-2"
+        onMouseLeave={scheduleHoverClose}
+        className="relative z-[56] -m-2 p-2"
         title="View conditions"
       >
         <span
@@ -129,24 +124,32 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
         </span>
       </button>
       {open && typeof document !== 'undefined' && createPortal(
-        <div
-          ref={panelRef}
-          onMouseEnter={() => { clearTimers(); setFading(false) }}
-          onMouseLeave={scheduleHide}
-          style={{
-            position: 'fixed',
-            top: coords.top,
-            left: coords.left,
-            width: `min(${WIDTH}px, calc(100vw - ${MARGIN * 2}px))`,
-            maxHeight: `calc(100vh - ${MARGIN * 2}px)`,
-            opacity: ready && !fading ? 1 : 0,
-            zIndex: 60,
-          }}
-          className="overflow-y-auto p-4 bg-surface2 border border-border rounded-xl shadow-xl transition-opacity duration-300"
-        >
-          <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5">Conditions</p>
-          <ConditionText notes={notes} sourceUrl={sourceUrl} />
-        </div>,
+        <>
+          {pinned && (
+            <div
+              onClick={(e) => { e.stopPropagation(); requestOutsideClose() }}
+              style={{ position: 'fixed', inset: 0, zIndex: 55 }}
+            />
+          )}
+          <div
+            ref={panelRef}
+            onMouseEnter={() => { clearAllTimers(); setFading(false) }}
+            onMouseLeave={scheduleHoverClose}
+            style={{
+              position: 'fixed',
+              top: coords.top,
+              left: coords.left,
+              width: `min(${WIDTH}px, calc(100vw - ${MARGIN * 2}px))`,
+              maxHeight: `calc(100vh - ${MARGIN * 2}px)`,
+              opacity: ready && !fading ? 1 : 0,
+              zIndex: 60,
+            }}
+            className="overflow-y-auto p-4 bg-surface2 border border-border rounded-xl shadow-xl transition-opacity duration-300"
+          >
+            <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5">Conditions</p>
+            <ConditionText notes={notes} sourceUrl={sourceUrl} />
+          </div>
+        </>,
         document.body
       )}
     </>
