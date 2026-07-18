@@ -13,6 +13,8 @@ const MARGIN = 8
 const WIDTH = 340
 const OUTSIDE_CLOSE_MS = 400
 
+let activePopover: { el: HTMLElement; close: () => void } | null = null
+
 export default function InfoPopover({ notes, sourceUrl }: Props) {
   const [open, setOpen] = useState(false)
   const [pinned, setPinned] = useState(false)
@@ -78,6 +80,7 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     setOpen(false)
     setPinned(false)
     setFading(false)
+    if (activePopover?.el === triggerRef.current) activePopover = null
   }
 
   function requestOutsideClose() {
@@ -106,9 +109,14 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
         onClick={(e) => {
           e.stopPropagation()
           const next = !pinned
-          setPinned(next)
-          if (next) show()
-          else closeNow()
+          if (next) {
+            if (activePopover && activePopover.el !== triggerRef.current) activePopover.close()
+            if (triggerRef.current) activePopover = { el: triggerRef.current, close: closeNow }
+            setPinned(true)
+            show()
+          } else {
+            closeNow()
+          }
         }}
         onMouseEnter={show}
         onMouseLeave={scheduleHoverClose}

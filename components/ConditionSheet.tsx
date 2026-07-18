@@ -18,6 +18,7 @@ export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
   const [closing, setClosing] = useState(false)
+  const [snapBack, setSnapBack] = useState(false)
   const startY = useRef(0)
   const lastY = useRef(0)
   const lastT = useRef(0)
@@ -47,6 +48,7 @@ export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
 
   function onPointerDown(e: React.PointerEvent) {
     if ((panelRef.current?.scrollTop ?? 0) > 0) return
+    setSnapBack(false)
     setDragging(true)
     startY.current = e.clientY
     lastY.current = e.clientY
@@ -76,6 +78,7 @@ export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
     if (dragY > DISMISS_DISTANCE || velocity.current > DISMISS_VELOCITY) {
       dismiss()
     } else {
+      setSnapBack(true)
       setDragY(0)
     }
   }
@@ -97,7 +100,13 @@ export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
         onPointerCancel={onPointerUp}
         style={{
           transform: dragY > 0 ? `translateY(${dragY}px)` : undefined,
-          transition: dragging ? 'none' : closing ? 'transform 260ms cubic-bezier(0.4, 0, 1, 1)' : 'transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+          transition: dragging
+            ? 'none'
+            : closing
+            ? 'transform 260ms cubic-bezier(0.4, 0, 1, 1)'
+            : snapBack
+            ? 'transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1)'
+            : 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={`relative w-full md:w-[440px] max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl overflow-y-auto touch-pan-y ${
           visible ? 'translate-y-0 md:opacity-100' : 'translate-y-full md:translate-y-2 md:opacity-0'
