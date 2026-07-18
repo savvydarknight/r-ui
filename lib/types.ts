@@ -14,7 +14,19 @@ export interface Route {
   destination: string
   status: 'vf' | 'vo' | 'ev' | 'et' | 'vr'
   days: string
+  notes?: string
+  sourceUrl?: string
+  confidence?: string
 }
+
+export interface RouteMetaEntry {
+  notes: string
+  source_url: string
+  last_verified: string
+  confidence: string
+}
+
+export type RouteMetaMap = Record<string, RouteMetaEntry>
 
 export interface PassportData {
   code: string
