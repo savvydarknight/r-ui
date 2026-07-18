@@ -26,11 +26,7 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
   const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const outsideCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useLayoutEffect(() => {
-    if (!open) {
-      setReady(false)
-      return
-    }
+  function reposition() {
     const trigger = triggerRef.current
     const panel = panelRef.current
     if (!trigger || !panel) return
@@ -57,7 +53,31 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
 
     setCoords({ top, left })
     setReady(true)
+  }
+
+  useLayoutEffect(() => {
+    if (!open) {
+      setReady(false)
+      return
+    }
+    reposition()
   }, [open, notes])
+
+  useLayoutEffect(() => {
+    if (!open) return
+    let frame = 0
+    function onScrollOrResize() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(reposition)
+    }
+    window.addEventListener('scroll', onScrollOrResize, true)
+    window.addEventListener('resize', onScrollOrResize)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScrollOrResize, true)
+      window.removeEventListener('resize', onScrollOrResize)
+    }
+  }, [open])
 
   function clearAllTimers() {
     if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current)
