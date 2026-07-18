@@ -57,7 +57,7 @@ const countsB = countRoutesByStatus(routesB)
 const reachB = routesB.length ? Math.round(((routesB.length - countsB.vr) / routesB.length) * 100) : 0
 
 const statRows = [
-  { label: 'Rank', a: rankA?.rank ? `#${rankA.rank}` : '—', b: rankB?.rank ? `#${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
+  { label: 'Rank', a: rankA?.rank ? `${rankA.rank}` : '—', b: rankB?.rank ? `${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
   { label: 'Score', a: String(scores[codeA] ?? 0), b: String(scores[codeB] ?? 0), aVal: scores[codeA] ?? 0, bVal: scores[codeB] ?? 0, lowerBetter: false },
   { label: 'Visa Free', a: String(countsA.vf), b: String(countsB.vf), aVal: countsA.vf, bVal: countsB.vf, lowerBetter: false },
   { label: 'On Arrival', a: String(countsA.vo), b: String(countsB.vo), aVal: countsA.vo, bVal: countsB.vo, lowerBetter: false },

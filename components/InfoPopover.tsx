@@ -11,15 +11,20 @@ interface Props {
 
 const MARGIN = 8
 const WIDTH = 340
+const AUTO_DISMISS_MS = 1200
+const FADE_MS = 300
 
 export default function InfoPopover({ notes, sourceUrl }: Props) {
   const [open, setOpen] = useState(false)
   const [pinned, setPinned] = useState(false)
   const [ready, setReady] = useState(false)
+  const [fading, setFading] = useState(false)
   const [coords, setCoords] = useState({ top: 0, left: 0 })
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useLayoutEffect(() => {
     if (!open) {
@@ -54,23 +59,30 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
     setReady(true)
   }, [open, notes])
 
-  useLayoutEffect(() => {
-    if (!open) return
-    function close() {
-      setOpen(false)
-      setPinned(false)
-    }
-    window.addEventListener('scroll', close, true)
-    window.addEventListener('resize', close)
-    return () => {
-      window.removeEventListener('scroll', close, true)
-      window.removeEventListener('resize', close)
-    }
-  }, [open])
+  function clearTimers() {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    if (autoTimer.current) clearTimeout(autoTimer.current)
+    if (fadeTimer.current) clearTimeout(fadeTimer.current)
+  }
+
+  function armAutoDismiss() {
+    if (autoTimer.current) clearTimeout(autoTimer.current)
+    if (fadeTimer.current) clearTimeout(fadeTimer.current)
+    autoTimer.current = setTimeout(() => {
+      setFading(true)
+      fadeTimer.current = setTimeout(() => {
+        setOpen(false)
+        setPinned(false)
+        setFading(false)
+      }, FADE_MS)
+    }, AUTO_DISMISS_MS)
+  }
 
   function show() {
-    if (closeTimer.current) clearTimeout(closeTimer.current)
+    clearTimers()
+    setFading(false)
     setOpen(true)
+    armAutoDismiss()
   }
 
   function scheduleHide() {
@@ -85,16 +97,18 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
       setPinned(false)
       setOpen(false)
     }
+    document.addEventListener('mousedown', onDocClick)
+    return () => document.removeEventListener('mousedown', onDocClick)
+  }, [pinned])
+
+  useLayoutEffect(() => {
+    if (!open) return
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') { setPinned(false); setOpen(false) }
     }
-    document.addEventListener('mousedown', onDocClick)
     document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onDocClick)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [pinned])
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
 
   return (
     <>
@@ -103,17 +117,21 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
         onClick={(e) => { e.stopPropagation(); const next = !pinned; setPinned(next); if (next) show(); else setOpen(false) }}
         onMouseEnter={show}
         onMouseLeave={scheduleHide}
-        className={`w-5 h-5 flex items-center justify-center rounded-full border transition-colors shrink-0 ${
-          open ? 'bg-accent border-accent text-white' : 'border-border text-muted hover:text-text'
-        }`}
+        className="relative -m-2 p-2"
         title="View conditions"
       >
-        <span className="text-[11px] font-medium leading-none">i</span>
+        <span
+          className={`w-5 h-5 flex items-center justify-center rounded-full border transition-colors shrink-0 ${
+            open ? 'bg-accent border-accent text-white' : 'border-border text-muted hover:text-text'
+          }`}
+        >
+          <span className="text-[11px] font-medium leading-none">i</span>
+        </span>
       </button>
       {open && typeof document !== 'undefined' && createPortal(
         <div
           ref={panelRef}
-          onMouseEnter={show}
+          onMouseEnter={() => { clearTimers(); setFading(false) }}
           onMouseLeave={scheduleHide}
           style={{
             position: 'fixed',
@@ -121,10 +139,10 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
             left: coords.left,
             width: `min(${WIDTH}px, calc(100vw - ${MARGIN * 2}px))`,
             maxHeight: `calc(100vh - ${MARGIN * 2}px)`,
-            opacity: ready ? 1 : 0,
+            opacity: ready && !fading ? 1 : 0,
             zIndex: 60,
           }}
-          className="overflow-y-auto p-4 bg-surface2 border border-border rounded-xl shadow-xl transition-opacity"
+          className="overflow-y-auto p-4 bg-surface2 border border-border rounded-xl shadow-xl transition-opacity duration-300"
         >
           <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5">Conditions</p>
           <ConditionText notes={notes} sourceUrl={sourceUrl} />

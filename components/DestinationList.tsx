@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import type { Route, CountryMap } from '@/lib/types'
 import { STATUS_LABELS, normalizeSearch } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
@@ -11,6 +11,7 @@ import InfoPopover from './InfoPopover'
 import ConditionSheet from './ConditionSheet'
 
 const LONG_NOTES_THRESHOLD = 280
+const HIGHLIGHT_MS = 1200
 
 interface Props {
   routes: Route[]
@@ -27,15 +28,36 @@ const TABS = [
   { key: 'vr', label: 'Required' },
 ]
 
+function isBackNavigation() {
+  if (typeof performance === 'undefined') return false
+  const entries = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  return entries[0]?.type === 'back_forward'
+}
+
 export default function DestinationList({ routes, countries, mode }: Props) {
   const router = useRouter()
+  const pathname = usePathname()
+  const storageKey = `dl-scroll:${pathname}:${mode}`
+
   const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
-  const [shown, setShown] = useState(50)
+  const [shown, setShown] = useState<number>(() => {
+    if (typeof window === 'undefined' || !isBackNavigation()) return 50
+    try {
+      const raw = sessionStorage.getItem(storageKey)
+      return raw ? (JSON.parse(raw).shown as number) ?? 50 : 50
+    } catch {
+      return 50
+    }
+  })
   const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined)
   const [loadingMore, setLoadingMore] = useState(false)
   const [sheetCode, setSheetCode] = useState<string | null>(null)
+  const [highlightCode, setHighlightCode] = useState<string | null>(null)
   const sentinelRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const didMountFilters = useRef(false)
   const PAGE = 50
 
   useEffect(() => {
@@ -60,7 +82,6 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   }, [routes])
 
   const filtered = useMemo(() => {
-    setShown(50)
     let result = tab === 'all' ? routes : routes.filter((r) => r.status === tab)
     if (query) {
       const q = normalizeSearch(query)
@@ -80,16 +101,54 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   }, [routes, tab, query, mode, countries])
 
   useEffect(() => {
+    if (!didMountFilters.current) {
+      didMountFilters.current = true
+      return
+    }
+    setShown(50)
+  }, [tab, query])
+
+  useLayoutEffect(() => {
+    if (!isBackNavigation()) return
+    try {
+      const raw = sessionStorage.getItem(storageKey)
+      if (!raw) return
+      const { scrollTop } = JSON.parse(raw)
+      if (typeof scrollTop !== 'number') return
+      if (containerRef.current) containerRef.current.scrollTop = scrollTop
+      else window.scrollTo(0, scrollTop)
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    function save() {
+      const scrollTop = containerRef.current?.scrollTop ?? window.scrollY
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({ shown, scrollTop }))
+      } catch {}
+    }
+    const target = containerRef.current
+    target?.addEventListener('scroll', save)
+    window.addEventListener('scroll', save)
+    save()
+    return () => {
+      target?.removeEventListener('scroll', save)
+      window.removeEventListener('scroll', save)
+    }
+  }, [shown, storageKey])
+
+  useEffect(() => {
     const el = sentinelRef.current
     if (!el) return
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) return
-        setShown((s) => {
+        setShown((s: number) => {
           if (s >= filtered.length) return s
           setLoadingMore(true)
           setTimeout(() => {
-            setShown((prev) => Math.min(prev + PAGE, filtered.length))
+            setShown((prev: number) => Math.min(prev + PAGE, filtered.length))
             setLoadingMore(false)
           }, 350)
           return s
@@ -104,6 +163,17 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   const visible = filtered.slice(0, shown)
 
   const sheetRoute = sheetCode ? visible.find((r) => (mode === 'destination' ? r.destination : r.passport) === sheetCode) : null
+
+  function closeSheet() {
+    setSheetCode((prev) => {
+      if (prev) {
+        setHighlightCode(prev)
+        if (highlightTimer.current) clearTimeout(highlightTimer.current)
+        highlightTimer.current = setTimeout(() => setHighlightCode(null), HIGHLIGHT_MS)
+      }
+      return null
+    })
+  }
 
   return (
     <div className="space-y-4">
@@ -132,6 +202,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       />
 
       <div
+        ref={containerRef}
         className="border border-border rounded-xl overflow-hidden lg:overflow-y-auto"
         style={maxHeight ? { maxHeight } : undefined}
       >
@@ -144,7 +215,9 @@ export default function DestinationList({ routes, countries, mode }: Props) {
       <div
         key={code}
         onClick={() => router.push(`/passport/${code}`)}
-        className="flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer"
+        className={`flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer ${
+          highlightCode === code ? 'bg-surface2' : ''
+        }`}
       >
         <FlagImg code={code} size={18} />
         <div className="flex-1 min-w-0">
@@ -160,10 +233,12 @@ export default function DestinationList({ routes, countries, mode }: Props) {
           isLong ? (
             <button
               onClick={(e) => { e.stopPropagation(); setSheetCode(code) }}
-              className="w-5 h-5 flex items-center justify-center rounded-full border border-border text-muted hover:text-text transition-colors shrink-0"
+              className="relative -m-2 p-2"
               title="View conditions"
             >
-              <span className="text-[11px] font-medium leading-none">i</span>
+              <span className="w-5 h-5 flex items-center justify-center rounded-full border border-border text-muted hover:text-text transition-colors shrink-0">
+                <span className="text-[11px] font-medium leading-none">i</span>
+              </span>
             </button>
           ) : (
             <div onClick={(e) => e.stopPropagation()}>
@@ -177,7 +252,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   })}
         </div>
         {sheetRoute && sheetRoute.notes && (
-          <ConditionSheet notes={sheetRoute.notes} sourceUrl={sheetRoute.sourceUrl} onClose={() => setSheetCode(null)} />
+          <ConditionSheet notes={sheetRoute.notes} sourceUrl={sheetRoute.sourceUrl} onClose={closeSheet} />
         )}
 
         {(shown < filtered.length || loadingMore) && (

@@ -67,7 +67,7 @@ export default async function PassportOGImage({ params }: Props) {
         <div style={{ display: 'flex', gap: '48px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span style={{ color: colors.muted, fontSize: '16px' }}>Global rank</span>
-            <span style={{ color: colors.accent, fontSize: '48px', fontWeight: 700 }}>#{rank}</span>
+            <span style={{ color: colors.accent, fontSize: '48px', fontWeight: 700 }}>{rank}</span>
           </div>
           <div style={{ width: '1px', background: colors.border }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

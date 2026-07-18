@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rank = rankings.find((r) => r.passport === code)
   const vf = visaFreeCounts[code] ?? 0
   return {
-    title: `${name} Passport — Rank #${rank?.rank ?? '?'} | Passport Index`,
-    description: `${name} passport holders can visit ${vf} countries visa-free. Rank #${rank?.rank ?? '?'}, mobility score ${rank?.score ?? '?'}.`,
+    title: `${name} Passport — Rank ${rank?.rank ?? '?'} | Passport Index`,
+    description: `${name} passport holders can visit ${vf} countries visa-free. Rank ${rank?.rank ?? '?'}, mobility score ${rank?.score ?? '?'}.`,
   }
 }
 
@@ -87,7 +87,7 @@ export default async function PassportDetailPage({ params }: Props) {
           <div>
             <h1 className="text-3xl font-bold text-text">{name}</h1>
             <div className="flex items-center gap-3 mt-1 text-sm text-muted">
-              <span>Rank <span className="text-accent font-semibold">#{rank}</span></span>
+              <span>Rank <span className="text-accent font-semibold">{rank}</span></span>
               <span>·</span>
               <span>Mobility score <span className="text-text font-semibold">{score}</span></span>
             </div>
@@ -199,7 +199,7 @@ export default async function PassportDetailPage({ params }: Props) {
                   }`}
                 >
                   <FlagImg code={r.passport} size={16} />
-                  <span>#{r.rank} {countries[r.passport] ?? r.passport}</span>
+                  <span>{r.rank} {countries[r.passport] ?? r.passport}</span>
                 </Link>
               ))}
           </div>

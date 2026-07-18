@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { fetchCountries, fetchRankings, fetchMatrix, fetchScores } from '@/lib/data'
+import { fetchCountries, fetchRankings } from '@/lib/data'
 import PassportCard from '@/components/PassportCard'
-import VisaCheckerWidget from '@/components/VisaCheckerWidget'
 import HomePassportSearch from '@/components/HomePassportSearch'
 
 export const metadata: Metadata = {
@@ -12,11 +11,9 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [countries, rankings, scores, matrix] = await Promise.all([
+  const [countries, rankings] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
-    fetchScores(),
-    fetchMatrix(),
   ])
 
   const options = Object.entries(countries)
@@ -40,25 +37,12 @@ export default async function HomePage() {
 
         <div className="flex items-center gap-4">
           <Link
-            href="/rankings"
+            href="/visa-checker"
             className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
           >
-            Browse rankings
-          </Link>
-          <span className="text-border">·</span>
-          <Link
-            href="/compare"
-            className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
-          >
-            Compare passports
+            Visa Checker
           </Link>
         </div>
-      </section>
-
-      {/* Quick visa checker */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-text">Quick check</h2>
-        <VisaCheckerWidget options={options} matrix={matrix} />
       </section>
 
       {/* Top 10 */}

@@ -155,7 +155,7 @@ export default function RankingsTable({ rows, countries }: Props) {
             onClick={() => router.push(`/passport/${row.passport}`)}
             className="flex items-center gap-3 p-4 border-b border-border last:border-b-0 transition-colors cursor-pointer active:bg-surface2"
           >
-            <span className="font-mono text-xs text-muted w-8 shrink-0">#{row.rank}</span>
+            <span className="font-mono text-xs text-muted w-8 shrink-0">{row.rank}</span>
             <FlagImg code={row.passport} size={20} />
             <div className="flex-1 min-w-0 flex items-baseline gap-2">
               <Link
