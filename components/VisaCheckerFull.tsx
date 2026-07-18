@@ -6,6 +6,7 @@ import type { PassportOption, CountryMap, RouteMetaMap } from '@/lib/types'
 import PassportSelect from './PassportSelect'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
+import ConditionText from './ConditionText'
 import { STATUS_LABELS } from '@/lib/utils'
 
 interface Props {
@@ -95,17 +96,9 @@ export default function VisaCheckerFull({ options, matrix, routeMeta, visaFreeCo
           {result.notes && (
             <div className="pt-2 border-t border-border">
               <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5 pt-3">Conditions</p>
-              <p className="text-sm text-muted leading-relaxed">{result.notes}</p>
-            </div>
-          )}
-
-          {result.sourceUrl && (
-            <div className="flex items-center gap-2">
-              <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer" className="opacity-50 hover:opacity-80 transition-opacity" title="View source on Wikipedia">
-                <img src="https://en.wikipedia.org/static/favicon.ico" alt="Wikipedia" width={14} height={14} />
-              </a>
+              <ConditionText notes={result.notes} sourceUrl={result.sourceUrl} />
               {result.confidence !== 'unverified' && (
-                <span className="text-xs text-muted/70 capitalize">{result.confidence}</span>
+                <span className="inline-block mt-1.5 text-xs text-muted/70 capitalize">{result.confidence}</span>
               )}
             </div>
           )}
