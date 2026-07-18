@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { Route, CountryMap } from '@/lib/types'
-import { STATUS_LABELS } from '@/lib/utils'
+import { STATUS_LABELS, normalizeSearch } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
 
@@ -58,11 +58,11 @@ export default function DestinationList({ routes, countries, mode }: Props) {
     setShown(50)
     let result = tab === 'all' ? routes : routes.filter((r) => r.status === tab)
     if (query) {
-      const q = query.toLowerCase()
+      const q = normalizeSearch(query)
       result = result.filter((r) => {
         const code = mode === 'destination' ? r.destination : r.passport
         const name = countries[code] ?? code
-        return name.toLowerCase().includes(q) || code.toLowerCase().includes(q)
+        return normalizeSearch(name).includes(q) || normalizeSearch(code).includes(q)
       })
     }
     return [...result].sort((a, b) => {

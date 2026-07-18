@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import FlagImg from './FlagImg'
-import { STATUS_COLORS, getContinent, CONTINENTS } from '@/lib/utils'
+import { STATUS_COLORS, getContinent, CONTINENTS, normalizeSearch } from '@/lib/utils'
 import type { RankEntry, CountryMap, StatusCounts } from '@/lib/types'
 
 interface RankRow extends RankEntry {
@@ -32,11 +32,11 @@ export default function RankingsTable({ rows, countries }: Props) {
     else if (filter === 'Top 50') result = result.filter((r) => r.rank <= 50)
     else if (CONTINENTS.includes(filter)) result = result.filter((r) => getContinent(r.passport) === filter)
     if (query) {
-      const q = query.toLowerCase()
+      const q = normalizeSearch(query)
       result = result.filter(
         (r) =>
-          (countries[r.passport] ?? r.passport).toLowerCase().includes(q) ||
-          r.passport.toLowerCase().includes(q)
+          normalizeSearch(countries[r.passport] ?? r.passport).includes(q) ||
+          normalizeSearch(r.passport).includes(q)
       )
     }
     return [...result].sort((a, b) => {

@@ -1,6 +1,13 @@
 import type { Route, StatusCounts } from './types'
 import { statusLabels, statusColors, statusBg } from './theme'
 
+export function normalizeSearch(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
 export function flagImg(code: string): string {
   return `https://flagcdn.com/w40/${code.toLowerCase()}.png`
 }

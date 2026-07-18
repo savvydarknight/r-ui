@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import type { PassportOption } from '@/lib/types'
+import { normalizeSearch } from '@/lib/utils'
 import FlagImg from './FlagImg'
 
 interface PassportSelectProps {
@@ -53,8 +54,8 @@ export default function PassportSelect({
   const filtered = query
     ? ordered.filter(
         (o) =>
-          o.name.toLowerCase().includes(query.toLowerCase()) ||
-          o.code.toLowerCase().includes(query.toLowerCase())
+          normalizeSearch(o.name).includes(normalizeSearch(query)) ||
+          normalizeSearch(o.code).includes(normalizeSearch(query))
       )
     : ordered
 
