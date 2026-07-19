@@ -8,7 +8,7 @@ import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
-  title: 'Passport Index — Explore Global Mobility',
+  title: 'Passe — Explore Global Mobility',
   description: 'Explore passport rankings, visa requirements, and mobility scores for 195 passports and 198 destinations.',
   manifest: '/manifest.webmanifest',
   icons: {
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Passport Index',
+    title: 'Passe',
   },
   openGraph: {
-    title: 'Passport Index',
+    title: 'Passe',
     description: 'Explore passport rankings, visa requirements, and mobility scores.',
     type: 'website',
   },

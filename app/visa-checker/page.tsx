@@ -3,7 +3,7 @@ import { fetchCountries, fetchMatrix, fetchVisaFreeCounts, fetchRouteMeta } from
 import VisaCheckerFull from '@/components/VisaCheckerFull'
 
 export const metadata: Metadata = {
-  title: 'Visa Checker | Passport Index',
+  title: 'Visa Checker | Passe',
   description: 'Instantly check visa requirements for any passport-destination pair.',
 }
 

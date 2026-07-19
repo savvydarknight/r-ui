@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Passport Index',
-    short_name: 'Passport Index',
-    description: 'Explore passport rankings, visa requirements, and mobility scores for 199 passports and 227 destinations.',
+    name: 'Passe',
+    short_name: 'Passe',
+    description: 'Explore passport rankings, visa requirements, and mobility scores for 195 passports and 198 destinations.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0d1117',

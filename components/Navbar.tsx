@@ -32,8 +32,8 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-2.5 group">
             <PassportIndexLogo />
             <span className="text-sm tracking-tight text-text">
-              <span className="font-semibold group-hover:text-accent transition-colors">Passport</span>
-              <span className="text-accent"> Index</span>
+              <span className="font-semibold group-hover:text-accent transition-colors">Pass</span>
+              <span className="text-accent">e</span>
             </span>
           </Link>
 

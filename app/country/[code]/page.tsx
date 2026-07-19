@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = countries[code]
   if (!name) return {}
   return {
-    title: `${name} — Destination Access | Passport Index`,
+    title: `${name} — Destination Access | Passe`,
     description: `See which passports can enter ${name} visa-free, on arrival, or with an eVisa.`,
   }
 }

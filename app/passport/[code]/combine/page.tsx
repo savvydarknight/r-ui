@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: 'Combine Passports | Passport Index',
+  title: 'Combine Passports | Passe',
 }
 
 export default async function PassportCombinePage({ params }: Props) {

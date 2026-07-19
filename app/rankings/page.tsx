@@ -5,7 +5,7 @@ import type { Route } from '@/lib/types'
 import RankingsTable from '@/components/RankingsTable'
 
 export const metadata: Metadata = {
-  title: 'Passport Rankings | Passport Index',
+  title: 'Passport Rankings | Passe',
   description: 'Sortable rankings of all 199 passports by mobility score, visa-free access, and more.',
 }
 

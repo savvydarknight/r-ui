@@ -44,7 +44,7 @@ export default async function PassportOGImage({ params }: Props) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '48px' }}>
           <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: colors.accent }} />
           <span style={{ color: colors.muted, fontSize: '18px', letterSpacing: '0.05em' }}>
-            passport-index
+            passe
           </span>
         </div>
 

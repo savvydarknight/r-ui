@@ -6,7 +6,7 @@ import PassportCard from '@/components/PassportCard'
 import HomePassportSearch from '@/components/HomePassportSearch'
 
 export const metadata: Metadata = {
-  title: 'Passport Index — Your passport, explored.',
+  title: 'Passe — Your passport, explored.',
   description: 'World leading instant visa requirements and mobility scores platform.',
 }
 

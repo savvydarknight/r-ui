@@ -4,7 +4,7 @@ import { fetchCountries, fetchRankings, fetchScores, fetchVisaFreeCounts, fetchM
 import ComparePanel from '@/components/ComparePanel'
 
 export const metadata: Metadata = {
-  title: 'Compare Passports | Passport Index',
+  title: 'Compare Passports | Passe',
   description: 'Side-by-side passport comparison. See where two passports agree and differ on visa-free access.',
 }
 

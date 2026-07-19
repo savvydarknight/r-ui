@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rank = rankings.find((r) => r.passport === code)
   const vf = visaFreeCounts[code] ?? 0
   return {
-    title: `${name} Passport — Rank ${rank?.rank ?? '?'} | Passport Index`,
+    title: `${name} Passport — Rank ${rank?.rank ?? '?'} | Passe`,
     description: `${name} passport holders can visit ${vf} countries visa-free. Rank ${rank?.rank ?? '?'}, mobility score ${rank?.score ?? '?'}.`,
   }
 }
