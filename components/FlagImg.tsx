@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { getCoverUrl } from '@/lib/covers'
 
 interface FlagImgProps {
   code: string
@@ -9,18 +8,25 @@ interface FlagImgProps {
   className?: string
 }
 
-let coversCache: Record<string, Record<string, string>> | null = null
-let coversPromise: Promise<Record<string, Record<string, string>>> | null = null
+const BASE = 'https://passedex.onrender.com'
+
+let coversCache: Record<string, string> | null = null
+let coversPromise: Promise<Record<string, string>> | null = null
 
 function loadCovers() {
   if (coversCache) return Promise.resolve(coversCache)
   if (!coversPromise) {
-    coversPromise = fetch('https://raw.githubusercontent.com/cictehro/passport-index/main/data/passport_cover_images.json')
+    coversPromise = fetch(`${BASE}/generated/passport_images.json`)
       .then((res) => res.json())
       .then((data) => { coversCache = data; return data })
       .catch(() => ({}))
   }
   return coversPromise
+}
+
+function widthFor(size: number) {
+  const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1
+  return Math.min(Math.max(Math.round(size * dpr), 40), 640)
 }
 
 export default function FlagImg({ code, size = 20, className = '' }: FlagImgProps) {
@@ -31,32 +37,32 @@ export default function FlagImg({ code, size = 20, className = '' }: FlagImgProp
     setSrc(null)
     loadCovers().then((covers) => {
       if (cancelled) return
-      const url = getCoverUrl(covers, code)
-      if (url) setSrc(url)
+      const baseUrl = covers[code.toUpperCase()]
+      if (baseUrl) setSrc(`${baseUrl}?width=${widthFor(size)}`)
     })
     return () => { cancelled = true }
-  }, [code])
+  }, [code, size])
 
- const dims = { width: size, height: Math.round(size * 1.3) }
+  const dims = { width: size, height: Math.round(size * 1.3) }
 
-if (!src) {
+  if (!src) {
+    return (
+      <span
+        style={dims}
+        className={`inline-block rounded-[2px] bg-surface ${className}`}
+        aria-label={code}
+      />
+    )
+  }
+
   return (
-    <span
-      style={dims}
-      className={`inline-block rounded-[2px] bg-surface ${className}`}
-      aria-label={code}
+    <img
+      src={src}
+      style={{ ...dims, objectFit: 'contain' }}
+      alt={code}
+      loading="lazy"
+      className={`inline-block rounded-[2px] bg-none ${className}`}
+      onError={() => setSrc(null)}
     />
   )
-}
-
-return (
-  <img
-    src={src}
-    style={{ ...dims, objectFit: 'contain' }}
-    alt={code}
-    loading="lazy"
-    className={`inline-block rounded-[2px] bg-none ${className}`}
-    onError={() => setSrc(null)}
-  />
-)
 }

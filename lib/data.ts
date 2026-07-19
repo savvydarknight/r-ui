@@ -76,7 +76,4 @@ export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
   return routes
 }
 
-export async function fetchPassportCovers(): Promise<Record<string, Record<string, string>>> {
-  const res = await fetch(`${BASE}/data/passport_cover_images.json`, { next: { revalidate: 86400 } })
-  return res.json()
-}
+
