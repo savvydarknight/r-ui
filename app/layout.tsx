@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ServiceWorkerRegister />
         <Providers>
           <Navbar />
-          <main className="min-h-screen">
+          <main>
             {children}
           </main>
         </Providers>
