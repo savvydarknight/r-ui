@@ -25,12 +25,12 @@ export default async function HomePage() {
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-16 space-y-20">
       {/* Hero */}
-      <section className="min-h-[70vh] flex flex-col items-center justify-center text-center gap-6">
+      <section className="flex flex-col items-center text-center gap-6">
         <h1 className="text-4xl md:text-5xl font-bold text-text leading-tight tracking-tight">
           Your passport,<br />explored.
         </h1>
 
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md mt-10">
           <HomePassportSearch options={options} />
         </div>
 
