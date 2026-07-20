@@ -23,12 +23,12 @@ export default async function HomePage() {
   const top10 = rankings.slice(0, 10)
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-16 min-h-screen flex flex-col">
+    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-16 space-y-16">
       <h1 className="text-4xl md:text-5xl font-bold text-text leading-tight tracking-tight text-center">
         Your passport,<br />explored.
       </h1>
 
-      <div className="flex-1 flex flex-col items-center justify-center text-center gap-6 min-h-[160px]">
+      <div className="flex flex-col items-center text-center gap-6">
         <div className="w-full max-w-md">
           <HomePassportSearch options={options} />
         </div>
