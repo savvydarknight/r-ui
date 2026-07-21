@@ -1,35 +1,33 @@
 import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap } from './types'
-
-const BASE = 'https://passedex.onrender.com'
+import countriesData from '@/data/countries.json'
+import matrixData from '@/data/passport_matrix.json'
+import rankingsData from '@/data/rankings.json'
+import scoresData from '@/data/scores.json'
+import visaFreeCountsData from '@/data/visa-free-counts.json'
+import routeMetaData from '@/data/route-metadata.json'
 
 export async function fetchCountries(): Promise<CountryMap> {
-  const res = await fetch(`${BASE}/data/countries.json`, { next: { revalidate: 86400 } })
-  return res.json()
+  return countriesData as CountryMap
 }
 
 export async function fetchRankings(): Promise<RankEntry[]> {
-  const res = await fetch(`${BASE}/generated/rankings.json`, { next: { revalidate: 86400 } })
-  return res.json()
+  return rankingsData as RankEntry[]
 }
 
 export async function fetchScores(): Promise<ScoresMap> {
-  const res = await fetch(`${BASE}/generated/scores.json`, { next: { revalidate: 86400 } })
-  return res.json()
+  return scoresData as ScoresMap
 }
 
 export async function fetchVisaFreeCounts(): Promise<VisaFreeCountsMap> {
-  const res = await fetch(`${BASE}/generated/visa-free-counts.json`, { next: { revalidate: 86400 } })
-  return res.json()
+  return visaFreeCountsData as VisaFreeCountsMap
 }
 
 export async function fetchMatrix(): Promise<Matrix> {
-  const res = await fetch(`${BASE}/data/passport_matrix.json`, { next: { revalidate: 86400 } })
-  return res.json()
+  return matrixData as Matrix
 }
 
 export async function fetchRouteMeta(): Promise<RouteMetaMap> {
-  const res = await fetch(`${BASE}/generated/route-metadata.json`, { next: { revalidate: 86400 } })
-  return res.json()
+  return routeMetaData as RouteMetaMap
 }
 
 export async function getPassportOptions(): Promise<PassportOption[]> {
@@ -75,5 +73,3 @@ export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
   }
   return routes
 }
-
-
