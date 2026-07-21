@@ -28,43 +28,41 @@ export default async function HomePage() {
         Your passport,<br />explored.
       </h1>
 
-      <div className="relative h-[560px]">
-        <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 flex flex-col items-center text-center gap-6">
-          <div className="w-full max-w-md">
-            <HomePassportSearch options={options} />
-          </div>
-
-          <div className="flex items-center gap-4">
-            <Link
-              href="/visa-checker"
-              className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
-            >
-              Visa Checker
-            </Link>
-          </div>
+      <div className="flex flex-col items-center text-center gap-6 py-24">
+        <div className="w-full max-w-md">
+          <HomePassportSearch options={options} />
         </div>
 
-        {/* Top 10 */}
-        <section className="absolute bottom-0 left-0 right-0 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-text">Top passports</h2>
-            <Link href="/rankings" className="text-sm text-muted hover:text-accent transition-colors">
-              All rankings
-            </Link>
-          </div>
-          <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-            {top10.map((entry) => (
-              <PassportCard
-                key={entry.passport}
-                code={entry.passport}
-                name={countries[entry.passport] ?? entry.passport}
-                rank={entry.rank}
-                score={entry.score}
-              />
-            ))}
-          </div>
-        </section>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/visa-checker"
+            className="text-sm text-muted hover:text-text flex items-center gap-1.5 transition-colors"
+          >
+            Visa Checker
+          </Link>
+        </div>
       </div>
+
+      {/* Top 10 */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-text">Top passports</h2>
+          <Link href="/rankings" className="text-sm text-muted hover:text-accent transition-colors">
+            All rankings
+          </Link>
+        </div>
+        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+          {top10.map((entry) => (
+            <PassportCard
+              key={entry.passport}
+              code={entry.passport}
+              name={countries[entry.passport] ?? entry.passport}
+              rank={entry.rank}
+              score={entry.score}
+            />
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

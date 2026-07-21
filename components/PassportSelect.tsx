@@ -97,7 +97,7 @@ export default function PassportSelect({
       <button
         type="button"
         onClick={() => { setOpen(!open); setQuery(''); setActiveIdx(-1) }}
-        className="w-full flex items-center gap-2.5 px-4 py-3 bg-surface rounded-xl text-left text-sm hover:border-accent/60 focus:outline-none transition-colors"
+        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[14.4px] text-left text-sm hover:border-accent/60 focus:outline-none transition-colors"
       >
         {selected ? (
           <>
