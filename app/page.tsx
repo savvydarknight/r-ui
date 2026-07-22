@@ -23,7 +23,7 @@ export default async function HomePage() {
   const top10 = rankings.slice(0, 10)
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-16 min-h-[calc(100vh-56px)] flex flex-col">
+    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-16 min-h-[calc(100dvh-56px)] flex flex-col">
       <h1 className="text-4xl md:text-5xl font-bold text-text leading-tight tracking-tight text-center">
         Your passport,<br />explored.
       </h1>
