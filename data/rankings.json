@@ -1,997 +1,1007 @@
 [
   {
     "rank": 1,
-    "passport": "AE",
-    "score": 150.6
+    "passport": "SG",
+    "score": 162.7
   },
   {
     "rank": 2,
-    "passport": "SG",
-    "score": 148.7
+    "passport": "AE",
+    "score": 160.6
   },
   {
     "rank": 3,
     "passport": "MY",
-    "score": 148.5
+    "score": 160.5
   },
   {
     "rank": 4,
     "passport": "HK",
-    "score": 143.3
+    "score": 158.3
   },
   {
     "rank": 5,
-    "passport": "NL",
-    "score": 142
+    "passport": "BE",
+    "score": 158
   },
   {
     "rank": 6,
-    "passport": "FR",
-    "score": 142
+    "passport": "FI",
+    "score": 157.7
   },
   {
     "rank": 7,
-    "passport": "DK",
-    "score": 142
+    "passport": "ES",
+    "score": 157.3
   },
   {
     "rank": 8,
-    "passport": "ES",
-    "score": 141.3
+    "passport": "FR",
+    "score": 157
   },
   {
     "rank": 9,
-    "passport": "NO",
-    "score": 141.3
+    "passport": "CH",
+    "score": 157
   },
   {
-    "rank": 10,
-    "passport": "IT",
-    "score": 141.2
+    "rank": 9,
+    "passport": "MT",
+    "score": 157
   },
   {
     "rank": 11,
-    "passport": "BE",
-    "score": 141
+    "passport": "IE",
+    "score": 156.9
   },
   {
     "rank": 12,
-    "passport": "CH",
-    "score": 141
+    "passport": "DE",
+    "score": 156.6
   },
   {
-    "rank": 12,
-    "passport": "MT",
-    "score": 141
+    "rank": 13,
+    "passport": "NL",
+    "score": 156.5
   },
   {
     "rank": 14,
-    "passport": "DE",
-    "score": 140.6
+    "passport": "SE",
+    "score": 156.3
   },
   {
     "rank": 15,
-    "passport": "KR",
-    "score": 140.2
+    "passport": "NO",
+    "score": 156.3
   },
   {
     "rank": 16,
-    "passport": "GR",
-    "score": 140
+    "passport": "LU",
+    "score": 156.2
   },
   {
     "rank": 17,
-    "passport": "AT",
-    "score": 139.9
+    "passport": "IT",
+    "score": 156.2
   },
   {
-    "rank": 17,
-    "passport": "PT",
-    "score": 139.9
+    "rank": 18,
+    "passport": "DK",
+    "score": 156
   },
   {
     "rank": 19,
-    "passport": "RO",
-    "score": 139.7
+    "passport": "GR",
+    "score": 156
   },
   {
     "rank": 20,
-    "passport": "PL",
-    "score": 139.5
+    "passport": "AT",
+    "score": 155.9
   },
   {
-    "rank": 21,
-    "passport": "HU",
-    "score": 139.5
+    "rank": 20,
+    "passport": "PT",
+    "score": 155.9
   },
   {
     "rank": 22,
-    "passport": "HR",
-    "score": 139.3
+    "passport": "RO",
+    "score": 155.7
   },
   {
     "rank": 23,
-    "passport": "IE",
-    "score": 138.9
+    "passport": "CY",
+    "score": 155.6
   },
   {
     "rank": 24,
-    "passport": "FI",
-    "score": 138.7
+    "passport": "PL",
+    "score": 155.5
   },
   {
     "rank": 25,
-    "passport": "LU",
-    "score": 138.2
+    "passport": "HU",
+    "score": 155.5
   },
   {
     "rank": 26,
-    "passport": "CY",
-    "score": 137.6
+    "passport": "BG",
+    "score": 154.5
   },
   {
     "rank": 27,
-    "passport": "BG",
-    "score": 137.5
+    "passport": "HR",
+    "score": 154.3
   },
   {
     "rank": 28,
-    "passport": "SE",
-    "score": 137.3
+    "passport": "CZ",
+    "score": 154
   },
   {
     "rank": 29,
     "passport": "LT",
-    "score": 137
+    "score": 154
   },
   {
     "rank": 30,
-    "passport": "GB",
-    "score": 136.5
+    "passport": "SI",
+    "score": 153.4
   },
   {
     "rank": 31,
-    "passport": "NZ",
-    "score": 136.1
+    "passport": "AU",
+    "score": 152.6
   },
   {
     "rank": 32,
-    "passport": "SI",
-    "score": 135.4
+    "passport": "GB",
+    "score": 152.5
   },
   {
-    "rank": 33,
-    "passport": "AU",
-    "score": 135.1
+    "rank": 32,
+    "passport": "SK",
+    "score": 152.5
   },
   {
     "rank": 34,
-    "passport": "CZ",
-    "score": 135
+    "passport": "JP",
+    "score": 152.5
   },
   {
     "rank": 35,
-    "passport": "SK",
-    "score": 134.5
+    "passport": "LV",
+    "score": 152.4
   },
   {
     "rank": 36,
-    "passport": "JP",
-    "score": 134.5
+    "passport": "KR",
+    "score": 152.2
   },
   {
     "rank": 37,
-    "passport": "LV",
-    "score": 133.4
+    "passport": "EE",
+    "score": 152.1
   },
   {
     "rank": 38,
-    "passport": "EE",
-    "score": 133.1
+    "passport": "NZ",
+    "score": 152.1
   },
   {
     "rank": 39,
-    "passport": "US",
-    "score": 127.2
+    "passport": "IS",
+    "score": 149.8
   },
   {
     "rank": 40,
     "passport": "BR",
-    "score": 127.1
+    "score": 148.1
   },
   {
     "rank": 41,
-    "passport": "IS",
-    "score": 126.8
+    "passport": "LI",
+    "score": 146.8
   },
   {
     "rank": 42,
-    "passport": "LI",
-    "score": 125.8
+    "passport": "CL",
+    "score": 146.3
   },
   {
     "rank": 43,
     "passport": "AR",
-    "score": 122.7
+    "score": 144.7
   },
   {
     "rank": 44,
-    "passport": "CL",
-    "score": 121.3
+    "passport": "US",
+    "score": 144.2
   },
   {
     "rank": 45,
     "passport": "AD",
-    "score": 117.9
+    "score": 142.9
   },
   {
     "rank": 46,
     "passport": "SM",
-    "score": 117.2
+    "score": 142.2
   },
   {
     "rank": 47,
     "passport": "BB",
-    "score": 116
+    "score": 142
   },
   {
     "rank": 48,
-    "passport": "IL",
-    "score": 114.5
+    "passport": "BN",
+    "score": 139.8
   },
   {
     "rank": 49,
-    "passport": "BN",
-    "score": 110.8
+    "passport": "IL",
+    "score": 138.5
   },
   {
     "rank": 50,
-    "passport": "MX",
-    "score": 107.6
+    "passport": "BS",
+    "score": 137.1
   },
   {
     "rank": 51,
     "passport": "KN",
-    "score": 106.7
+    "score": 136.7
   },
   {
     "rank": 52,
-    "passport": "UY",
-    "score": 106.7
+    "passport": "MX",
+    "score": 136.6
   },
   {
     "rank": 53,
-    "passport": "UA",
-    "score": 103.7
+    "passport": "UY",
+    "score": 135.7
   },
   {
     "rank": 54,
-    "passport": "CR",
-    "score": 103.5
+    "passport": "AG",
+    "score": 134.4
   },
   {
     "rank": 55,
-    "passport": "BS",
-    "score": 103.1
+    "passport": "VC",
+    "score": 133.8
   },
   {
     "rank": 56,
     "passport": "TT",
-    "score": 100.7
+    "score": 133.7
   },
   {
     "rank": 57,
-    "passport": "AG",
-    "score": 98.4
+    "passport": "CR",
+    "score": 133.5
   },
   {
     "rank": 58,
-    "passport": "PE",
-    "score": 97
+    "passport": "SC",
+    "score": 133.1
   },
   {
     "rank": 59,
     "passport": "DM",
-    "score": 96.6
+    "score": 132.6
   },
   {
     "rank": 60,
-    "passport": "PY",
-    "score": 96
+    "passport": "UA",
+    "score": 131.2
   },
   {
     "rank": 61,
-    "passport": "VC",
-    "score": 95.8
+    "passport": "VA",
+    "score": 129.4
   },
   {
     "rank": 62,
-    "passport": "VA",
-    "score": 95.4
+    "passport": "GD",
+    "score": 128.9
   },
   {
     "rank": 63,
-    "passport": "RS",
-    "score": 92.8
+    "passport": "MU",
+    "score": 128.8
   },
   {
     "rank": 64,
-    "passport": "PA",
-    "score": 86.9
+    "passport": "PE",
+    "score": 128
   },
   {
     "rank": 65,
-    "passport": "SC",
-    "score": 86.1
+    "passport": "PY",
+    "score": 128
   },
   {
     "rank": 66,
-    "passport": "GD",
-    "score": 85.9
+    "passport": "RS",
+    "score": 127.8
   },
   {
     "rank": 67,
-    "passport": "MU",
-    "score": 85.8
+    "passport": "PA",
+    "score": 125.9
   },
   {
     "rank": 68,
-    "passport": "WS",
-    "score": 84.5
+    "passport": "MO",
+    "score": 125.6
   },
   {
     "rank": 69,
-    "passport": "ME",
-    "score": 83.7
+    "passport": "LC",
+    "score": 124.9
   },
   {
     "rank": 70,
-    "passport": "TW",
-    "score": 83.6
+    "passport": "WS",
+    "score": 123.5
   },
   {
     "rank": 71,
-    "passport": "MO",
-    "score": 82.6
+    "passport": "CO",
+    "score": 123
   },
   {
     "rank": 72,
-    "passport": "CO",
-    "score": 81
+    "passport": "SB",
+    "score": 122.1
   },
   {
     "rank": 73,
-    "passport": "LC",
-    "score": 80.9
+    "passport": "ME",
+    "score": 121.7
   },
   {
     "rank": 74,
-    "passport": "SV",
-    "score": 80
+    "passport": "TV",
+    "score": 121.3
   },
   {
     "rank": 75,
-    "passport": "SB",
-    "score": 79.1
+    "passport": "GE",
+    "score": 120
   },
   {
     "rank": 76,
-    "passport": "TV",
-    "score": 77.3
+    "passport": "SV",
+    "score": 120
   },
   {
     "rank": 77,
-    "passport": "GE",
-    "score": 77
+    "passport": "KI",
+    "score": 118.8
   },
   {
     "rank": 78,
     "passport": "AL",
-    "score": 75.5
+    "score": 118.5
   },
   {
     "rank": 79,
-    "passport": "KI",
-    "score": 73.8
+    "passport": "TO",
+    "score": 117.8
   },
   {
     "rank": 80,
-    "passport": "TO",
-    "score": 71.8
+    "passport": "TW",
+    "score": 116.6
   },
   {
     "rank": 81,
     "passport": "MH",
-    "score": 69.8
+    "score": 114.8
   },
   {
     "rank": 82,
     "passport": "BA",
-    "score": 69
+    "score": 114
   },
   {
     "rank": 83,
-    "passport": "NI",
-    "score": 64.7
+    "passport": "GT",
+    "score": 113.1
   },
   {
     "rank": 84,
     "passport": "MD",
-    "score": 64.1
+    "score": 113.1
   },
   {
     "rank": 85,
-    "passport": "FM",
-    "score": 61.4
+    "passport": "HN",
+    "score": 113
   },
   {
     "rank": 86,
     "passport": "RU",
-    "score": 60.3
+    "score": 112.3
   },
   {
     "rank": 87,
-    "passport": "VE",
-    "score": 58.4
+    "passport": "NI",
+    "score": 111.7
   },
   {
     "rank": 88,
-    "passport": "GT",
-    "score": 58.1
+    "passport": "VE",
+    "score": 109.4
   },
   {
     "rank": 89,
-    "passport": "PW",
-    "score": 57.3
+    "passport": "FM",
+    "score": 109.4
   },
   {
     "rank": 90,
-    "passport": "HN",
-    "score": 56
+    "passport": "PW",
+    "score": 106.3
   },
   {
     "rank": 91,
     "passport": "TR",
-    "score": 42.6
+    "score": 105.6
   },
   {
     "rank": 92,
     "passport": "QA",
-    "score": 40.8
+    "score": 103.8
   },
   {
     "rank": 93,
     "passport": "KW",
-    "score": 39.1
+    "score": 101.1
   },
   {
     "rank": 94,
-    "passport": "TL",
-    "score": 37.1
+    "passport": "ZA",
+    "score": 98
   },
   {
     "rank": 95,
-    "passport": "ZA",
-    "score": 30
+    "passport": "TL",
+    "score": 97.1
   },
   {
     "rank": 96,
-    "passport": "CN",
-    "score": 24
+    "passport": "BZ",
+    "score": 96.3
   },
   {
     "rank": 97,
-    "passport": "BZ",
-    "score": 22.3
+    "passport": "MV",
+    "score": 93.1
   },
   {
     "rank": 98,
-    "passport": "JM",
-    "score": 22.2
+    "passport": "CN",
+    "score": 92
   },
   {
     "rank": 99,
-    "passport": "MV",
-    "score": 21.1
+    "passport": "JM",
+    "score": 91.2
   },
   {
     "rank": 100,
     "passport": "EC",
-    "score": 19
+    "score": 91
   },
   {
     "rank": 101,
-    "passport": "XK",
-    "score": 18.2
+    "passport": "SA",
+    "score": 90.8
   },
   {
     "rank": 102,
-    "passport": "SA",
-    "score": 17.8
+    "passport": "XK",
+    "score": 90.2
   },
   {
     "rank": 103,
     "passport": "FJ",
-    "score": 16.6
+    "score": 88.6
   },
   {
     "rank": 104,
-    "passport": "KZ",
-    "score": 5.3
+    "passport": "OM",
+    "score": 85.4
   },
   {
     "rank": 105,
-    "passport": "TH",
-    "score": 4.5
+    "passport": "GY",
+    "score": 83.8
   },
   {
     "rank": 106,
-    "passport": "OM",
-    "score": 3.4
+    "passport": "BH",
+    "score": 83.4
   },
   {
     "rank": 107,
-    "passport": "CA",
-    "score": 2
+    "passport": "KZ",
+    "score": 82.3
   },
   {
-    "rank": 107,
-    "passport": "MC",
-    "score": 2
+    "rank": 108,
+    "passport": "TH",
+    "score": 82
   },
   {
-    "rank": 107,
-    "passport": "MK",
-    "score": 2
+    "rank": 109,
+    "passport": "NR",
+    "score": 81.3
   },
   {
     "rank": 110,
-    "passport": "GY",
-    "score": 1.8
+    "passport": "BW",
+    "score": 80.4
   },
   {
     "rank": 111,
-    "passport": "BH",
-    "score": 1.4
+    "passport": "BY",
+    "score": 80.4
   },
   {
     "rank": 112,
-    "passport": "BY",
-    "score": 1.4
+    "passport": "ID",
+    "score": 80.2
   },
   {
     "rank": 113,
-    "passport": "NR",
-    "score": 1.3
+    "passport": "MA",
+    "score": 79.1
   },
   {
     "rank": 114,
-    "passport": "VU",
-    "score": 1
+    "passport": "NA",
+    "score": 78.1
   },
   {
     "rank": 115,
-    "passport": "MA",
-    "score": -0.9
+    "passport": "SR",
+    "score": 77.4
   },
   {
     "rank": 116,
-    "passport": "TM",
-    "score": -1
+    "passport": "LS",
+    "score": 77
   },
   {
     "rank": 117,
     "passport": "BO",
-    "score": -1.3
+    "score": 76.7
   },
   {
     "rank": 118,
-    "passport": "ID",
-    "score": -3.8
+    "passport": "MN",
+    "score": 75.8
   },
   {
     "rank": 119,
-    "passport": "MN",
-    "score": -4.2
+    "passport": "DO",
+    "score": 75.7
   },
   {
     "rank": 120,
-    "passport": "BW",
-    "score": -7.6
+    "passport": "GH",
+    "score": 75.5
   },
   {
     "rank": 121,
-    "passport": "SR",
-    "score": -8.6
+    "passport": "PH",
+    "score": 74.9
   },
   {
     "rank": 122,
-    "passport": "DO",
-    "score": -9.3
+    "passport": "PG",
+    "score": 74.9
   },
   {
     "rank": 123,
-    "passport": "PG",
-    "score": -11.1
+    "passport": "TZ",
+    "score": 73.6
   },
   {
     "rank": 124,
-    "passport": "GH",
-    "score": -12.5
+    "passport": "KE",
+    "score": 73.2
   },
   {
     "rank": 125,
-    "passport": "NA",
-    "score": -13.9
+    "passport": "SZ",
+    "score": 73
   },
   {
     "rank": 126,
-    "passport": "LS",
-    "score": -14
+    "passport": "AM",
+    "score": 72.8
   },
   {
     "rank": 127,
-    "passport": "PH",
-    "score": -15.1
+    "passport": "MW",
+    "score": 72.7
   },
   {
     "rank": 128,
-    "passport": "AM",
-    "score": -16.2
+    "passport": "AZ",
+    "score": 71.3
   },
   {
     "rank": 129,
-    "passport": "AZ",
-    "score": -17.7
+    "passport": "ZM",
+    "score": 70.8
   },
   {
     "rank": 130,
-    "passport": "KE",
-    "score": -18.8
+    "passport": "UG",
+    "score": 70.7
   },
   {
     "rank": 131,
-    "passport": "SZ",
-    "score": -19
+    "passport": "UZ",
+    "score": 70.7
   },
   {
     "rank": 132,
-    "passport": "IN",
-    "score": -19.3
+    "passport": "TN",
+    "score": 70.5
   },
   {
     "rank": 133,
-    "passport": "UG",
-    "score": -20.3
+    "passport": "BJ",
+    "score": 70.1
   },
   {
     "rank": 134,
-    "passport": "MW",
-    "score": -21.3
+    "passport": "CV",
+    "score": 68.6
   },
   {
     "rank": 135,
-    "passport": "UZ",
-    "score": -21.3
+    "passport": "ZW",
+    "score": 68.6
   },
   {
     "rank": 136,
-    "passport": "TN",
-    "score": -21.5
+    "passport": "IN",
+    "score": 67.7
   },
   {
     "rank": 137,
-    "passport": "TZ",
-    "score": -23.4
+    "passport": "NE",
+    "score": 67.5
   },
   {
     "rank": 138,
-    "passport": "BJ",
-    "score": -23.9
+    "passport": "SL",
+    "score": 67.3
   },
   {
     "rank": 139,
-    "passport": "ZW",
-    "score": -25.4
+    "passport": "SN",
+    "score": 67
   },
   {
     "rank": 140,
-    "passport": "NE",
-    "score": -25.5
+    "passport": "MZ",
+    "score": 66.1
   },
   {
     "rank": 141,
-    "passport": "SN",
-    "score": -27
+    "passport": "KG",
+    "score": 66
   },
   {
     "rank": 142,
-    "passport": "ZM",
-    "score": -27.2
+    "passport": "CI",
+    "score": 65.1
   },
   {
     "rank": 143,
-    "passport": "CV",
-    "score": -27.4
+    "passport": "GM",
+    "score": 65
   },
   {
     "rank": 144,
-    "passport": "KG",
-    "score": -28
+    "passport": "VN",
+    "score": 65
   },
   {
     "rank": 145,
-    "passport": "TJ",
-    "score": -29.3
+    "passport": "RW",
+    "score": 64.9
   },
   {
     "rank": 146,
-    "passport": "VN",
-    "score": -30
+    "passport": "TJ",
+    "score": 64.7
   },
   {
     "rank": 147,
-    "passport": "DZ",
-    "score": -30
+    "passport": "MG",
+    "score": 64.5
   },
   {
     "rank": 148,
-    "passport": "BT",
-    "score": -30
+    "passport": "TG",
+    "score": 64.2
   },
   {
     "rank": 149,
-    "passport": "KH",
-    "score": -30.7
+    "passport": "GN",
+    "score": 63.9
   },
   {
     "rank": 150,
-    "passport": "CI",
-    "score": -30.9
+    "passport": "ST",
+    "score": 63.9
   },
   {
     "rank": 151,
-    "passport": "MG",
-    "score": -31.5
+    "passport": "BF",
+    "score": 63.3
   },
   {
     "rank": 152,
-    "passport": "SL",
-    "score": -31.7
+    "passport": "KH",
+    "score": 63.3
   },
   {
     "rank": 153,
-    "passport": "RW",
-    "score": -32.1
+    "passport": "JO",
+    "score": 63.2
   },
   {
     "rank": 154,
-    "passport": "ST",
-    "score": -32.1
+    "passport": "CU",
+    "score": 63.1
   },
   {
     "rank": 155,
-    "passport": "EG",
-    "score": -32.3
+    "passport": "DZ",
+    "score": 63
   },
   {
     "rank": 156,
-    "passport": "TG",
-    "score": -32.8
+    "passport": "EG",
+    "score": 62.7
   },
   {
     "rank": 157,
-    "passport": "MZ",
-    "score": -32.9
+    "passport": "BT",
+    "score": 62
   },
   {
     "rank": 158,
-    "passport": "GN",
-    "score": -33.6
+    "passport": "ML",
+    "score": 61.8
   },
   {
     "rank": 159,
-    "passport": "CU",
-    "score": -33.9
+    "passport": "MR",
+    "score": 61.8
   },
   {
     "rank": 160,
-    "passport": "JO",
-    "score": -34.8
+    "passport": "TD",
+    "score": 61.7
   },
   {
     "rank": 161,
-    "passport": "GQ",
-    "score": -35.9
+    "passport": "GA",
+    "score": 61.6
   },
   {
     "rank": 162,
-    "passport": "BF",
-    "score": -36.7
+    "passport": "GW",
+    "score": 61.5
   },
   {
     "rank": 163,
     "passport": "AO",
-    "score": -36.7
+    "score": 61.3
   },
   {
     "rank": 164,
-    "passport": "MR",
-    "score": -37.2
+    "passport": "GQ",
+    "score": 60.1
   },
   {
     "rank": 165,
-    "passport": "ML",
-    "score": -38.2
+    "passport": "CM",
+    "score": 58.6
   },
   {
     "rank": 166,
-    "passport": "TD",
-    "score": -38.3
+    "passport": "KM",
+    "score": 58.5
   },
   {
     "rank": 167,
-    "passport": "GW",
-    "score": -38.5
+    "passport": "LB",
+    "score": 58.2
   },
   {
     "rank": 168,
-    "passport": "KM",
-    "score": -39.5
+    "passport": "CF",
+    "score": 58
   },
   {
     "rank": 169,
-    "passport": "GA",
-    "score": -42.4
+    "passport": "LR",
+    "score": 57.6
   },
   {
     "rank": 170,
-    "passport": "LB",
-    "score": -42.8
+    "passport": "PS",
+    "score": 56.1
   },
   {
     "rank": 171,
-    "passport": "PS",
-    "score": -42.9
+    "passport": "BI",
+    "score": 55.7
   },
   {
     "rank": 172,
-    "passport": "GM",
-    "score": -44
+    "passport": "MM",
+    "score": 54.8
   },
   {
     "rank": 173,
-    "passport": "CF",
-    "score": -44
+    "passport": "LA",
+    "score": 54.7
   },
   {
     "rank": 174,
-    "passport": "CM",
-    "score": -44.9
+    "passport": "DJ",
+    "score": 54.6
   },
   {
     "rank": 175,
-    "passport": "HT",
-    "score": -45.6
+    "passport": "CG",
+    "score": 54.5
   },
   {
     "rank": 176,
-    "passport": "LR",
-    "score": -46.4
+    "passport": "LK",
+    "score": 54.5
   },
   {
     "rank": 177,
-    "passport": "DJ",
-    "score": -47.4
+    "passport": "HT",
+    "score": 54.4
   },
   {
     "rank": 178,
-    "passport": "BI",
-    "score": -48.3
+    "passport": "NG",
+    "score": 54.1
   },
   {
     "rank": 179,
-    "passport": "LK",
-    "score": -48.5
+    "passport": "ET",
+    "score": 53.5
   },
   {
     "rank": 180,
-    "passport": "MM",
-    "score": -51.2
+    "passport": "SD",
+    "score": 53.2
   },
   {
     "rank": 181,
-    "passport": "ET",
-    "score": -51.5
+    "passport": "CD",
+    "score": 52.4
   },
   {
     "rank": 182,
-    "passport": "SD",
-    "score": -51.8
+    "passport": "BD",
+    "score": 51.8
   },
   {
     "rank": 183,
-    "passport": "CG",
-    "score": -52.5
+    "passport": "LY",
+    "score": 51.5
   },
   {
     "rank": 184,
-    "passport": "LA",
-    "score": -53.3
+    "passport": "NP",
+    "score": 51.1
   },
   {
     "rank": 185,
-    "passport": "LY",
-    "score": -53.5
+    "passport": "IR",
+    "score": 50.3
   },
   {
     "rank": 186,
-    "passport": "NP",
-    "score": -53.9
+    "passport": "KP",
+    "score": 48.8
   },
   {
     "rank": 187,
-    "passport": "CD",
-    "score": -57.6
+    "passport": "PK",
+    "score": 47.5
   },
   {
     "rank": 188,
-    "passport": "BD",
-    "score": -57.8
+    "passport": "YE",
+    "score": 46.9
   },
   {
     "rank": 189,
-    "passport": "KP",
-    "score": -59.2
+    "passport": "SO",
+    "score": 46.3
   },
   {
     "rank": 190,
-    "passport": "IR",
-    "score": -59.7
+    "passport": "ER",
+    "score": 46.2
   },
   {
     "rank": 191,
-    "passport": "NG",
-    "score": -60.9
+    "passport": "SS",
+    "score": 45.2
   },
   {
     "rank": 192,
-    "passport": "YE",
-    "score": -62.1
+    "passport": "IQ",
+    "score": 42.3
   },
   {
     "rank": 193,
-    "passport": "PK",
-    "score": -62.5
+    "passport": "AF",
+    "score": 38.5
   },
   {
     "rank": 194,
-    "passport": "SO",
-    "score": -65.7
+    "passport": "SY",
+    "score": 37.9
   },
   {
     "rank": 195,
-    "passport": "ER",
-    "score": -67.8
+    "passport": "MC",
+    "score": 11.5
   },
   {
     "rank": 196,
-    "passport": "SS",
-    "score": -79.8
+    "passport": "CA",
+    "score": 10
   },
   {
     "rank": 197,
-    "passport": "IQ",
-    "score": -81.7
+    "passport": "MK",
+    "score": 5.5
   },
   {
     "rank": 198,
-    "passport": "AF",
-    "score": -83.5
+    "passport": "VU",
+    "score": 4
   },
   {
     "rank": 199,
-    "passport": "SY",
-    "score": -90.1
+    "passport": "KY",
+    "score": 1
+  },
+  {
+    "rank": 199,
+    "passport": "VG",
+    "score": 1
+  },
+  {
+    "rank": 201,
+    "passport": "TM",
+    "score": 0
   }
 ]
