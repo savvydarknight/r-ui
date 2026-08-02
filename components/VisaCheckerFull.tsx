@@ -20,7 +20,7 @@ interface Props {
 export default function VisaCheckerFull({ options, matrix, routeMeta, visaFreeCounts, countries }: Props) {
   const [passportCode, setPassportCode] = useState('')
   const [destCode, setDestCode] = useState('')
-  const [result, setResult] = useState<{ status: string; days: string; notes: string; sourceUrl: string; confidence: string } | null>(null)
+  const [result, setResult] = useState<{ status: string; days: string; notes: string; sourceUrl: string; confidence: string; reciprocity: string } | null>(null)
 
   useEffect(() => {
     if (!passportCode || !destCode) {
@@ -35,6 +35,7 @@ export default function VisaCheckerFull({ options, matrix, routeMeta, visaFreeCo
       notes: meta?.notes ?? '',
       sourceUrl: meta?.source_url ?? '',
       confidence: meta?.confidence ?? 'unverified',
+      reciprocity: meta?.reciprocity ?? '',
     })
   }, [passportCode, destCode, matrix, routeMeta])
 
@@ -96,7 +97,7 @@ export default function VisaCheckerFull({ options, matrix, routeMeta, visaFreeCo
           {result.notes && (
             <div className="pt-2 border-t border-border">
               <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5 pt-3">Conditions</p>
-              <ConditionText notes={result.notes} sourceUrl={result.sourceUrl} />
+              <ConditionText notes={result.notes} sourceUrl={result.sourceUrl} reciprocity={result.reciprocity} />
               {result.confidence !== 'unverified' && (
                 <span className="inline-block mt-1.5 text-xs text-muted/70 capitalize">{result.confidence}</span>
               )}

@@ -50,6 +50,7 @@ export async function getPassportRoutes(code: string): Promise<Route[]> {
       notes: m?.notes || undefined,
       sourceUrl: m?.source_url || undefined,
       confidence: m?.confidence,
+      reciprocity: m?.reciprocity || undefined,
     }
   })
 }
@@ -68,6 +69,7 @@ export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
         notes: m?.notes || undefined,
         sourceUrl: m?.source_url || undefined,
         confidence: m?.confidence,
+        reciprocity: m?.reciprocity || undefined,
       })
     }
   }

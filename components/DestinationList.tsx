@@ -242,7 +242,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
             </button>
           ) : (
             <div onClick={(e) => e.stopPropagation()}>
-              <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} />
+              <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} reciprocity={route.reciprocity} />
             </div>
           )
         )}
@@ -252,7 +252,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   })}
         </div>
         {sheetRoute && sheetRoute.notes && (
-          <ConditionSheet notes={sheetRoute.notes} sourceUrl={sheetRoute.sourceUrl} onClose={closeSheet} />
+          <ConditionSheet notes={sheetRoute.notes} sourceUrl={sheetRoute.sourceUrl} reciprocity={sheetRoute.reciprocity} onClose={closeSheet} />
         )}
 
         {(shown < filtered.length || loadingMore) && (

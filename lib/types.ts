@@ -17,6 +17,7 @@ export interface Route {
   notes?: string
   sourceUrl?: string
   confidence?: string
+  reciprocity?: string
 }
 
 export interface RouteMetaEntry {
@@ -24,6 +25,7 @@ export interface RouteMetaEntry {
   source_url: string
   last_verified: string
   confidence: string
+  reciprocity?: string
 }
 
 export type RouteMetaMap = Record<string, RouteMetaEntry>

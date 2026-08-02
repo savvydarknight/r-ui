@@ -7,13 +7,14 @@ import ConditionText from './ConditionText'
 interface Props {
   notes: string
   sourceUrl?: string
+  reciprocity?: string
   onClose: () => void
 }
 
 const DISMISS_DISTANCE = 90
 const DISMISS_VELOCITY = 0.6
 
-export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
+export default function ConditionSheet({ notes, sourceUrl, reciprocity, onClose }: Props) {
   const [visible, setVisible] = useState(false)
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -118,7 +119,7 @@ export default function ConditionSheet({ notes, sourceUrl, onClose }: Props) {
           </button>
         </div>
         <div className="overflow-y-auto p-5">
-          <ConditionText notes={notes} sourceUrl={sourceUrl} />
+          <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={reciprocity} />
         </div>
       </div>
     </div>,

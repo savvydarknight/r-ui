@@ -7,6 +7,7 @@ import ConditionText from './ConditionText'
 interface Props {
   notes: string
   sourceUrl?: string
+  reciprocity?: string
 }
 
 const MARGIN = 8
@@ -20,7 +21,7 @@ function broadcastActiveChange() {
   window.dispatchEvent(new Event(ACTIVE_CHANGE_EVENT))
 }
 
-export default function InfoPopover({ notes, sourceUrl }: Props) {
+export default function InfoPopover({ notes, sourceUrl, reciprocity }: Props) {
   const [open, setOpen] = useState(false)
   const [pinned, setPinned] = useState(false)
   const [ready, setReady] = useState(false)
@@ -203,7 +204,7 @@ export default function InfoPopover({ notes, sourceUrl }: Props) {
             className="overflow-y-auto p-4 bg-surface2 border border-border rounded-xl shadow-xl transition-opacity duration-300"
           >
             <p className="text-xs font-medium text-muted uppercase tracking-wide mb-1.5">Conditions</p>
-            <ConditionText notes={notes} sourceUrl={sourceUrl} />
+            <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={reciprocity} />
           </div>
         </>,
         document.body
