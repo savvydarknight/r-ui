@@ -1,10 +1,11 @@
-import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap } from './types'
+import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap } from './types'
 import countriesData from '@/data/countries.json'
 import matrixData from '@/data/passport_matrix.json'
 import rankingsData from '@/data/rankings.json'
 import scoresData from '@/data/scores.json'
 import visaFreeCountsData from '@/data/visa-free-counts.json'
 import routeMetaData from '@/data/route-metadata.json'
+import territoryNotesData from '@/data/territory-notes.json'
 
 export async function fetchCountries(): Promise<CountryMap> {
   return countriesData as CountryMap
@@ -28,6 +29,11 @@ export async function fetchMatrix(): Promise<Matrix> {
 
 export async function fetchRouteMeta(): Promise<RouteMetaMap> {
   return routeMetaData as RouteMetaMap
+}
+
+export async function fetchTerritoryNotes(passport: string): Promise<TerritoryNotesMap[string]> {
+  const all = territoryNotesData as TerritoryNotesMap
+  return all[passport] ?? []
 }
 
 export async function getPassportOptions(): Promise<PassportOption[]> {

@@ -7,11 +7,13 @@ import {
   fetchScores,
   fetchVisaFreeCounts,
   getPassportRoutes,
+  fetchTerritoryNotes,
 } from '@/lib/data'
 import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
+import TerritoryNotes from '@/components/TerritoryNotes'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -41,12 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PassportDetailPage({ params }: Props) {
   const { code } = await params
-  const [countries, rankings, scores, visaFreeCounts, routes] = await Promise.all([
+  const [countries, rankings, scores, visaFreeCounts, routes, territoryNotes] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
     fetchVisaFreeCounts(),
     getPassportRoutes(code),
+    fetchTerritoryNotes(code),
   ])
 
   const name = countries[code]
@@ -180,6 +183,8 @@ export default async function PassportDetailPage({ params }: Props) {
         <h2 className="text-lg font-semibold text-text">Destinations</h2>
         <DestinationList routes={routes} countries={countries} mode="destination" />
       </section>
+
+      <TerritoryNotes entries={territoryNotes} />
 
       {/* Nearby passports */}
       {nearby.length > 0 && (

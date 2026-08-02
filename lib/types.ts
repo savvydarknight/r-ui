@@ -28,6 +28,15 @@ export interface RouteMetaEntry {
   reciprocity?: string
 }
 
+export interface TerritoryNote {
+  region: string
+  name: string
+  description: string
+  source_url: string
+}
+
+export type TerritoryNotesMap = Record<string, TerritoryNote[]>
+
 export type RouteMetaMap = Record<string, RouteMetaEntry>
 
 export interface PassportData {
