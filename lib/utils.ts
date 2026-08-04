@@ -8,6 +8,15 @@ export function normalizeSearch(s: string): string {
     .toLowerCase()
 }
 
+export function visibleNotesLength(notes: string): number {
+  return notes
+    .split('\n')
+    .filter((line) => !/^\s*-\s*\[[^\]]+\]/.test(line))
+    .join(' ')
+    .replace(/\(?https?:\/\/[^\s)]+\)?/g, '')
+    .trim().length
+}
+
 export function flagImg(code: string): string {
   return `https://flagcdn.com/w40/${code.toLowerCase()}.png`
 }

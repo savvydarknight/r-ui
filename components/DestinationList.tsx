@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import type { Route, CountryMap } from '@/lib/types'
-import { STATUS_LABELS, normalizeSearch } from '@/lib/utils'
+import { STATUS_LABELS, normalizeSearch, visibleNotesLength } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
 import InfoPopover from './InfoPopover'
@@ -210,7 +210,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   {visible.map((route) => {
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
-    const isLong = (route.notes?.length ?? 0) > LONG_NOTES_THRESHOLD
+    const isLong = route.notes ? visibleNotesLength(route.notes) > LONG_NOTES_THRESHOLD : false
     return (
       <div
         key={code}

@@ -37,6 +37,10 @@ export interface TerritoryNote {
 
 export type TerritoryNotesMap = Record<string, TerritoryNote[]>
 
+export interface TerritoriesFile {
+  codes: string[]
+}
+
 export type RouteMetaMap = Record<string, RouteMetaEntry>
 
 export interface PassportData {

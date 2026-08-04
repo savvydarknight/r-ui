@@ -1,4 +1,4 @@
-import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap } from './types'
+import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap, TerritoriesFile } from './types'
 import countriesData from '@/data/countries.json'
 import matrixData from '@/data/passport_matrix.json'
 import rankingsData from '@/data/rankings.json'
@@ -6,6 +6,9 @@ import scoresData from '@/data/scores.json'
 import visaFreeCountsData from '@/data/visa-free-counts.json'
 import routeMetaData from '@/data/route-metadata.json'
 import territoryNotesData from '@/data/territory-notes.json'
+import territoriesData from '@/data/territories.json'
+
+const TERRITORY_CODES = new Set((territoriesData as TerritoriesFile).codes)
 
 export async function fetchCountries(): Promise<CountryMap> {
   return countriesData as CountryMap
@@ -46,25 +49,28 @@ export async function getPassportOptions(): Promise<PassportOption[]> {
 export async function getPassportRoutes(code: string): Promise<Route[]> {
   const [matrix, meta] = await Promise.all([fetchMatrix(), fetchRouteMeta()])
   const destinations = matrix[code] ?? {}
-  return Object.entries(destinations).map(([dest, statuses]) => {
-    const m = meta[`${code}:${dest}`]
-    return {
-      passport: code,
-      destination: dest,
-      status: (statuses[0] ?? 'vr') as Route['status'],
-      days: statuses[1] ?? '',
-      notes: m?.notes || undefined,
-      sourceUrl: m?.source_url || undefined,
-      confidence: m?.confidence,
-      reciprocity: m?.reciprocity || undefined,
-    }
-  })
+  return Object.entries(destinations)
+    .filter(([dest]) => !TERRITORY_CODES.has(dest))
+    .map(([dest, statuses]) => {
+      const m = meta[`${code}:${dest}`]
+      return {
+        passport: code,
+        destination: dest,
+        status: (statuses[0] ?? 'vr') as Route['status'],
+        days: statuses[1] ?? '',
+        notes: m?.notes || undefined,
+        sourceUrl: m?.source_url || undefined,
+        confidence: m?.confidence,
+        reciprocity: m?.reciprocity || undefined,
+      }
+    })
 }
 
 export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
   const [matrix, meta] = await Promise.all([fetchMatrix(), fetchRouteMeta()])
   const routes: Route[] = []
   for (const [passport, destinations] of Object.entries(matrix)) {
+    if (TERRITORY_CODES.has(passport)) continue
     if (destinations[code]) {
       const m = meta[`${passport}:${code}`]
       routes.push({
