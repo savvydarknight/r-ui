@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import type { Route, CountryMap } from '@/lib/types'
+import type { Route, CountryMap, ReferencesMap } from '@/lib/types'
 import { STATUS_LABELS, normalizeSearch, visibleNotesLength } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
@@ -17,6 +17,7 @@ interface Props {
   routes: Route[]
   countries: CountryMap
   mode: 'destination' | 'passport'
+  references?: ReferencesMap
 }
 
 const TABS = [
@@ -34,7 +35,7 @@ function isBackNavigation() {
   return entries[0]?.type === 'back_forward'
 }
 
-export default function DestinationList({ routes, countries, mode }: Props) {
+export default function DestinationList({ routes, countries, mode, references }: Props) {
   const router = useRouter()
   const pathname = usePathname()
   const storageKey = `dl-scroll:${pathname}:${mode}`
@@ -242,7 +243,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
             </button>
           ) : (
             <div onClick={(e) => e.stopPropagation()}>
-              <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} reciprocity={route.reciprocity} />
+              <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} reciprocity={route.reciprocity} footnoteIds={route.footnoteIds} references={references?.[route.passport]} />
             </div>
           )
         )}
@@ -252,7 +253,7 @@ export default function DestinationList({ routes, countries, mode }: Props) {
   })}
         </div>
         {sheetRoute && sheetRoute.notes && (
-          <ConditionSheet notes={sheetRoute.notes} sourceUrl={sheetRoute.sourceUrl} reciprocity={sheetRoute.reciprocity} onClose={closeSheet} />
+          <ConditionSheet notes={sheetRoute.notes} sourceUrl={sheetRoute.sourceUrl} reciprocity={sheetRoute.reciprocity} footnoteIds={sheetRoute.footnoteIds} references={references?.[sheetRoute.passport]} onClose={closeSheet} />
         )}
 
         {(shown < filtered.length || loadingMore) && (

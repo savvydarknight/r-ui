@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { fetchCountries, getCountryInboundRoutes } from '@/lib/data'
+import { fetchCountries, getCountryInboundRoutes, fetchAllReferences } from '@/lib/data'
 import { countRoutesByStatus, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import DestinationList from '@/components/DestinationList'
@@ -27,9 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CountryDetailPage({ params }: Props) {
   const { code } = await params
-  const [countries, routes] = await Promise.all([
+  const [countries, routes, references] = await Promise.all([
     fetchCountries(),
     getCountryInboundRoutes(code),
+    fetchAllReferences(),
   ])
 
   const name = countries[code]
@@ -89,7 +90,7 @@ export default async function CountryDetailPage({ params }: Props) {
         <h2 className="text-lg font-semibold text-text">
           Which passports can enter {name}?
         </h2>
-        <DestinationList routes={routes} countries={countries} mode="passport" />
+        <DestinationList routes={routes} countries={countries} mode="passport" references={references} />
       </section>
     </div>
   )

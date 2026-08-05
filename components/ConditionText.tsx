@@ -49,6 +49,7 @@ interface ConditionLine {
 }
 
 interface SourceEntry {
+  id: string;
   label: string;
   url?: string;
 }
@@ -68,6 +69,7 @@ function parseNotes(notes: string): { lines: ConditionLine[]; sources: SourceEnt
       const cleaned = cleanLine(text);
       if (cleaned || links[0]) {
         sources.push({
+          id: refMatch[1],
           label: cleaned ? truncate(cleaned, 90) : hostnameOf(links[0]),
           url: links[0],
         });
@@ -85,14 +87,42 @@ function parseNotes(notes: string): { lines: ConditionLine[]; sources: SourceEnt
   return { lines, sources };
 }
 
+function resolveFootnotes(footnoteIds: string | undefined, references: Record<string, string> | undefined): SourceEntry[] {
+  if (!footnoteIds) return [];
+  const ids = footnoteIds.split(";").filter(Boolean);
+  return ids.map((id) => {
+    const raw = references?.[id];
+    if (!raw) return { id, label: `[${id}]` };
+    const { text, links } = extractLinks(raw);
+    const cleaned = cleanLine(text);
+    return {
+      id,
+      label: cleaned ? truncate(cleaned, 90) : links[0] ? hostnameOf(links[0]) : `[${id}]`,
+      url: links[0],
+    };
+  });
+}
+
 interface Props {
   notes: string;
   sourceUrl?: string;
   reciprocity?: string;
+  footnoteIds?: string;
+  references?: Record<string, string>;
 }
 
-export default function ConditionText({ notes, sourceUrl, reciprocity }: Props) {
-  const { lines, sources } = notes ? parseNotes(notes) : { lines: [], sources: [] };
+export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteIds, references }: Props) {
+  const { lines, sources: legacySources } = notes ? parseNotes(notes) : { lines: [], sources: [] };
+  const resolvedSources = resolveFootnotes(footnoteIds, references);
+
+  const seen = new Set<string>();
+  const sources: SourceEntry[] = [];
+  for (const s of [...resolvedSources, ...legacySources]) {
+    if (seen.has(s.id)) continue;
+    seen.add(s.id);
+    sources.push(s);
+  }
+
   if (lines.length === 0 && sources.length === 0 && !reciprocity && !sourceUrl) return null;
 
   return (
@@ -152,10 +182,10 @@ export default function ConditionText({ notes, sourceUrl, reciprocity }: Props) 
               Wikipedia
             </a>
           )}
-          {sources.map((s, i) =>
+          {sources.map((s) =>
             s.url ? (
               <a
-                key={i}
+                key={s.id}
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -167,7 +197,7 @@ export default function ConditionText({ notes, sourceUrl, reciprocity }: Props) 
                 {hostnameOf(s.url)}
               </a>
             ) : (
-              <span key={i} className="text-[11px] text-muted/60" title={s.label}>
+              <span key={s.id} className="text-[11px] text-muted/60" title={s.label}>
                 {s.label}
               </span>
             )

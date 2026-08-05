@@ -1,4 +1,4 @@
-import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap, TerritoriesFile } from './types'
+import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap, TerritoriesFile, ReferencesMap } from './types'
 import countriesData from '@/data/countries.json'
 import matrixData from '@/data/passport_matrix.json'
 import rankingsData from '@/data/rankings.json'
@@ -7,6 +7,7 @@ import visaFreeCountsData from '@/data/visa-free-counts.json'
 import routeMetaData from '@/data/route-metadata.json'
 import territoryNotesData from '@/data/territory-notes.json'
 import territoriesData from '@/data/territories.json'
+import referencesData from '@/data/references.json'
 
 const TERRITORY_CODES = new Set((territoriesData as TerritoriesFile).codes)
 
@@ -39,6 +40,15 @@ export async function fetchTerritoryNotes(passport: string): Promise<TerritoryNo
   return all[passport] ?? []
 }
 
+export async function fetchReferences(passport: string): Promise<Record<string, string>> {
+  const all = referencesData as ReferencesMap
+  return all[passport] ?? {}
+}
+
+export async function fetchAllReferences(): Promise<ReferencesMap> {
+  return referencesData as ReferencesMap
+}
+
 export async function getPassportOptions(): Promise<PassportOption[]> {
   const countries = await fetchCountries()
   return Object.entries(countries)
@@ -62,6 +72,7 @@ export async function getPassportRoutes(code: string): Promise<Route[]> {
         sourceUrl: m?.source_url || undefined,
         confidence: m?.confidence,
         reciprocity: m?.reciprocity || undefined,
+        footnoteIds: m?.footnote_ids || undefined,
       }
     })
 }
@@ -82,6 +93,7 @@ export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
         sourceUrl: m?.source_url || undefined,
         confidence: m?.confidence,
         reciprocity: m?.reciprocity || undefined,
+        footnoteIds: m?.footnote_ids || undefined,
       })
     }
   }

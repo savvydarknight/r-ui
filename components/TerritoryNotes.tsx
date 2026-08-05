@@ -3,9 +3,10 @@ import ConditionText from './ConditionText'
 
 interface Props {
   entries: TerritoryNote[]
+  references?: Record<string, string>
 }
 
-export default function TerritoryNotes({ entries }: Props) {
+export default function TerritoryNotes({ entries, references }: Props) {
   if (entries.length === 0) return null
 
   const byRegion = new Map<string, TerritoryNote[]>()
@@ -30,7 +31,7 @@ export default function TerritoryNotes({ entries }: Props) {
             {items.map((item, i) => (
               <div key={i} className="p-3">
                 <p className="text-sm font-medium text-text">{item.name}</p>
-                <ConditionText notes={item.description} sourceUrl={item.source_url} />
+                <ConditionText notes={item.description} sourceUrl={item.source_url} footnoteIds={item.footnote_ids} references={references} />
               </div>
             ))}
           </div>

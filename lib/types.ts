@@ -18,6 +18,7 @@ export interface Route {
   sourceUrl?: string
   confidence?: string
   reciprocity?: string
+  footnoteIds?: string
 }
 
 export interface RouteMetaEntry {
@@ -26,6 +27,7 @@ export interface RouteMetaEntry {
   last_verified: string
   confidence: string
   reciprocity?: string
+  footnote_ids?: string
 }
 
 export interface TerritoryNote {
@@ -33,9 +35,12 @@ export interface TerritoryNote {
   name: string
   description: string
   source_url: string
+  footnote_ids?: string
 }
 
 export type TerritoryNotesMap = Record<string, TerritoryNote[]>
+
+export type ReferencesMap = Record<string, Record<string, string>>
 
 export interface TerritoriesFile {
   codes: string[]
