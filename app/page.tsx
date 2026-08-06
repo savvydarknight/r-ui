@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { fetchCountries, fetchRankings } from '@/lib/data'
+import { fetchCountries, fetchRankings, getPassportOptions } from '@/lib/data'
 import PassportCard from '@/components/PassportCard'
 import HomePassportSearch from '@/components/HomePassportSearch'
 
@@ -11,14 +11,11 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [countries, rankings] = await Promise.all([
+  const [countries, rankings, options] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
+    getPassportOptions(),
   ])
-
-  const options = Object.entries(countries)
-    .map(([code, name]) => ({ code, name }))
-    .sort((a, b) => a.name.localeCompare(b.name))
 
   const top10 = rankings.slice(0, 10)
 

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { fetchCountries, fetchMatrix, fetchVisaFreeCounts, fetchRouteMeta, fetchAllReferences } from '@/lib/data'
+import { fetchCountries, fetchMatrix, fetchVisaFreeCounts, fetchRouteMeta, fetchAllReferences, getPassportOptions } from '@/lib/data'
 import VisaCheckerFull from '@/components/VisaCheckerFull'
 
 export const metadata: Metadata = {
@@ -8,17 +8,14 @@ export const metadata: Metadata = {
 }
 
 export default async function VisaCheckerPage() {
-  const [countries, matrix, visaFreeCounts, routeMeta, references] = await Promise.all([
+  const [countries, matrix, visaFreeCounts, routeMeta, references, options] = await Promise.all([
     fetchCountries(),
     fetchMatrix(),
     fetchVisaFreeCounts(),
     fetchRouteMeta(),
     fetchAllReferences(),
+    getPassportOptions(),
   ])
-
-  const options = Object.entries(countries)
-    .map(([code, name]) => ({ code, name }))
-    .sort((a, b) => a.name.localeCompare(b.name))
 
   return (
     <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-8">

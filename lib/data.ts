@@ -52,6 +52,7 @@ export async function fetchAllReferences(): Promise<ReferencesMap> {
 export async function getPassportOptions(): Promise<PassportOption[]> {
   const countries = await fetchCountries()
   return Object.entries(countries)
+    .filter(([code]) => !TERRITORY_CODES.has(code))
     .map(([code, name]) => ({ code, name }))
     .sort((a, b) => a.name.localeCompare(b.name))
 }
