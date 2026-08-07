@@ -49,6 +49,29 @@ export async function fetchAllReferences(): Promise<ReferencesMap> {
   return referencesData as ReferencesMap
 }
 
+export async function fetchReferencesForRoutes(routes: Route[]): Promise<ReferencesMap> {
+  const byPassport: Record<string, Set<string>> = {}
+  for (const r of routes) {
+    if (!r.footnoteIds) continue
+    byPassport[r.passport] ??= new Set()
+    for (const id of r.footnoteIds.split(';').filter(Boolean)) {
+      byPassport[r.passport].add(id)
+    }
+  }
+
+  const all = referencesData as ReferencesMap
+  const result: ReferencesMap = {}
+  for (const [passport, ids] of Object.entries(byPassport)) {
+    const passportRefs = all[passport]
+    if (!passportRefs) continue
+    result[passport] = {}
+    for (const id of ids) {
+      if (passportRefs[id]) result[passport][id] = passportRefs[id]
+    }
+  }
+  return result
+}
+
 export async function getPassportOptions(): Promise<PassportOption[]> {
   const countries = await fetchCountries()
   return Object.entries(countries)

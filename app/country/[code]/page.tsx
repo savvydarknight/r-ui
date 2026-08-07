@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { fetchCountries, getCountryInboundRoutes, fetchAllReferences } from '@/lib/data'
+import { fetchCountries, getCountryInboundRoutes, fetchReferencesForRoutes } from '@/lib/data'
 import { countRoutesByStatus, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import DestinationList from '@/components/DestinationList'
@@ -27,11 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CountryDetailPage({ params }: Props) {
   const { code } = await params
-  const [countries, routes, references] = await Promise.all([
+  const [countries, routes] = await Promise.all([
     fetchCountries(),
     getCountryInboundRoutes(code),
-    fetchAllReferences(),
   ])
+  const references = await fetchReferencesForRoutes(routes)
 
   const name = countries[code]
   if (!name) notFound()
