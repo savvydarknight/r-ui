@@ -26,9 +26,9 @@ export const colors = {
 
 export const statusColors = {
   vf: '#3fb950',
-  vo: '#d29922',
+  vo: '#39c5cf',
   ev: '#a371f7',
-  et: '#58a6ff',
+  et: '#d29922',
   vr: '#f85149',
 } as const
 
@@ -41,11 +41,11 @@ export const statusLabels = {
 } as const
 
 export const statusBg = {
-  vf: `bg-[${statusColors.vf}]/10 text-[${statusColors.vf}] border-[${statusColors.vf}]/20`,
-  vo: `bg-[${statusColors.vo}]/10 text-[${statusColors.vo}] border-[${statusColors.vo}]/20`,
-  ev: `bg-[${statusColors.ev}]/10 text-[${statusColors.ev}] border-[${statusColors.ev}]/20`,
-  et: `bg-[${statusColors.et}]/10 text-[${statusColors.et}] border-[${statusColors.et}]/20`,
-  vr: `bg-[${statusColors.vr}]/10 text-[${statusColors.vr}] border-[${statusColors.vr}]/20`,
+  vf: `text-[${statusColors.vf}] border-[${statusColors.vf}]/30`,
+  vo: `text-[${statusColors.vo}] border-[${statusColors.vo}]/30`,
+  ev: `text-[${statusColors.ev}] border-[${statusColors.ev}]/30`,
+  et: `text-[${statusColors.et}] border-[${statusColors.et}]/30`,
+  vr: `text-[${statusColors.vr}] border-[${statusColors.vr}]/30`,
 } as const
 
 export type ColorKey = keyof typeof colors

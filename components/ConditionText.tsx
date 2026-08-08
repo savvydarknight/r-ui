@@ -1,6 +1,7 @@
 'use client';
 
 import SourceQuote from './SourceQuote';
+import { reciprocityClasses } from '@/lib/utils';
 
 function hostnameOf(url: string): string {
   try {
@@ -132,10 +133,8 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
       {reciprocity && (
         <span
           className={
-            "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium " +
-            (reciprocity === "Yes"
-              ? "bg-[#3fb950]/10 text-[#3fb950]"
-              : "bg-[#f85149]/10 text-[#f85149]")
+            "inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium " +
+            reciprocityClasses(reciprocity)
           }
         >
           Reciprocity: {reciprocity}
@@ -156,7 +155,7 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
                 <span className="mr-2 text-[15px] leading-none relative top-px opacity-75">•</span>
               )}
               {line.bullet && line.depth > 0 && (
-                <span className="mr-1.5 text-[13px] leading-none relative top-px opacity-70">•</span>
+                <span className="mr-1.5 opacity-60">—</span>
               )}
               {line.text}
               {line.links.map((url, j) => (

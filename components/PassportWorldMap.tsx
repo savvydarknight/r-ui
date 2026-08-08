@@ -137,8 +137,8 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
               d={f.d}
               fill={fill}
               fillOpacity={opacity}
-              stroke={isActive ? 'var(--accent)' : 'var(--surface)'}
-              strokeWidth={isActive ? 1.25 : 0.5}
+              stroke="var(--surface)"
+              strokeWidth={0.5}
               className={route && !isHome ? 'cursor-pointer transition-[fill-opacity] duration-150' : undefined}
               onPointerEnter={(e) => route && !isHome && showTooltip(f.code, e)}
               onPointerLeave={() => setHoverCode(null)}

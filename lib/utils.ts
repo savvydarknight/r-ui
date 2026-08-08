@@ -25,6 +25,12 @@ export const STATUS_LABELS: Record<string, string> = statusLabels
 export const STATUS_COLORS: Record<string, string> = statusColors
 export const STATUS_BG: Record<string, string> = statusBg
 
+export function reciprocityClasses(value: string): string {
+  return value === 'Yes'
+    ? 'text-[#3fb950] border-[#3fb950]/30'
+    : 'text-[#f85149] border-[#f85149]/30'
+}
+
 export function countRoutesByStatus(routes: Route[]): StatusCounts {
   return routes.reduce(
     (acc, r) => {
