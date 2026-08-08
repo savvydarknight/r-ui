@@ -101,6 +101,27 @@ export async function getPassportRoutes(code: string): Promise<Route[]> {
     })
 }
 
+export async function getPassportTerritoryRoutes(code: string): Promise<Route[]> {
+  const [matrix, meta] = await Promise.all([fetchMatrix(), fetchRouteMeta()])
+  const destinations = matrix[code] ?? {}
+  return Object.entries(destinations)
+    .filter(([dest]) => TERRITORY_CODES.has(dest))
+    .map(([dest, statuses]) => {
+      const m = meta[`${code}:${dest}`]
+      return {
+        passport: code,
+        destination: dest,
+        status: (statuses[0] ?? 'vr') as Route['status'],
+        days: statuses[1] ?? '',
+        notes: m?.notes || undefined,
+        sourceUrl: m?.source_url || undefined,
+        confidence: m?.confidence,
+        reciprocity: m?.reciprocity || undefined,
+        footnoteIds: m?.footnote_ids || undefined,
+      }
+    })
+}
+
 export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
   const [matrix, meta] = await Promise.all([fetchMatrix(), fetchRouteMeta()])
   const routes: Route[] = []

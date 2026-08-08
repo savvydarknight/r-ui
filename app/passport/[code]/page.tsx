@@ -7,6 +7,7 @@ import {
   fetchScores,
   fetchVisaFreeCounts,
   getPassportRoutes,
+  getPassportTerritoryRoutes,
   fetchTerritoryNotes,
   fetchReferences,
 } from '@/lib/data'
@@ -45,12 +46,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PassportDetailPage({ params }: Props) {
   const { code } = await params
-  const [countries, rankings, scores, visaFreeCounts, routes, territoryNotes, references] = await Promise.all([
+  const [countries, rankings, scores, visaFreeCounts, routes, territoryRoutes, territoryNotes, references] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
     fetchVisaFreeCounts(),
     getPassportRoutes(code),
+    getPassportTerritoryRoutes(code),
     fetchTerritoryNotes(code),
     fetchReferences(code),
   ])
@@ -192,6 +194,18 @@ export default async function PassportDetailPage({ params }: Props) {
         <h2 className="text-lg font-semibold text-text">Destinations</h2>
         <DestinationList routes={routes} countries={countries} mode="destination" references={{ [code]: references }} />
       </section>
+
+      {territoryRoutes.length > 0 && (
+        <section className="space-y-4 pt-8 border-t border-border">
+          <div>
+            <h2 className="text-lg font-semibold text-text">Territories</h2>
+            <p className="text-xs text-muted mt-1">
+              Not independent countries — shown for reference only, excluded from world reach and rankings above.
+            </p>
+          </div>
+          <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} />
+        </section>
+      )}
 
       <TerritoryNotes entries={territoryNotes} references={references} />
 
