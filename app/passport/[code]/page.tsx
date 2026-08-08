@@ -14,6 +14,7 @@ import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS } from '@/
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
+import PassportWorldMap from '@/components/PassportWorldMap'
 import TerritoryNotes from '@/components/TerritoryNotes'
 
 interface Props {
@@ -180,6 +181,12 @@ export default async function PassportDetailPage({ params }: Props) {
       </div>
 
       <div className="space-y-10">
+      {/* World map */}
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold text-text">Visa map</h2>
+        <PassportWorldMap code={code} routes={routes} countries={countries} references={references} />
+      </section>
+
       {/* Destination list */}
       <section className="space-y-4">
         <h2 className="text-lg font-semibold text-text">Destinations</h2>
