@@ -63,7 +63,8 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
   function onPointerMove(e: React.PointerEvent) {
     if (!dragging) return
     const now = performance.now()
-    history.current.push({ t: now, y: e.clientY })
+    const clampedY = Math.max(e.clientY - startY.current, 0) + startY.current
+    history.current.push({ t: now, y: clampedY })
     while (history.current.length > 2 && now - history.current[0].t > VELOCITY_WINDOW_MS) {
       history.current.shift()
     }
@@ -71,9 +72,16 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
     setDragY(Math.max(delta, 0))
   }
 
-  function onPointerUp() {
+  function onPointerUp(e: React.PointerEvent) {
     if (!dragging) return
     setDragging(false)
+
+    const now = performance.now()
+    const clampedY = Math.max(e.clientY - startY.current, 0) + startY.current
+    history.current.push({ t: now, y: clampedY })
+    while (history.current.length > 2 && now - history.current[0].t > VELOCITY_WINDOW_MS) {
+      history.current.shift()
+    }
 
     let velocityNow = 0
     const hist = history.current
