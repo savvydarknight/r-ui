@@ -15,6 +15,7 @@ interface Props {
 
 const DISMISS_DISTANCE = 90
 const DISMISS_VELOCITY = 0.6
+const VELOCITY_WINDOW_MS = 80
 
 export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, onClose }: Props) {
   const [visible, setVisible] = useState(false)
@@ -23,9 +24,8 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
   const [closing, setClosing] = useState(false)
   const [snapBack, setSnapBack] = useState(false)
   const startY = useRef(0)
-  const lastY = useRef(0)
-  const lastT = useRef(0)
-  const velocity = useRef(0)
+  const history = useRef<{ t: number; y: number }[]>([])
+  const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true))
@@ -49,34 +49,42 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
   }
 
   function onPointerDown(e: React.PointerEvent) {
+    const contentEl = contentRef.current
+    if (contentEl && contentEl.contains(e.target as Node) && contentEl.scrollTop > 0) {
+      return
+    }
     setSnapBack(false)
     setDragging(true)
     startY.current = e.clientY
-    lastY.current = e.clientY
-    lastT.current = performance.now()
-    velocity.current = 0
-    e.currentTarget.setPointerCapture(e.pointerId)
+    history.current = [{ t: performance.now(), y: e.clientY }]
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
 
   function onPointerMove(e: React.PointerEvent) {
     if (!dragging) return
-    const delta = e.clientY - startY.current
-    if (delta < 0) {
-      setDragY(0)
-      return
-    }
     const now = performance.now()
-    const dt = now - lastT.current
-    if (dt > 0) velocity.current = (e.clientY - lastY.current) / dt
-    lastY.current = e.clientY
-    lastT.current = now
-    setDragY(delta)
+    history.current.push({ t: now, y: e.clientY })
+    while (history.current.length > 2 && now - history.current[0].t > VELOCITY_WINDOW_MS) {
+      history.current.shift()
+    }
+    const delta = e.clientY - startY.current
+    setDragY(Math.max(delta, 0))
   }
 
   function onPointerUp() {
     if (!dragging) return
     setDragging(false)
-    if (dragY > DISMISS_DISTANCE || velocity.current > DISMISS_VELOCITY) {
+
+    let velocityNow = 0
+    const hist = history.current
+    if (hist.length >= 2) {
+      const first = hist[0]
+      const last = hist[hist.length - 1]
+      const dt = last.t - first.t
+      if (dt > 0) velocityNow = (last.y - first.y) / dt
+    }
+
+    if (dragY > DISMISS_DISTANCE || velocityNow > DISMISS_VELOCITY) {
       dismiss()
     } else {
       setSnapBack(true)
@@ -94,6 +102,10 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
         className={`absolute inset-0 bg-black/60 ${dragging ? '' : 'transition-opacity duration-300'}`}
       />
       <div
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         style={{
           transform: dragY > 0 ? `translateY(${dragY}px)` : undefined,
           transition: dragging
@@ -103,24 +115,19 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             : snapBack
             ? 'transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1)'
             : 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
+          touchAction: dragging ? 'none' : 'auto',
         }}
         className={`relative w-full md:w-[440px] max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col ${
           visible ? 'translate-y-0 md:opacity-100' : 'translate-y-full md:translate-y-2 md:opacity-0'
         }`}
       >
-        <div
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-border cursor-grab touch-none"
-        >
+        <div className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-border cursor-grab">
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Conditions</p>
           <button onClick={dismiss} className="text-muted hover:text-text transition-colors text-xl leading-none w-6 h-6 flex items-center justify-center">
             ×
           </button>
         </div>
-        <div className="overflow-y-auto p-5">
+        <div ref={contentRef} className="overflow-y-auto p-5">
           <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={reciprocity} footnoteIds={footnoteIds} references={references} />
         </div>
       </div>
