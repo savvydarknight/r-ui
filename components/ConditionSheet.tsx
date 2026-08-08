@@ -3,6 +3,9 @@
 import { useEffect, useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import ConditionText from './ConditionText'
+import FlagImg from './FlagImg'
+import StatusBadge from './StatusBadge'
+import type { Route } from '@/lib/types'
 
 interface Props {
   notes: string
@@ -10,6 +13,10 @@ interface Props {
   reciprocity?: string
   footnoteIds?: string
   references?: Record<string, string>
+  countryCode?: string
+  countryName?: string
+  status?: Route['status']
+  days?: string
   onClose: () => void
 }
 
@@ -17,7 +24,7 @@ const DISMISS_DISTANCE = 90
 const DISMISS_VELOCITY = 0.6
 const VELOCITY_WINDOW_MS = 80
 
-export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, onClose }: Props) {
+export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, onClose }: Props) {
   const [visible, setVisible] = useState(false)
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -135,7 +142,14 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             ×
           </button>
         </div>
-        <div ref={contentRef} className="overflow-y-auto p-5" style={{ touchAction: 'pan-y' }}>
+        <div ref={contentRef} className="overflow-y-auto px-5 pb-5 pt-3" style={{ touchAction: 'pan-y' }}>
+          {countryCode && (
+            <div className="flex items-center gap-2 pb-3 mb-3 border-b border-border/60">
+              <FlagImg code={countryCode} size={18} className="rounded-sm" />
+              <span className="text-sm font-semibold text-text">{countryName ?? countryCode}</span>
+              {status && <StatusBadge status={status} days={days} />}
+            </div>
+          )}
           <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={reciprocity} footnoteIds={footnoteIds} references={references} />
         </div>
       </div>

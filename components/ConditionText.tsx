@@ -144,17 +144,19 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
 
       {lines.length > 0 && (
         <div>
-          {lines.map((line, i) => (
+          {(() => {
+            const rootBulletCount = lines.filter((l) => l.depth === 0 && l.bullet).length
+            return lines.map((line, i) => (
             <p
               key={i}
               className={`text-sm text-muted leading-relaxed ${i === 0 ? "" : line.depth === 0 ? "mt-2.5" : "mt-1"}`}
               style={line.depth > 0 ? { paddingLeft: `${line.depth * 0.9}rem` } : undefined}
             >
-              {line.bullet && line.depth === 0 && (
+              {line.bullet && line.depth === 0 && rootBulletCount > 1 && (
                 <span className="mr-2 text-[15px] leading-none relative top-px opacity-75">•</span>
               )}
               {line.bullet && line.depth > 0 && (
-                <span className="mr-1.5 opacity-50">◦</span>
+                <span className="mr-1.5 text-[10px] leading-none relative top-[-1px] opacity-50">•</span>
               )}
               {line.text}
               {line.links.map((url, j) => (
@@ -171,7 +173,8 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
                 </a>
               ))}
             </p>
-          ))}
+            ))
+          })()}
         </div>
       )}
 

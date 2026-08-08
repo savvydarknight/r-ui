@@ -145,12 +145,12 @@ export default function PassportWorldMap({ code, routes, countries, references }
       {hoverRoute && hoverCode && (
         <div
           ref={tooltipRef}
-          className="pointer-events-none absolute z-10 flex items-center gap-2 rounded-lg border border-border bg-surface2 px-2.5 py-1.5 shadow-lg"
+          className="pointer-events-none absolute z-10 w-max flex items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface2 px-2.5 py-1.5 shadow-lg"
           style={{ left: tooltipLeft, top: tooltipTop, opacity: tooltipSize.w ? 1 : 0 }}
         >
-          <FlagImg code={hoverCode} size={14} />
-          <span className="text-xs text-text font-medium whitespace-nowrap">{countries[hoverCode] ?? hoverCode}</span>
-          <StatusBadge status={hoverRoute.status} days={hoverRoute.days} />
+          <span className="shrink-0"><FlagImg code={hoverCode} size={14} /></span>
+          <span className="shrink-0 text-xs text-text font-medium">{countries[hoverCode] ?? hoverCode}</span>
+          <span className="shrink-0"><StatusBadge status={hoverRoute.status} days={hoverRoute.days} /></span>
         </div>
       )}
 
@@ -174,6 +174,10 @@ export default function PassportWorldMap({ code, routes, countries, references }
           reciprocity={sheetRoute.reciprocity}
           footnoteIds={sheetRoute.footnoteIds}
           references={references}
+          countryCode={sheetCode ?? undefined}
+          countryName={sheetCode ? countries[sheetCode] : undefined}
+          status={sheetRoute.status}
+          days={sheetRoute.days}
           onClose={closeSheet}
         />
       )}
