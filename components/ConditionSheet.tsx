@@ -157,7 +157,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
                       : "text-[#f85149]")
                   }
                 >
-                  Reciprocity: {reciprocity}
+                  {reciprocity === "Yes" ? "Reciprocity" : "No reciprocity"}
                 </span>
               )}
             </div>

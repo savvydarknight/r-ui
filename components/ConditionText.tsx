@@ -138,7 +138,7 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
               : "text-[#f85149]")
           }
         >
-          Reciprocity: {reciprocity}
+          {reciprocity === "Yes" ? "Reciprocity" : "No reciprocity"}
         </span>
       )}
 
