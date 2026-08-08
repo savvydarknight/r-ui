@@ -156,7 +156,7 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
                 <span className="mr-2 text-[15px] leading-none relative top-px opacity-75">•</span>
               )}
               {line.bullet && line.depth > 0 && (
-                <span className="mr-1.5 text-[10px] leading-none relative top-[-1px] opacity-50">•</span>
+                <span className="mr-1.5 text-[13px] leading-none relative top-px opacity-70">•</span>
               )}
               {line.text}
               {line.links.map((url, j) => (

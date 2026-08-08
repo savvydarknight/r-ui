@@ -147,10 +147,24 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             <div className="flex items-center gap-2 pb-3 mb-3 border-b border-border/60">
               <FlagImg code={countryCode} size={18} className="rounded-sm" />
               <span className="text-sm font-semibold text-text">{countryName ?? countryCode}</span>
-              {status && <StatusBadge status={status} days={days} />}
+              <div className="ml-auto flex items-center gap-2">
+                {status && <StatusBadge status={status} days={days} />}
+                {reciprocity && (
+                  <span
+                    className={
+                      "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                      (reciprocity === "Yes"
+                        ? "bg-[#3fb950]/10 text-[#3fb950]"
+                        : "bg-[#f85149]/10 text-[#f85149]")
+                    }
+                  >
+                    Reciprocity: {reciprocity}
+                  </span>
+                )}
+              </div>
             </div>
           )}
-          <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={reciprocity} footnoteIds={footnoteIds} references={references} />
+          <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={countryCode ? undefined : reciprocity} footnoteIds={footnoteIds} references={references} />
         </div>
       </div>
     </div>,
