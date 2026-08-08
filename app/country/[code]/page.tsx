@@ -4,6 +4,7 @@ import { fetchCountries, getCountryInboundRoutes, fetchReferencesForRoutes } fro
 import { countRoutesByStatus, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import DestinationList from '@/components/DestinationList'
+import PassportWorldMap from '@/components/PassportWorldMap'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -84,6 +85,12 @@ export default async function CountryDetailPage({ params }: Props) {
     })}
   </div>
 </section>
+
+      {/* World map */}
+      <section className="space-y-4">
+        <h2 className="text-lg font-semibold text-text">Visa map</h2>
+        <PassportWorldMap code={code} routes={routes} countries={countries} mode="passport" references={references} />
+      </section>
 
       {/* Passport list */}
       <section className="space-y-4">

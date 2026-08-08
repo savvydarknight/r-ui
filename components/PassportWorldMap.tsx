@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { Route, CountryMap } from '@/lib/types'
+import type { Route, CountryMap, ReferencesMap } from '@/lib/types'
 import { STATUS_COLORS, STATUS_LABELS } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
@@ -22,7 +22,8 @@ interface Props {
   code: string
   routes: Route[]
   countries: CountryMap
-  references?: Record<string, string>
+  mode?: 'destination' | 'passport'
+  references?: Record<string, string> | ReferencesMap
 }
 
 let geoCache: GeoData | null = null
@@ -38,7 +39,7 @@ function loadGeo() {
   return geoPromise
 }
 
-export default function PassportWorldMap({ code, routes, countries, references }: Props) {
+export default function PassportWorldMap({ code, routes, countries, mode = 'destination', references }: Props) {
   const [geo, setGeo] = useState<GeoData | null>(geoCache)
   const [hoverCode, setHoverCode] = useState<string | null>(null)
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 })
@@ -60,7 +61,12 @@ export default function PassportWorldMap({ code, routes, countries, references }
   }, [])
 
   const byCode: Record<string, Route> = {}
-  for (const r of routes) byCode[r.destination] = r
+  for (const r of routes) byCode[mode === 'destination' ? r.destination : r.passport] = r
+
+  function resolveReferences(route: Route): Record<string, string> | undefined {
+    if (!references) return undefined
+    return mode === 'passport' ? (references as ReferencesMap)[route.passport] : (references as Record<string, string>)
+  }
 
   function showTooltip(f: string, e: React.PointerEvent) {
     const rect = containerRef.current?.getBoundingClientRect()
@@ -163,7 +169,7 @@ export default function PassportWorldMap({ code, routes, countries, references }
         ))}
         <div className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: 'var(--accent)', opacity: 0.9 }} />
-          <span className="text-xs text-muted">This passport</span>
+          <span className="text-xs text-muted">{mode === 'destination' ? 'This passport' : 'This destination'}</span>
         </div>
       </div>
 
@@ -173,7 +179,7 @@ export default function PassportWorldMap({ code, routes, countries, references }
           sourceUrl={sheetRoute.sourceUrl}
           reciprocity={sheetRoute.reciprocity}
           footnoteIds={sheetRoute.footnoteIds}
-          references={references}
+          references={resolveReferences(sheetRoute)}
           countryCode={sheetCode ?? undefined}
           countryName={sheetCode ? countries[sheetCode] : undefined}
           status={sheetRoute.status}
