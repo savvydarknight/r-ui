@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Route, CountryMap } from '@/lib/types'
 import { STATUS_COLORS, STATUS_LABELS } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
@@ -42,8 +42,12 @@ export default function PassportWorldMap({ code, routes, countries, references }
   const [geo, setGeo] = useState<GeoData | null>(geoCache)
   const [hoverCode, setHoverCode] = useState<string | null>(null)
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 })
+  const [tooltipSize, setTooltipSize] = useState({ w: 0, h: 0 })
   const [sheetCode, setSheetCode] = useState<string | null>(null)
+  const [activeCode, setActiveCode] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+  const tooltipRef = useRef<HTMLDivElement>(null)
+  const activeClearTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -51,13 +55,43 @@ export default function PassportWorldMap({ code, routes, countries, references }
     return () => { cancelled = true }
   }, [])
 
+  useEffect(() => {
+    return () => { if (activeClearTimer.current) clearTimeout(activeClearTimer.current) }
+  }, [])
+
   const byCode: Record<string, Route> = {}
   for (const r of routes) byCode[r.destination] = r
 
-  function onMove(e: React.PointerEvent<SVGSVGElement>) {
+  function showTooltip(f: string, e: React.PointerEvent) {
+    const rect = containerRef.current?.getBoundingClientRect()
+    if (!rect) return
+    setHoverCode(f)
+    setHoverPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+  }
+
+  function moveTooltip(e: React.PointerEvent) {
+    if (!hoverCode) return
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
     setHoverPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+  }
+
+  useLayoutEffect(() => {
+    if (hoverCode && tooltipRef.current) {
+      const r = tooltipRef.current.getBoundingClientRect()
+      setTooltipSize({ w: r.width, h: r.height })
+    }
+  }, [hoverCode])
+
+  function openSheet(c: string) {
+    if (activeClearTimer.current) clearTimeout(activeClearTimer.current)
+    setActiveCode(c)
+    setSheetCode(c)
+  }
+
+  function closeSheet() {
+    setSheetCode(null)
+    activeClearTimer.current = setTimeout(() => setActiveCode(null), 100)
   }
 
   const hoverRoute = hoverCode ? byCode[hoverCode] : null
@@ -67,35 +101,42 @@ export default function PassportWorldMap({ code, routes, countries, references }
     return <div className="aspect-[960/500] rounded-xl border border-border bg-surface animate-pulse" />
   }
 
+  const containerW = containerRef.current?.getBoundingClientRect().width ?? 0
+  const containerH = containerRef.current?.getBoundingClientRect().height ?? 0
+  const OFFSET = 14
+  const tooltipLeft = Math.min(hoverPos.x + OFFSET, Math.max(8, containerW - tooltipSize.w - 8))
+  const tooltipTop = Math.min(hoverPos.y + OFFSET, Math.max(8, containerH - tooltipSize.h - 8))
+
   return (
     <div ref={containerRef} className="relative rounded-xl border border-border bg-surface p-2">
       <svg
         viewBox={`0 0 ${geo.width} ${geo.height}`}
         className="w-full h-auto"
-        onPointerMove={onMove}
+        onPointerMove={moveTooltip}
         onPointerLeave={() => setHoverCode(null)}
       >
         {geo.features.map((f) => {
           const isHome = f.code === code
+          const isActive = f.code === activeCode
           const route = byCode[f.code]
           const fill = isHome
             ? 'var(--accent)'
             : route
             ? STATUS_COLORS[route.status]
             : '#30363d'
-          const opacity = isHome ? 0.9 : route ? (hoverCode === f.code ? 0.85 : 0.55) : 0.3
+          const opacity = isActive ? 1 : isHome ? 0.9 : route ? (hoverCode === f.code ? 0.85 : 0.55) : 0.3
           return (
             <path
               key={f.code}
               d={f.d}
               fill={fill}
               fillOpacity={opacity}
-              stroke="var(--surface)"
-              strokeWidth={0.5}
+              stroke={isActive ? 'var(--accent)' : 'var(--surface)'}
+              strokeWidth={isActive ? 1.25 : 0.5}
               className={route && !isHome ? 'cursor-pointer transition-[fill-opacity] duration-150' : undefined}
-              onPointerEnter={() => route && !isHome && setHoverCode(f.code)}
+              onPointerEnter={(e) => route && !isHome && showTooltip(f.code, e)}
               onPointerLeave={() => setHoverCode(null)}
-              onClick={() => route && !isHome && setSheetCode(f.code)}
+              onClick={() => route && !isHome && openSheet(f.code)}
             />
           )
         })}
@@ -103,8 +144,9 @@ export default function PassportWorldMap({ code, routes, countries, references }
 
       {hoverRoute && hoverCode && (
         <div
+          ref={tooltipRef}
           className="pointer-events-none absolute z-10 flex items-center gap-2 rounded-lg border border-border bg-surface2 px-2.5 py-1.5 shadow-lg"
-          style={{ left: hoverPos.x + 12, top: hoverPos.y + 12 }}
+          style={{ left: tooltipLeft, top: tooltipTop, opacity: tooltipSize.w ? 1 : 0 }}
         >
           <FlagImg code={hoverCode} size={14} />
           <span className="text-xs text-text font-medium whitespace-nowrap">{countries[hoverCode] ?? hoverCode}</span>
@@ -132,7 +174,7 @@ export default function PassportWorldMap({ code, routes, countries, references }
           reciprocity={sheetRoute.reciprocity}
           footnoteIds={sheetRoute.footnoteIds}
           references={references}
-          onClose={() => setSheetCode(null)}
+          onClose={closeSheet}
         />
       )}
     </div>

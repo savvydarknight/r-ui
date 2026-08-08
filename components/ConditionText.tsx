@@ -1,5 +1,7 @@
 'use client';
 
+import SourceQuote from './SourceQuote';
+
 function hostnameOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -141,14 +143,19 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
       )}
 
       {lines.length > 0 && (
-        <div className="space-y-1">
+        <div>
           {lines.map((line, i) => (
             <p
               key={i}
-              className="text-sm text-muted leading-relaxed"
+              className={`text-sm text-muted leading-relaxed ${i === 0 ? "" : line.depth === 0 ? "mt-2.5" : "mt-1"}`}
               style={line.depth > 0 ? { paddingLeft: `${line.depth * 0.9}rem` } : undefined}
             >
-              {line.bullet && <span className="mr-1.5 opacity-60">·</span>}
+              {line.bullet && line.depth === 0 && (
+                <span className="mr-2 text-[15px] leading-none relative top-px opacity-75">•</span>
+              )}
+              {line.bullet && line.depth > 0 && (
+                <span className="mr-1.5 opacity-50">◦</span>
+              )}
               {line.text}
               {line.links.map((url, j) => (
                 <a
@@ -178,8 +185,8 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
               onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-accent transition-colors"
             >
-              <LinkIcon />
               Wikipedia
+              <LinkIcon />
             </a>
           )}
           {sources.map((s) =>
@@ -193,12 +200,12 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
                 className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-accent transition-colors"
                 title={s.label}
               >
-                <LinkIcon />
                 {hostnameOf(s.url)}
+                <LinkIcon />
               </a>
             ) : (
-              <span key={s.id} className="text-[11px] text-muted/60" title={s.label}>
-                {s.label}
+              <span key={s.id} onClick={(e) => e.stopPropagation()}>
+                <SourceQuote text={s.label} />
               </span>
             )
           )}
