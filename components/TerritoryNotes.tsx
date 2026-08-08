@@ -1,4 +1,8 @@
+'use client'
+
+import { useState } from 'react'
 import type { TerritoryNote } from '@/lib/types'
+import { normalizeSearch } from '@/lib/utils'
 import ConditionText from './ConditionText'
 
 interface Props {
@@ -7,10 +11,17 @@ interface Props {
 }
 
 export default function TerritoryNotes({ entries, references }: Props) {
+  const [query, setQuery] = useState('')
+
   if (entries.length === 0) return null
 
+  const q = normalizeSearch(query)
+  const filtered = q
+    ? entries.filter((e) => normalizeSearch(e.name).includes(q) || normalizeSearch(e.description).includes(q))
+    : entries
+
   const byRegion = new Map<string, TerritoryNote[]>()
-  for (const e of entries) {
+  for (const e of filtered) {
     const key = e.region || 'Other'
     if (!byRegion.has(key)) byRegion.set(key, [])
     byRegion.get(key)!.push(e)
@@ -24,19 +35,30 @@ export default function TerritoryNotes({ entries, references }: Props) {
           Not independent countries — shown for reference only, excluded from scores and rankings.
         </p>
       </div>
-      {Array.from(byRegion.entries()).map(([region, items]) => (
-        <div key={region} className="space-y-2">
-          <h3 className="text-xs font-medium text-muted uppercase tracking-wide">{region}</h3>
-          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
-            {items.map((item, i) => (
-              <div key={i} className="p-3">
-                <p className="text-sm font-medium text-text">{item.name}</p>
-                <ConditionText notes={item.description} sourceUrl={item.source_url} footnoteIds={item.footnote_ids} references={references} />
-              </div>
-            ))}
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search territories…"
+        className="w-full px-4 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
+      />
+      {filtered.length === 0 ? (
+        <p className="text-sm text-muted">No territories match "{query}".</p>
+      ) : (
+        Array.from(byRegion.entries()).map(([region, items]) => (
+          <div key={region} className="space-y-2">
+            <h3 className="text-xs font-medium text-muted uppercase tracking-wide">{region}</h3>
+            <div className="divide-y divide-border border border-border rounded-xl overflow-hidden">
+              {items.map((item, i) => (
+                <div key={i} className="p-3">
+                  <p className="text-sm font-medium text-text">{item.name}</p>
+                  <ConditionText notes={item.description} sourceUrl={item.source_url} footnoteIds={item.footnote_ids} references={references} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))
+      )}
     </section>
   )
 }
