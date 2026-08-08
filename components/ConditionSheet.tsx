@@ -123,7 +123,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             : snapBack
             ? 'transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1)'
             : 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
-          touchAction: dragging ? 'none' : 'auto',
+          touchAction: 'none',
         }}
         className={`relative w-full md:w-[440px] max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col ${
           visible ? 'translate-y-0 md:opacity-100' : 'translate-y-full md:translate-y-2 md:opacity-0'
@@ -135,7 +135,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             ×
           </button>
         </div>
-        <div ref={contentRef} className="overflow-y-auto p-5">
+        <div ref={contentRef} className="overflow-y-auto p-5" style={{ touchAction: 'pan-y' }}>
           <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={reciprocity} footnoteIds={footnoteIds} references={references} />
         </div>
       </div>
