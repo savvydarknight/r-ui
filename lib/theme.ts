@@ -41,11 +41,11 @@ export const statusLabels = {
 } as const
 
 export const statusBg = {
-  vf: `text-[${statusColors.vf}] border-[${statusColors.vf}]/30`,
-  vo: `text-[${statusColors.vo}] border-[${statusColors.vo}]/30`,
-  ev: `text-[${statusColors.ev}] border-[${statusColors.ev}]/30`,
-  et: `text-[${statusColors.et}] border-[${statusColors.et}]/30`,
-  vr: `text-[${statusColors.vr}] border-[${statusColors.vr}]/30`,
+  vf: `text-[${statusColors.vf}]`,
+  vo: `text-[${statusColors.vo}]`,
+  ev: `text-[${statusColors.ev}]`,
+  et: `text-[${statusColors.et}]`,
+  vr: `text-[${statusColors.vr}]`,
 } as const
 
 export type ColorKey = keyof typeof colors

@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom'
 import ConditionText from './ConditionText'
 import FlagImg from './FlagImg'
 import StatusBadge from './StatusBadge'
-import { reciprocityClasses } from '@/lib/utils'
 import type { Route } from '@/lib/types'
 
 interface Props {
@@ -152,8 +151,10 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
               {reciprocity && (
                 <span
                   className={
-                    "ml-auto inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium " +
-                    reciprocityClasses(reciprocity)
+                    "ml-auto inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                    (reciprocity === "Yes"
+                      ? "text-[#3fb950]"
+                      : "text-[#f85149]")
                   }
                 >
                   Reciprocity: {reciprocity}
