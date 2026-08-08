@@ -203,7 +203,7 @@ export default async function PassportDetailPage({ params }: Props) {
               Not independent countries — shown for reference only, excluded from world reach and rankings above.
             </p>
           </div>
-          <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} />
+          <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />
         </section>
       )}
 

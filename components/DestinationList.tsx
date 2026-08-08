@@ -7,6 +7,7 @@ import type { Route, CountryMap, ReferencesMap } from '@/lib/types'
 import { STATUS_LABELS, normalizeSearch, visibleNotesLength } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
+import TerritoryFlag from './TerritoryFlag'
 import InfoPopover from './InfoPopover'
 import ConditionSheet from './ConditionSheet'
 
@@ -18,6 +19,7 @@ interface Props {
   countries: CountryMap
   mode: 'destination' | 'passport'
   references?: ReferencesMap
+  imageMode?: 'cover' | 'flag'
 }
 
 const TABS = [
@@ -35,7 +37,7 @@ function isBackNavigation() {
   return entries[0]?.type === 'back_forward'
 }
 
-export default function DestinationList({ routes, countries, mode, references }: Props) {
+export default function DestinationList({ routes, countries, mode, references, imageMode = 'cover' }: Props) {
   const router = useRouter()
   const pathname = usePathname()
   const storageKey = `dl-scroll:${pathname}:${mode}`
@@ -220,7 +222,7 @@ export default function DestinationList({ routes, countries, mode, references }:
           highlightCode === code ? 'bg-surface2' : ''
         }`}
       >
-        <FlagImg code={code} size={18} />
+        {imageMode === 'flag' ? <TerritoryFlag code={code} size={18} /> : <FlagImg code={code} size={18} />}
         <div className="flex-1 min-w-0">
           <Link
             href={`/country/${code}`}
