@@ -259,10 +259,6 @@ export default function DestinationList({ routes, countries, mode, references }:
             reciprocity={sheetRoute.reciprocity}
             footnoteIds={sheetRoute.footnoteIds}
             references={references?.[sheetRoute.passport]}
-            countryCode={sheetCode ?? undefined}
-            countryName={sheetCode ? countries[sheetCode] : undefined}
-            status={sheetRoute.status}
-            days={sheetRoute.days}
             onClose={closeSheet}
           />
         )}

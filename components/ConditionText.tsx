@@ -130,16 +130,18 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
   return (
     <div className="space-y-2">
       {reciprocity && (
-        <span
-          className={
-            "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium " +
-            (reciprocity === "Yes"
-              ? "text-[#3fb950]"
-              : "text-[#f85149]")
-          }
-        >
-          {reciprocity === "Yes" ? "Reciprocity" : "No reciprocity"}
-        </span>
+        <div className="flex justify-end">
+          <span
+            className={
+              "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium " +
+              (reciprocity === "Yes"
+                ? "text-[#3fb950]"
+                : "text-[#f85149]")
+            }
+          >
+            {reciprocity === "Yes" ? "Reciprocity" : "No reciprocity"}
+          </span>
+        </div>
       )}
 
       {lines.length > 0 && (
