@@ -15,7 +15,7 @@ let coversPromise: Promise<Record<string, Record<string, string>>> | null = null
 function loadCovers() {
   if (coversCache) return Promise.resolve(coversCache)
   if (!coversPromise) {
-    coversPromise = fetch('https://raw.githubusercontent.com/cictehro/passport-index/main/data/passport_cover_images.json')
+    coversPromise = fetch('https://raw.githubusercontent.com/savvydarknight/r-passe/main/data/passport_cover_images.json')
       .then((res) => res.json())
       .then((data) => { coversCache = data; return data })
       .catch(() => ({}))
