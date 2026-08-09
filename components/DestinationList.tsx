@@ -141,18 +141,25 @@ export default function DestinationList({ routes, countries, mode, references, i
     }
   }, [shown, storageKey])
 
+  const loadingRef = useRef(false)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
   useEffect(() => {
     const el = sentinelRef.current
     if (!el) return
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0].isIntersecting) return
+        if (loadingRef.current) return
         setShown((s: number) => {
           if (s >= filtered.length) return s
+          loadingRef.current = true
           setLoadingMore(true)
-          setTimeout(() => {
+          timeoutRef.current = setTimeout(() => {
             setShown((prev: number) => Math.min(prev + PAGE, filtered.length))
             setLoadingMore(false)
+            loadingRef.current = false
+            timeoutRef.current = null
           }, 350)
           return s
         })
@@ -160,7 +167,15 @@ export default function DestinationList({ routes, countries, mode, references, i
       { rootMargin: '400px' }
     )
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+        timeoutRef.current = null
+      }
+      loadingRef.current = false
+      setLoadingMore(false)
+    }
   }, [filtered.length])
 
   const visible = filtered.slice(0, shown)
