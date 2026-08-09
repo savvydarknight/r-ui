@@ -1,10 +1,10 @@
-type CoverSizes = Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl', string>>
-const SIZE_ORDER: (keyof CoverSizes)[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl']
+type CoverSizes = Partial<Record<'thumb' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge' | 'xxxlarge' | 'full', string>>
+const SIZE_ORDER: (keyof CoverSizes)[] = ['thumb', 'small', 'medium', 'large', 'xlarge', 'xxlarge', 'xxxlarge', 'full']
 
 export function getCoverUrl(
   covers: Record<string, CoverSizes>,
   code: string,
-  preferred: keyof CoverSizes = 'sm'
+  preferred: keyof CoverSizes = 'small'
 ): string | null {
   const entry = covers[code.toUpperCase()]
   if (!entry) return null
