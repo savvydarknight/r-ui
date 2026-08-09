@@ -6,10 +6,9 @@ interface TerritoryFlagProps {
 
 export default function TerritoryFlag({ code, size = 20, className = '' }: TerritoryFlagProps) {
   const c = code.toLowerCase()
-  const width = Math.max(size * 3, 40)
   return (
     <img
-      src={`https://flagcdn.com/w${width}/${c}.png`}
+      src={`https://flagcdn.com/${c}.svg`}
       style={{ width: size, height: Math.round(size * 0.75) }}
       alt={code}
       loading="lazy"
