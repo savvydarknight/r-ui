@@ -11,7 +11,7 @@ import {
   fetchTerritoryNotes,
   fetchReferences,
 } from '@/lib/data'
-import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS } from '@/lib/utils'
+import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS, TERRITORY_NAME_TO_CODE } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PassportDetailPage({ params }: Props) {
   const { code } = await params
-  const [countries, rankings, scores, visaFreeCounts, routes, territoryRoutes, territoryNotes, references] = await Promise.all([
+  const [countries, rankings, scores, visaFreeCounts, routes, allTerritoryRoutes, territoryNotes, references] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
@@ -56,6 +56,12 @@ export default async function PassportDetailPage({ params }: Props) {
     fetchTerritoryNotes(code),
     fetchReferences(code),
   ])
+
+  // Territories already covered by the richer Wikipedia territory-notes section
+  // (real prose + citations) are dropped from the bare structured list below it,
+  // so the same place doesn't show up twice - once with detail, once without.
+  const notedCodes = new Set(territoryNotes.map((e) => TERRITORY_NAME_TO_CODE[e.name]).filter(Boolean))
+  const territoryRoutes = allTerritoryRoutes.filter((r) => !notedCodes.has(r.destination))
 
   const name = countries[code]
   if (!name) notFound()
@@ -195,6 +201,8 @@ export default async function PassportDetailPage({ params }: Props) {
         <DestinationList routes={routes} countries={countries} mode="destination" references={{ [code]: references }} />
       </section>
 
+      <TerritoryNotes entries={territoryNotes} references={references} />
+
       {territoryRoutes.length > 0 && (
         <section className="space-y-4 pt-8 border-t border-border">
           <div>
@@ -206,8 +214,6 @@ export default async function PassportDetailPage({ params }: Props) {
           <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />
         </section>
       )}
-
-      <TerritoryNotes entries={territoryNotes} references={references} />
 
       {/* Nearby passports */}
       {nearby.length > 0 && (
