@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import PassportIndexLogo from './PassportIndexLogo'
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -29,11 +28,9 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur-md">
         <div className="max-w-[1100px] mx-auto px-4 md:px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <PassportIndexLogo />
-            <span className="text-sm tracking-tight text-text">
-              <span className="font-semibold group-hover:text-accent transition-colors">Pass</span>
-              <span className="text-accent">e</span>
+          <Link href="/" className="flex items-center group">
+            <span className="text-[15px] font-light uppercase tracking-[0.32em] text-text group-hover:text-accent transition-colors duration-300">
+              Passe
             </span>
           </Link>
 
