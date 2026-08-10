@@ -57,9 +57,6 @@ export default async function PassportDetailPage({ params }: Props) {
     fetchReferences(code),
   ])
 
-  // Territories already covered by the richer Wikipedia territory-notes section
-  // (real prose + citations) are dropped from the bare structured list below it,
-  // so the same place doesn't show up twice - once with detail, once without.
   const notedCodes = new Set(territoryNotes.map((e) => TERRITORY_NAME_TO_CODE[e.name]).filter(Boolean))
   const territoryRoutes = allTerritoryRoutes.filter((r) => !notedCodes.has(r.destination))
 

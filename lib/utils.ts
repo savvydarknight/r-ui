@@ -84,11 +84,6 @@ export function getContinent(code: string): string {
 
 export const CONTINENTS = ['Africa', 'Asia', 'Europe', 'Americas', 'Oceania']
 
-// Only names we can map to a real, verifiable ISO/flagcdn code with certainty.
-// Everything else (Mount Athos, Kazakhstan special zones, Sudan/Darfur, disputed
-// entities with no flag identity like Abkhazia/Somaliland, etc.) is left unmapped
-// on purpose — no guessing. Also used to dedupe the structured Territories section
-// against the richer Wikipedia territory-notes section when both cover the same place.
 export const TERRITORY_NAME_TO_CODE: Record<string, string> = {
   'Kosovo': 'XK', 'Hong Kong': 'HK', 'Macao': 'MO', 'Macau': 'MO', 'Taiwan': 'TW',
   'Greenland': 'GL', 'Bermuda': 'BM', 'Gibraltar': 'GI', 'Puerto Rico': 'PR', 'Guam': 'GU',
