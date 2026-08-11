@@ -205,7 +205,7 @@ export default async function PassportDetailPage({ params }: Props) {
           <div>
             <h2 className="text-lg font-semibold text-text">Territories</h2>
             <p className="text-xs text-muted mt-1">
-              Territories with their own immigration authority and entry requirements separate from their parent country.
+              Visa requirements for {name} passport holders at territories with their own immigration authority.
             </p>
           </div>
           <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />

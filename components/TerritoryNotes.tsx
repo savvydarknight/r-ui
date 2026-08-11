@@ -34,7 +34,7 @@ export default function TerritoryNotes({ entries, passportName, references }: Pr
       <div>
         <h2 className="text-lg font-semibold text-text">Dependent, disputed, or restricted territories</h2>
         <p className="text-xs text-muted mt-1">
-          Territories, disputed areas, partially recognised countries, and restricted zones with entry conditions specific to {passportName} passport holders.
+          Visa requirements for {passportName} passport holders for visits to various territories, disputed areas, partially recognised countries, and restricted zones.
         </p>
       </div>
       <input
