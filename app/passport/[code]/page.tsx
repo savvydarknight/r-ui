@@ -198,14 +198,14 @@ export default async function PassportDetailPage({ params }: Props) {
         <DestinationList routes={routes} countries={countries} mode="destination" references={{ [code]: references }} />
       </section>
 
-      <TerritoryNotes entries={territoryNotes} references={references} />
+      <TerritoryNotes entries={territoryNotes} passportName={name} references={references} />
 
       {territoryRoutes.length > 0 && (
         <section className="space-y-4 pt-8 border-t border-border">
           <div>
             <h2 className="text-lg font-semibold text-text">Territories</h2>
             <p className="text-xs text-muted mt-1">
-              Not independent countries — shown for reference only, excluded from world reach and rankings above.
+              Entry requirements for a {name} passport at territories with their own immigration authority, verified against official government sources.
             </p>
           </div>
           <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />

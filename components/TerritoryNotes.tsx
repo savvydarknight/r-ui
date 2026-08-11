@@ -8,10 +8,11 @@ import TerritoryFlag from './TerritoryFlag'
 
 interface Props {
   entries: TerritoryNote[]
+  passportName: string
   references?: Record<string, string>
 }
 
-export default function TerritoryNotes({ entries, references }: Props) {
+export default function TerritoryNotes({ entries, passportName, references }: Props) {
   const [query, setQuery] = useState('')
 
   if (entries.length === 0) return null
@@ -33,7 +34,7 @@ export default function TerritoryNotes({ entries, references }: Props) {
       <div>
         <h2 className="text-lg font-semibold text-text">Dependent, disputed, or restricted territories</h2>
         <p className="text-xs text-muted mt-1">
-          Not independent countries — shown for reference only, excluded from scores and rankings.
+          Visa requirements for a {passportName} passport when visiting territories, disputed areas, partially recognised countries, and restricted zones.
         </p>
       </div>
       <input
