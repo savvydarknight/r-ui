@@ -1,18 +1,11 @@
-type CoverSizes = Partial<Record<'thumb' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge' | 'xxxlarge' | 'full', string>>
-const SIZE_ORDER: (keyof CoverSizes)[] = ['thumb', 'small', 'medium', 'large', 'xlarge', 'xxlarge', 'xxxlarge', 'full']
+type CoverEntry = { icon?: string; hero?: string }
 
-export function getCoverUrl(
-  covers: Record<string, CoverSizes>,
+export function getCoverPath(
+  manifest: Record<string, CoverEntry>,
   code: string,
-  preferred: keyof CoverSizes = 'small'
+  variant: 'icon' | 'hero'
 ): string | null {
-  const entry = covers[code.toUpperCase()]
+  const entry = manifest[code.toUpperCase()]
   if (!entry) return null
-  if (entry[preferred]) return entry[preferred]!
-  const idx = SIZE_ORDER.indexOf(preferred)
-  for (let d = 1; d < SIZE_ORDER.length; d++) {
-    if (entry[SIZE_ORDER[idx + d]]) return entry[SIZE_ORDER[idx + d]]!
-    if (entry[SIZE_ORDER[idx - d]]) return entry[SIZE_ORDER[idx - d]]!
-  }
-  return null
+  return entry[variant] ?? entry.icon ?? entry.hero ?? null
 }

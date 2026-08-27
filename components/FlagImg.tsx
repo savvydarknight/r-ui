@@ -1,7 +1,5 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { getCoverUrl } from '@/lib/covers'
+import manifest from '@/data/passport-cover-manifest.json'
+import { getCoverPath } from '@/lib/covers'
 
 interface FlagImgProps {
   code: string
@@ -9,54 +7,28 @@ interface FlagImgProps {
   className?: string
 }
 
-let coversCache: Record<string, Record<string, string>> | null = null
-let coversPromise: Promise<Record<string, Record<string, string>>> | null = null
-
-function loadCovers() {
-  if (coversCache) return Promise.resolve(coversCache)
-  if (!coversPromise) {
-    coversPromise = fetch('https://raw.githubusercontent.com/savvydarknight/r-passe/main/data/passport_cover_images.json')
-      .then((res) => res.json())
-      .then((data) => { coversCache = data; return data })
-      .catch(() => ({}))
-  }
-  return coversPromise
-}
-
 export default function FlagImg({ code, size = 20, className = '' }: FlagImgProps) {
-  const [src, setSrc] = useState<string | null>(null)
+  const variant = size > 24 ? 'hero' : 'icon'
+  const path = getCoverPath(manifest, code, variant)
+  const dims = { width: size, height: Math.round(size * 1.3) }
 
-  useEffect(() => {
-    let cancelled = false
-    setSrc(null)
-    loadCovers().then((covers) => {
-      if (cancelled) return
-      const url = getCoverUrl(covers, code)
-      if (url) setSrc(url)
-    })
-    return () => { cancelled = true }
-  }, [code])
+  if (!path) {
+    return (
+      <span
+        style={dims}
+        className={`inline-block rounded-[2px] bg-surface ${className}`}
+        aria-label={code}
+      />
+    )
+  }
 
- const dims = { width: size, height: Math.round(size * 1.3) }
-
-if (!src) {
   return (
-    <span
-      style={dims}
-      className={`inline-block rounded-[2px] bg-surface ${className}`}
-      aria-label={code}
+    <img
+      src={`/${path}`}
+      style={{ ...dims, objectFit: 'contain' }}
+      alt={code}
+      loading="lazy"
+      className={`inline-block rounded-[2px] bg-none ${className}`}
     />
   )
-}
-
-return (
-  <img
-    src={src}
-    style={{ ...dims, objectFit: 'contain' }}
-    alt={code}
-    loading="lazy"
-    className={`inline-block rounded-[2px] bg-none ${className}`}
-    onError={() => setSrc(null)}
-  />
-)
 }
