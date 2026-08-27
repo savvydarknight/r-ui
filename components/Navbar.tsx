@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/rankings', label: 'Rankings' },
   { href: '/compare', label: 'Compare' },
   { href: '/visa-checker', label: 'Visa Checker' },
+  { href: '/mobility', label: 'Mobility' },
 ]
 
 export default function Navbar() {

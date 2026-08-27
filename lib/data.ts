@@ -55,6 +55,10 @@ export async function fetchInvestmentPrograms(code: string) {
   return all[code] ?? []
 }
 
+export async function fetchAllInvestmentPrograms(): Promise<InvestmentMigrationMap> {
+  return investmentMigrationData as InvestmentMigrationMap
+}
+
 export async function fetchReferencesForRoutes(routes: Route[]): Promise<ReferencesMap> {
   const byPassport: Record<string, Set<string>> = {}
   for (const r of routes) {
