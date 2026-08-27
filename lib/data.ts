@@ -1,4 +1,4 @@
-import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap, TerritoriesFile, ReferencesMap } from './types'
+import type { CountryMap, RankEntry, ScoresMap, VisaFreeCountsMap, Matrix, Route, PassportOption, RouteMetaMap, TerritoryNotesMap, TerritoriesFile, ReferencesMap, InvestmentMigrationMap } from './types'
 import countriesData from '@/data/countries.json'
 import matrixData from '@/data/passport_matrix.json'
 import rankingsData from '@/data/rankings.json'
@@ -8,6 +8,7 @@ import routeMetaData from '@/data/route-metadata.json'
 import territoryNotesData from '@/data/territory-notes.json'
 import territoriesData from '@/data/territories.json'
 import referencesData from '@/data/references.json'
+import investmentMigrationData from '@/data/investment-migration.json'
 
 const TERRITORY_CODES = new Set((territoriesData as TerritoriesFile).codes)
 
@@ -47,6 +48,11 @@ export async function fetchReferences(passport: string): Promise<Record<string, 
 
 export async function fetchAllReferences(): Promise<ReferencesMap> {
   return referencesData as ReferencesMap
+}
+
+export async function fetchInvestmentPrograms(code: string) {
+  const all = investmentMigrationData as InvestmentMigrationMap
+  return all[code] ?? []
 }
 
 export async function fetchReferencesForRoutes(routes: Route[]): Promise<ReferencesMap> {

@@ -10,6 +10,7 @@ import {
   getPassportTerritoryRoutes,
   fetchTerritoryNotes,
   fetchReferences,
+  fetchInvestmentPrograms,
 } from '@/lib/data'
 import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS, TERRITORY_NAME_TO_CODE } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
@@ -17,6 +18,7 @@ import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
 import PassportWorldMap from '@/components/PassportWorldMap'
 import TerritoryNotes from '@/components/TerritoryNotes'
+import InvestmentPrograms from '@/components/InvestmentPrograms'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -46,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PassportDetailPage({ params }: Props) {
   const { code } = await params
-  const [countries, rankings, scores, visaFreeCounts, routes, allTerritoryRoutes, territoryNotes, references] = await Promise.all([
+  const [countries, rankings, scores, visaFreeCounts, routes, allTerritoryRoutes, territoryNotes, references, investmentPrograms] = await Promise.all([
     fetchCountries(),
     fetchRankings(),
     fetchScores(),
@@ -55,6 +57,7 @@ export default async function PassportDetailPage({ params }: Props) {
     getPassportTerritoryRoutes(code),
     fetchTerritoryNotes(code),
     fetchReferences(code),
+    fetchInvestmentPrograms(code),
   ])
 
   const notedCodes = new Set(territoryNotes.map((e) => TERRITORY_NAME_TO_CODE[e.name]).filter(Boolean))
@@ -211,6 +214,8 @@ export default async function PassportDetailPage({ params }: Props) {
           <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />
         </section>
       )}
+
+      <InvestmentPrograms programs={investmentPrograms} />
 
       {/* Nearby passports */}
       {nearby.length > 0 && (

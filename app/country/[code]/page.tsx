@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { fetchCountries, getCountryInboundRoutes, fetchReferencesForRoutes } from '@/lib/data'
+import { fetchCountries, getCountryInboundRoutes, fetchReferencesForRoutes, fetchInvestmentPrograms } from '@/lib/data'
 import { countRoutesByStatus, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import DestinationList from '@/components/DestinationList'
 import PassportWorldMap from '@/components/PassportWorldMap'
+import InvestmentPrograms from '@/components/InvestmentPrograms'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -33,6 +34,7 @@ export default async function CountryDetailPage({ params }: Props) {
     getCountryInboundRoutes(code),
   ])
   const references = await fetchReferencesForRoutes(routes)
+  const investmentPrograms = await fetchInvestmentPrograms(code)
 
   const name = countries[code]
   if (!name) notFound()
@@ -99,6 +101,8 @@ export default async function CountryDetailPage({ params }: Props) {
         </h2>
         <DestinationList routes={routes} countries={countries} mode="passport" references={references} />
       </section>
+
+      <InvestmentPrograms programs={investmentPrograms} />
     </div>
   )
 }

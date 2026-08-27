@@ -42,6 +42,23 @@ export type TerritoryNotesMap = Record<string, TerritoryNote[]>
 
 export type ReferencesMap = Record<string, Record<string, string>>
 
+export type InvestmentProgram = {
+  program_type: 'citizenship' | 'residency'
+  program_name: string
+  min_investment: string
+  currency: string
+  investment_route: string
+  processing_time: string
+  physical_presence_requirement: string
+  due_diligence: string
+  family_inclusion: string
+  path_to_citizenship: string
+  status: string
+  source_url: string
+}
+
+export type InvestmentMigrationMap = Record<string, InvestmentProgram[]>
+
 export interface TerritoriesFile {
   codes: string[]
 }
