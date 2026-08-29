@@ -45,9 +45,12 @@ function SourceButton({ source }: { source: Source }) {
     }
 
     place()
-    window.addEventListener('scroll', () => setOpen(false), { passive: true })
+    window.addEventListener('scroll', place, { passive: true, capture: true })
     window.addEventListener('resize', place)
-    return () => window.removeEventListener('resize', place)
+    return () => {
+      window.removeEventListener('scroll', place, true)
+      window.removeEventListener('resize', place)
+    }
   }, [open])
 
   useLayoutEffect(() => {
