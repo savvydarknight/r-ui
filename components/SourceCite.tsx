@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
 
 interface Source {
   url: string
@@ -19,48 +19,95 @@ function faviconUrl(url: string): string {
   return `https://www.google.com/s2/favicons?domain=${hostname(url)}&sz=32`
 }
 
-export default function SourceCite({ sources }: { sources: Source[] }) {
-  const [openIdx, setOpenIdx] = useState<number | null>(null)
-  const ref = useRef<HTMLDivElement>(null)
+const MARGIN = 8
+const GAP = 6
 
-  useEffect(() => {
+function SourceButton({ source }: { source: Source }) {
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef<HTMLButtonElement>(null)
+  const tipRef = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null)
+
+  useLayoutEffect(() => {
+    if (!open || !btnRef.current || !tipRef.current) return
+
+    function place() {
+      const btn = btnRef.current!.getBoundingClientRect()
+      const tip = tipRef.current!.getBoundingClientRect()
+
+      let top = btn.top - tip.height - GAP
+      if (top < MARGIN) top = btn.bottom + GAP
+
+      let left = btn.left + btn.width / 2 - tip.width / 2
+      left = Math.min(Math.max(left, MARGIN), window.innerWidth - tip.width - MARGIN)
+
+      setPos({ top, left })
+    }
+
+    place()
+    window.addEventListener('scroll', () => setOpen(false), { passive: true })
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [open])
+
+  useLayoutEffect(() => {
+    if (!open) return
     function onClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpenIdx(null)
+      if (
+        btnRef.current && !btnRef.current.contains(e.target as Node) &&
+        tipRef.current && !tipRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false)
+      }
     }
     document.addEventListener('mousedown', onClickOutside)
     return () => document.removeEventListener('mousedown', onClickOutside)
-  }, [])
-
-  if (sources.length === 0) return null
+  }, [open])
 
   return (
-    <div ref={ref} className="inline-flex flex-col gap-1 align-middle ml-1.5 relative">
-      {sources.map((s, i) => (
-        <div key={i} className="relative inline-block">
-          <button
-            type="button"
-            onClick={() => setOpenIdx(openIdx === i ? null : i)}
-            className="w-4 h-4 rounded-sm overflow-hidden border border-border hover:border-accent/50 transition-colors align-middle"
-            aria-label={`Source: ${hostname(s.url)}`}
-          >
-            <img src={faviconUrl(s.url)} alt="" width={16} height={16} />
-          </button>
+    <>
+      <button
+        ref={btnRef}
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="inline-block w-4 h-4 rounded-sm overflow-hidden border border-border hover:border-accent/50 transition-colors align-middle"
+        aria-label={`Source: ${hostname(source.url)}`}
+      >
+        <img src={faviconUrl(source.url)} alt="" width={16} height={16} />
+      </button>
 
-          {openIdx === i && (
-            <div className="absolute z-10 left-1/2 -translate-x-1/2 top-full mt-1.5 px-3 py-2 bg-surface border border-border rounded-lg shadow-lg whitespace-nowrap">
-              <div className="text-xs text-muted">{s.label ?? hostname(s.url)}</div>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-accent hover:underline"
-              >
-                Visit source ↗
-              </a>
-            </div>
-          )}
+      {open && (
+        <div
+          ref={tipRef}
+          className="fixed z-50 px-3 py-2 bg-surface border border-border rounded-lg shadow-lg whitespace-nowrap"
+          style={{
+            top: pos?.top ?? -9999,
+            left: pos?.left ?? -9999,
+            visibility: pos ? 'visible' : 'hidden',
+          }}
+        >
+          <div className="text-xs text-muted">{source.label ?? hostname(source.url)}</div>
+          <a
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-accent hover:underline"
+          >
+            Visit source ↗
+          </a>
         </div>
+      )}
+    </>
+  )
+}
+
+export default function SourceCite({ sources }: { sources: Source[] }) {
+  if (sources.length === 0) return null
+  return (
+    <span className="inline-flex flex-col gap-1 align-middle ml-1.5">
+      {sources.map((s, i) => (
+        <SourceButton key={i} source={s} />
       ))}
-    </div>
+    </span>
   )
 }
