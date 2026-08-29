@@ -8,7 +8,11 @@ interface Props {
   code: string
 }
 
-function Field({ label, value, sourceUrl }: { label: string; value: string; sourceUrl: string }) {
+function parseSources(raw: string) {
+  return raw.split(';').map((s) => s.trim()).filter(Boolean).map((url) => ({ url }))
+}
+
+function Field({ label, value, sources }: { label: string; value: string; sources: { url: string }[] }) {
   if (!value || value === 'n/a') return null
   const items = value.split(';').map((s) => s.trim()).filter(Boolean)
   const isList = items.length > 1
@@ -17,7 +21,7 @@ function Field({ label, value, sourceUrl }: { label: string; value: string; sour
     <div>
       <dt className="text-xs uppercase tracking-wide text-muted flex items-center">
         {label}
-        <SourceCite sources={[{ url: sourceUrl }]} />
+        <SourceCite sources={sources} />
       </dt>
       {isList ? (
         <ul className="mt-1.5 space-y-1.5">
@@ -40,6 +44,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
     <div className="space-y-10">
       {programs.map((p, i) => {
         const steps = p.application_steps.split(';').map((s) => s.trim()).filter(Boolean)
+        const sources = parseSources(p.source_url)
         return (
           <section key={i} className="space-y-6 border border-border rounded-xl p-5">
             <div className="flex items-start gap-4">
@@ -58,7 +63,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
                 <div className="text-xs uppercase tracking-wide text-muted">Minimum investment</div>
                 <div className="text-lg font-semibold text-text mt-1">
                   {p.currency} {Number(p.min_investment).toLocaleString()}
-                  <SourceCite sources={[{ url: p.source_url }]} />
+                  <SourceCite sources={sources} />
                 </div>
               </div>
               <div>
@@ -72,27 +77,28 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
             </div>
 
             <dl className="grid gap-y-6">
-              <Field label="Investment route" value={p.investment_route} sourceUrl={p.source_url} />
-              <Field label="Investment breakdown" value={p.investment_breakdown} sourceUrl={p.source_url} />
-              <Field label="Additional fees" value={p.additional_fees} sourceUrl={p.source_url} />
-              <Field label="Eligibility" value={p.eligibility_criteria} sourceUrl={p.source_url} />
-              <Field label="Due diligence" value={p.due_diligence} sourceUrl={p.source_url} />
-              <Field label="Family inclusion" value={p.family_inclusion} sourceUrl={p.source_url} />
+              <Field label="Investment route" value={p.investment_route} sources={sources} />
+              <Field label="Investment breakdown" value={p.investment_breakdown} sources={sources} />
+              <Field label="Additional fees" value={p.additional_fees} sources={sources} />
+              <Field label="Eligibility" value={p.eligibility_criteria} sources={sources} />
+              <Field label="Due diligence" value={p.due_diligence} sources={sources} />
+              <Field label="Family inclusion" value={p.family_inclusion} sources={sources} />
               <Field
                 label={p.program_type === 'citizenship' ? 'Naturalization' : 'Path to citizenship'}
                 value={p.naturalization_timeline}
-                sourceUrl={p.source_url}
+                sources={sources}
               />
-              <Field label="Renewal" value={p.renewal_requirements} sourceUrl={p.source_url} />
-              <Field label="Key benefits" value={p.key_benefits} sourceUrl={p.source_url} />
-              <Field label="Taxation" value={p.taxation_notes} sourceUrl={p.source_url} />
+              <Field label="Renewal" value={p.renewal_requirements} sources={sources} />
+              <Field label="Dual citizenship" value={p.dual_citizenship} sources={sources} />
+              <Field label="Key benefits" value={p.key_benefits} sources={sources} />
+              <Field label="Taxation" value={p.taxation_notes} sources={sources} />
             </dl>
 
             {steps.length > 0 && (
               <div>
                 <div className="text-xs uppercase tracking-wide text-muted mb-2 flex items-center">
                   Application process
-                  <SourceCite sources={[{ url: p.source_url }]} />
+                  <SourceCite sources={sources} />
                 </div>
                 <ol className="space-y-1.5">
                   {steps.map((step, si) => (
