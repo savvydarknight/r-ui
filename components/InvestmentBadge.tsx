@@ -11,20 +11,23 @@ export default function InvestmentBadge({ programs, code }: Props) {
 
   const types = new Set(programs.map((p) => p.program_type))
   const branch = types.has('citizenship') ? 'citizenship' : 'residency'
-  const label =
-    types.has('citizenship') && types.has('residency')
-      ? 'Citizenship & Residency by Investment available'
-      : types.has('citizenship')
-      ? 'Citizenship by Investment available'
-      : 'Residency by Investment available'
+  const label = types.has('citizenship') ? 'Citizenship by Investment' : 'Residency by Investment'
+
+  const cheapest = [...programs].sort((a, b) => Number(a.min_investment) - Number(b.min_investment))[0]
 
   return (
     <Link
       href={`/mobility/${branch}/${code}`}
-      className="flex items-center justify-between px-4 py-2.5 border border-border rounded-xl text-sm text-muted hover:text-accent hover:border-accent/50 transition-colors"
+      className="flex items-center justify-between gap-3 px-4 py-3 border border-border rounded-xl hover:border-accent/50 transition-colors"
     >
-      {label}
-      <span>→</span>
+      <div>
+        <div className="text-sm text-text font-medium">{label}</div>
+        <div className="text-xs text-muted mt-0.5">
+          from {cheapest.currency} {Number(cheapest.min_investment).toLocaleString()} · {cheapest.processing_time}
+          {programs.length > 1 && ` · ${programs.length} programs`}
+        </div>
+      </div>
+      <span className="text-muted shrink-0">→</span>
     </Link>
   )
 }

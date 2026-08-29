@@ -84,11 +84,12 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Full-screen mobile menu overlay */}
+      {/* Full-screen mobile menu overlay — panel slides in left to right */}
       <div
-        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-bg flex flex-col items-start justify-start pt-10 gap-1 ${
-          open ? 'block' : 'hidden'
+        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-bg flex flex-col items-start justify-start pt-10 gap-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          open ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
+        style={{ transform: open ? 'translateX(0)' : 'translateX(-100%)' }}
       >
         {NAV_LINKS.map(({ href, label }) => {
           const active = pathname === href

@@ -1,4 +1,5 @@
 import FlagImg from './FlagImg'
+import SourceCite from './SourceCite'
 import type { InvestmentProgram } from '@/lib/types'
 
 interface Props {
@@ -7,12 +8,15 @@ interface Props {
   code: string
 }
 
-function Field({ label, value }: { label: string; value: string }) {
+function Field({ label, value, sourceUrl }: { label: string; value: string; sourceUrl: string }) {
   if (!value || value === 'n/a') return null
   return (
     <div>
       <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
-      <dd className="text-sm text-text mt-1 leading-relaxed">{value}</dd>
+      <dd className="text-sm text-text mt-1 leading-relaxed">
+        {value}
+        <SourceCite sources={[{ url: sourceUrl }]} />
+      </dd>
     </div>
   )
 }
@@ -40,6 +44,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
                 <div className="text-xs uppercase tracking-wide text-muted">Minimum investment</div>
                 <div className="text-lg font-semibold text-text mt-1">
                   {p.currency} {Number(p.min_investment).toLocaleString()}
+                  <SourceCite sources={[{ url: p.source_url }]} />
                 </div>
               </div>
               <div>
@@ -53,24 +58,28 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
             </div>
 
             <dl className="grid gap-y-5">
-              <Field label="Investment route" value={p.investment_route} />
-              <Field label="Investment breakdown" value={p.investment_breakdown} />
-              <Field label="Additional fees" value={p.additional_fees} />
-              <Field label="Eligibility" value={p.eligibility_criteria} />
-              <Field label="Due diligence" value={p.due_diligence} />
-              <Field label="Family inclusion" value={p.family_inclusion} />
+              <Field label="Investment route" value={p.investment_route} sourceUrl={p.source_url} />
+              <Field label="Investment breakdown" value={p.investment_breakdown} sourceUrl={p.source_url} />
+              <Field label="Additional fees" value={p.additional_fees} sourceUrl={p.source_url} />
+              <Field label="Eligibility" value={p.eligibility_criteria} sourceUrl={p.source_url} />
+              <Field label="Due diligence" value={p.due_diligence} sourceUrl={p.source_url} />
+              <Field label="Family inclusion" value={p.family_inclusion} sourceUrl={p.source_url} />
               <Field
                 label={p.program_type === 'citizenship' ? 'Naturalization' : 'Path to citizenship'}
                 value={p.naturalization_timeline}
+                sourceUrl={p.source_url}
               />
-              <Field label="Renewal" value={p.renewal_requirements} />
-              <Field label="Key benefits" value={p.key_benefits} />
-              <Field label="Taxation" value={p.taxation_notes} />
+              <Field label="Renewal" value={p.renewal_requirements} sourceUrl={p.source_url} />
+              <Field label="Key benefits" value={p.key_benefits} sourceUrl={p.source_url} />
+              <Field label="Taxation" value={p.taxation_notes} sourceUrl={p.source_url} />
             </dl>
 
             {steps.length > 0 && (
               <div>
-                <div className="text-xs uppercase tracking-wide text-muted mb-2">Application process</div>
+                <div className="text-xs uppercase tracking-wide text-muted mb-2 flex items-center">
+                  Application process
+                  <SourceCite sources={[{ url: p.source_url }]} />
+                </div>
                 <ol className="space-y-2">
                   {steps.map((step, si) => (
                     <li key={si} className="flex gap-3 text-sm text-text">
@@ -80,17 +89,6 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
                   ))}
                 </ol>
               </div>
-            )}
-
-            {p.source_url && (
-              <a
-                href={p.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-xs text-accent hover:underline"
-              >
-                Official source ↗
-              </a>
             )}
           </section>
         )
