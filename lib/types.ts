@@ -54,6 +54,10 @@ export type InvestmentProgram = {
   family_inclusion: string
   path_to_citizenship: string
   status: string
+  eligibility_criteria: string
+  key_benefits: string
+  taxation_notes: string
+  application_steps: string
   source_url: string
 }
 

@@ -5,7 +5,7 @@ import { countRoutesByStatus, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import DestinationList from '@/components/DestinationList'
 import PassportWorldMap from '@/components/PassportWorldMap'
-import InvestmentPrograms from '@/components/InvestmentPrograms'
+import InvestmentBadge from '@/components/InvestmentBadge'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -55,7 +55,10 @@ export default async function CountryDetailPage({ params }: Props) {
       <section className="flex items-center gap-4">
         <FlagImg code={code} size={48} className="rounded" />
         <div>
-          <h1 className="text-3xl font-bold text-text">{name}</h1>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="text-3xl font-bold text-text">{name}</h1>
+            <InvestmentBadge programs={investmentPrograms} code={code} />
+          </div>
           <p className="text-sm text-muted mt-1">
             Destination for <span className="text-text font-medium">{routes.length}</span> passports
           </p>
@@ -101,8 +104,6 @@ export default async function CountryDetailPage({ params }: Props) {
         </h2>
         <DestinationList routes={routes} countries={countries} mode="passport" references={references} />
       </section>
-
-      <InvestmentPrograms programs={investmentPrograms} />
     </div>
   )
 }

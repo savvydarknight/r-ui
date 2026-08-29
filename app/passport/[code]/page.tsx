@@ -18,7 +18,7 @@ import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
 import PassportWorldMap from '@/components/PassportWorldMap'
 import TerritoryNotes from '@/components/TerritoryNotes'
-import InvestmentPrograms from '@/components/InvestmentPrograms'
+import InvestmentBadge from '@/components/InvestmentBadge'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -99,7 +99,10 @@ export default async function PassportDetailPage({ params }: Props) {
         <div className="flex items-center gap-4 flex-1">
           <FlagImg code={code} size={96} className="rounded" />
           <div>
-            <h1 className="text-3xl font-bold text-text">{name}</h1>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="text-3xl font-bold text-text">{name}</h1>
+              <InvestmentBadge programs={investmentPrograms} code={code} />
+            </div>
             <div className="flex items-center gap-3 mt-1 text-sm text-muted">
               <span>Rank <span className="text-accent font-semibold">{rank}</span></span>
               <span>·</span>
@@ -214,8 +217,6 @@ export default async function PassportDetailPage({ params }: Props) {
           <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />
         </section>
       )}
-
-      <InvestmentPrograms programs={investmentPrograms} />
 
       {/* Nearby passports */}
       {nearby.length > 0 && (

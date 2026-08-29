@@ -59,6 +59,16 @@ export async function fetchAllInvestmentPrograms(): Promise<InvestmentMigrationM
   return investmentMigrationData as InvestmentMigrationMap
 }
 
+export async function fetchInvestmentProgramsByType(type: 'citizenship' | 'residency'): Promise<InvestmentMigrationMap> {
+  const all = investmentMigrationData as InvestmentMigrationMap
+  const filtered: InvestmentMigrationMap = {}
+  for (const [code, list] of Object.entries(all)) {
+    const matching = list.filter((p) => p.program_type === type)
+    if (matching.length > 0) filtered[code] = matching
+  }
+  return filtered
+}
+
 export async function fetchReferencesForRoutes(routes: Route[]): Promise<ReferencesMap> {
   const byPassport: Record<string, Set<string>> = {}
   for (const r of routes) {

@@ -22,6 +22,8 @@ export const colors = {
   text: '#E5EAEE',
   muted: '#A2A9B2',
   accent: '#3D7CD4',
+  'seal-citizenship': '#8C3A47',
+  'seal-residency': '#1F6F5C',
 } as const
 
 export const statusColors = {
