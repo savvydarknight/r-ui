@@ -10,13 +10,27 @@ interface Props {
 
 function Field({ label, value, sourceUrl }: { label: string; value: string; sourceUrl: string }) {
   if (!value || value === 'n/a') return null
+  const items = value.split(';').map((s) => s.trim()).filter(Boolean)
+  const isList = items.length > 1
+
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
-      <dd className="text-sm text-text mt-1 leading-relaxed">
-        {value}
+      <dt className="text-xs uppercase tracking-wide text-muted flex items-center">
+        {label}
         <SourceCite sources={[{ url: sourceUrl }]} />
-      </dd>
+      </dt>
+      {isList ? (
+        <ul className="mt-1.5 space-y-1.5">
+          {items.map((item, i) => (
+            <li key={i} className="flex gap-2 text-sm text-text leading-relaxed">
+              <span className="text-muted shrink-0">•</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <dd className="text-sm text-text mt-1 leading-relaxed">{value}</dd>
+      )}
     </div>
   )
 }
@@ -27,7 +41,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
       {programs.map((p, i) => {
         const steps = p.application_steps.split(';').map((s) => s.trim()).filter(Boolean)
         return (
-          <section key={i} className="space-y-6">
+          <section key={i} className="space-y-6 border border-border rounded-xl p-5">
             <div className="flex items-start gap-4">
               <FlagImg code={code} size={48} className="rounded shrink-0" />
               <div className="min-w-0">
@@ -57,7 +71,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
               </div>
             </div>
 
-            <dl className="grid gap-y-5">
+            <dl className="grid gap-y-6">
               <Field label="Investment route" value={p.investment_route} sourceUrl={p.source_url} />
               <Field label="Investment breakdown" value={p.investment_breakdown} sourceUrl={p.source_url} />
               <Field label="Additional fees" value={p.additional_fees} sourceUrl={p.source_url} />
@@ -80,7 +94,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
                   Application process
                   <SourceCite sources={[{ url: p.source_url }]} />
                 </div>
-                <ol className="space-y-2">
+                <ol className="space-y-1.5">
                   {steps.map((step, si) => (
                     <li key={si} className="flex gap-3 text-sm text-text">
                       <span className="text-muted shrink-0">{si + 1}.</span>
