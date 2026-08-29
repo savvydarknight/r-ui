@@ -63,6 +63,7 @@ export type InvestmentProgram = {
   status: string
   source_url: string
   dual_citizenship: string
+  field_sources: string
 }
 
 export type InvestmentMigrationMap = Record<string, InvestmentProgram[]>

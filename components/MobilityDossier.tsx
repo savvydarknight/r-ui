@@ -8,14 +8,38 @@ interface Props {
   code: string
 }
 
-function parseSources(raw: string) {
+function parseUrlList(raw: string) {
   return raw.split(';').map((s) => s.trim()).filter(Boolean).map((url) => ({ url }))
 }
 
-function Field({ label, value, sources }: { label: string; value: string; sources: { url: string }[] }) {
+function parseFieldSources(raw: string): Record<string, { url: string }[]> {
+  const map: Record<string, { url: string }[]> = {}
+  if (!raw) return map
+  for (const entry of raw.split(';')) {
+    const [key, urls] = entry.split('=')
+    if (!key || !urls) continue
+    map[key.trim()] = urls.split('|').map((u) => u.trim()).filter(Boolean).map((url) => ({ url }))
+  }
+  return map
+}
+
+function Field({
+  label,
+  fieldKey,
+  value,
+  fieldSources,
+  fallback,
+}: {
+  label: string
+  fieldKey: string
+  value: string
+  fieldSources: Record<string, { url: string }[]>
+  fallback: { url: string }[]
+}) {
   if (!value || value === 'n/a') return null
   const items = value.split(';').map((s) => s.trim()).filter(Boolean)
   const isList = items.length > 1
+  const sources = fieldSources[fieldKey] ?? fallback
 
   return (
     <div>
@@ -44,7 +68,9 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
     <div className="space-y-10">
       {programs.map((p, i) => {
         const steps = p.application_steps.split(';').map((s) => s.trim()).filter(Boolean)
-        const sources = parseSources(p.source_url)
+        const fallback = parseUrlList(p.source_url)
+        const fieldSources = parseFieldSources(p.field_sources)
+
         return (
           <section key={i} className="space-y-6 border border-border rounded-xl p-5">
             <div className="flex items-start gap-4">
@@ -63,42 +89,50 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
                 <div className="text-xs uppercase tracking-wide text-muted">Minimum investment</div>
                 <div className="text-lg font-semibold text-text mt-1">
                   {p.currency} {Number(p.min_investment).toLocaleString()}
-                  <SourceCite sources={sources} />
+                  <SourceCite sources={fieldSources['min_investment'] ?? fallback} />
                 </div>
               </div>
               <div>
                 <div className="text-xs uppercase tracking-wide text-muted">Processing time</div>
-                <div className="text-lg font-semibold text-text mt-1">{p.processing_time}</div>
+                <div className="text-lg font-semibold text-text mt-1">
+                  {p.processing_time}
+                  <SourceCite sources={fieldSources['processing_time'] ?? fallback} />
+                </div>
               </div>
               <div>
                 <div className="text-xs uppercase tracking-wide text-muted">Physical presence</div>
-                <div className="text-lg font-semibold text-text mt-1">{p.physical_presence_requirement}</div>
+                <div className="text-lg font-semibold text-text mt-1">
+                  {p.physical_presence_requirement}
+                  <SourceCite sources={fieldSources['physical_presence_requirement'] ?? fallback} />
+                </div>
               </div>
             </div>
 
             <dl className="grid gap-y-6">
-              <Field label="Investment route" value={p.investment_route} sources={sources} />
-              <Field label="Investment breakdown" value={p.investment_breakdown} sources={sources} />
-              <Field label="Additional fees" value={p.additional_fees} sources={sources} />
-              <Field label="Eligibility" value={p.eligibility_criteria} sources={sources} />
-              <Field label="Due diligence" value={p.due_diligence} sources={sources} />
-              <Field label="Family inclusion" value={p.family_inclusion} sources={sources} />
+              <Field label="Investment route" fieldKey="investment_route" value={p.investment_route} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Investment breakdown" fieldKey="investment_breakdown" value={p.investment_breakdown} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Additional fees" fieldKey="additional_fees" value={p.additional_fees} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Eligibility" fieldKey="eligibility_criteria" value={p.eligibility_criteria} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Due diligence" fieldKey="due_diligence" value={p.due_diligence} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Family inclusion" fieldKey="family_inclusion" value={p.family_inclusion} fieldSources={fieldSources} fallback={fallback} />
               <Field
                 label={p.program_type === 'citizenship' ? 'Naturalization' : 'Path to citizenship'}
+                fieldKey="naturalization_timeline"
                 value={p.naturalization_timeline}
-                sources={sources}
+                fieldSources={fieldSources}
+                fallback={fallback}
               />
-              <Field label="Renewal" value={p.renewal_requirements} sources={sources} />
-              <Field label="Dual citizenship" value={p.dual_citizenship} sources={sources} />
-              <Field label="Key benefits" value={p.key_benefits} sources={sources} />
-              <Field label="Taxation" value={p.taxation_notes} sources={sources} />
+              <Field label="Renewal" fieldKey="renewal_requirements" value={p.renewal_requirements} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Dual citizenship" fieldKey="dual_citizenship" value={p.dual_citizenship} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Key benefits" fieldKey="key_benefits" value={p.key_benefits} fieldSources={fieldSources} fallback={fallback} />
+              <Field label="Taxation" fieldKey="taxation_notes" value={p.taxation_notes} fieldSources={fieldSources} fallback={fallback} />
             </dl>
 
             {steps.length > 0 && (
               <div>
                 <div className="text-xs uppercase tracking-wide text-muted mb-2 flex items-center">
                   Application process
-                  <SourceCite sources={sources} />
+                  <SourceCite sources={fieldSources['application_steps'] ?? fallback} />
                 </div>
                 <ol className="space-y-1.5">
                   {steps.map((step, si) => (
