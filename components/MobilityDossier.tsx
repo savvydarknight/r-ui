@@ -1,4 +1,4 @@
-import SealEmblem from './SealEmblem'
+import FlagImg from './FlagImg'
 import type { InvestmentProgram } from '@/lib/types'
 
 interface Props {
@@ -27,7 +27,7 @@ export default function MobilityDossier({ programs, countryName, code, accent, a
         return (
           <section key={i} className="space-y-8">
             <div className="flex items-start gap-5">
-              <SealEmblem color={accent} size={56} className="shrink-0 mt-1" />
+              <FlagImg code={code} size={56} className="rounded shrink-0 mt-1" />
               <div className="min-w-0">
                 <p className="text-xs tracking-widest uppercase" style={{ color: accent }}>
                   {countryName}
@@ -56,16 +56,21 @@ export default function MobilityDossier({ programs, countryName, code, accent, a
               </div>
             </div>
 
-            <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-6">
+            <dl className="grid gap-y-6">
               <Field label="Investment route" value={p.investment_route} />
+              <Field label="Investment breakdown" value={p.investment_breakdown} />
+              <Field label="Additional fees" value={p.additional_fees} />
               <Field label="Eligibility" value={p.eligibility_criteria} />
               <Field label="Due diligence" value={p.due_diligence} />
               <Field label="Family inclusion" value={p.family_inclusion} />
-              <Field label="Path to citizenship" value={p.path_to_citizenship} />
+              <Field
+                label={p.program_type === 'citizenship' ? 'Naturalization' : 'Path to citizenship'}
+                value={p.naturalization_timeline}
+              />
+              <Field label="Renewal" value={p.renewal_requirements} />
+              <Field label="Key benefits" value={p.key_benefits} />
               <Field label="Taxation" value={p.taxation_notes} />
             </dl>
-
-            <Field label="Key benefits" value={p.key_benefits} />
 
             {steps.length > 0 && (
               <div>

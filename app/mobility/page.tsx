@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { fetchInvestmentProgramsByType } from '@/lib/data'
-import SealEmblem from '@/components/SealEmblem'
+import { fetchCountries, fetchInvestmentProgramsByType } from '@/lib/data'
+import FlagImg from '@/components/FlagImg'
 
 export const metadata: Metadata = {
   title: 'Global Mobility — Citizenship & Residency by Investment | Passe',
@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 }
 
 export default async function MobilityHubPage() {
-  const [citizenship, residency] = await Promise.all([
+  const [countries, citizenship, residency] = await Promise.all([
+    fetchCountries(),
     fetchInvestmentProgramsByType('citizenship'),
     fetchInvestmentProgramsByType('residency'),
   ])
@@ -19,14 +20,14 @@ export default async function MobilityHubPage() {
       href: '/mobility/citizenship',
       label: 'Citizenship',
       sub: 'by investment',
-      count: Object.keys(citizenship).length,
+      codes: Object.keys(citizenship),
       accent: 'var(--seal-citizenship)',
     },
     {
       href: '/mobility/residency',
       label: 'Residency',
       sub: 'by investment',
-      count: Object.keys(residency).length,
+      codes: Object.keys(residency),
       accent: 'var(--seal-residency)',
     },
   ]
@@ -49,12 +50,16 @@ export default async function MobilityHubPage() {
             className="group flex flex-col items-center gap-5 px-8 py-12 border border-border rounded-2xl transition-colors hover:border-current"
             style={{ color: panel.accent }}
           >
-            <SealEmblem color={panel.accent} size={64} />
+            <div className="flex -space-x-3">
+              {panel.codes.slice(0, 5).map((code) => (
+                <FlagImg key={code} code={code} size={40} className="rounded ring-2 ring-bg" />
+              ))}
+            </div>
             <div className="text-center">
               <div className="font-serif text-2xl text-text">{panel.label}</div>
               <div className="text-xs uppercase tracking-widest mt-1">{panel.sub}</div>
             </div>
-            <div className="text-xs text-muted">{panel.count} programs on file</div>
+            <div className="text-xs text-muted">{panel.codes.length} programs on file</div>
           </Link>
         ))}
       </div>

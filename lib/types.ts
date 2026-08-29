@@ -48,16 +48,19 @@ export type InvestmentProgram = {
   min_investment: string
   currency: string
   investment_route: string
+  investment_breakdown: string
+  additional_fees: string
   processing_time: string
   physical_presence_requirement: string
   due_diligence: string
   family_inclusion: string
-  path_to_citizenship: string
-  status: string
+  naturalization_timeline: string
+  renewal_requirements: string
   eligibility_criteria: string
   key_benefits: string
   taxation_notes: string
   application_steps: string
+  status: string
   source_url: string
 }
 

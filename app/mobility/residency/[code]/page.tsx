@@ -8,7 +8,7 @@ interface Props {
   params: Promise<{ code: string }>
 }
 
-const ACCENT = '#1F6F5C'
+const ACCENT = '#2AA187'
 
 export async function generateStaticParams() {
   const programs = await fetchInvestmentProgramsByType('residency')
