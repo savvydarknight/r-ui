@@ -55,15 +55,14 @@ export default async function CountryDetailPage({ params }: Props) {
       <section className="flex items-center gap-4">
         <FlagImg code={code} size={48} className="rounded" />
         <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-3xl font-bold text-text">{name}</h1>
-            <InvestmentBadge programs={investmentPrograms} code={code} />
-          </div>
+          <h1 className="text-3xl font-bold text-text">{name}</h1>
           <p className="text-sm text-muted mt-1">
             Destination for <span className="text-text font-medium">{routes.length}</span> passports
           </p>
         </div>
       </section>
+
+      <InvestmentBadge programs={investmentPrograms} code={code} />
 
       {/* Access breakdown */}
 <section className="space-y-3">

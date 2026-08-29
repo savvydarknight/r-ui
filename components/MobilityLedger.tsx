@@ -10,7 +10,6 @@ interface Props {
   branch: 'citizenship' | 'residency'
   programs: InvestmentMigrationMap
   countries: CountryMap
-  accent: string
 }
 
 type SortKey = 'investment' | 'processing'
@@ -21,7 +20,7 @@ function processingMonths(s: string): number {
   return Math.min(...m.map(Number))
 }
 
-export default function MobilityLedger({ branch, programs, countries, accent }: Props) {
+export default function MobilityLedger({ branch, programs, countries }: Props) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<SortKey>('investment')
 
@@ -43,17 +42,16 @@ export default function MobilityLedger({ branch, programs, countries, accent }: 
   }, [programs, countries, query, sort])
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between border-b border-border pb-4">
-        <div className="flex gap-4 text-xs tracking-widest uppercase">
+    <div className="space-y-4">
+      <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+        <div className="flex gap-1 p-1 bg-surface rounded-xl w-fit">
           {(['investment', 'processing'] as SortKey[]).map((key) => (
             <button
               key={key}
               onClick={() => setSort(key)}
-              className={`pb-1 border-b transition-colors ${
-                sort === key ? `border-current` : 'border-transparent text-muted hover:text-text'
+              className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
+                sort === key ? 'bg-accent/15 text-accent' : 'text-muted hover:text-text'
               }`}
-              style={sort === key ? { color: accent, borderColor: accent } : undefined}
             >
               {key === 'investment' ? 'By investment' : 'By speed'}
             </button>
@@ -63,35 +61,21 @@ export default function MobilityLedger({ branch, programs, countries, accent }: 
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search country"
-          className="px-3 py-1.5 text-sm bg-transparent border-b border-border text-text placeholder:text-muted focus:outline-none w-full sm:w-56"
-          style={{ borderColor: undefined }}
+          className="px-3 py-1.5 text-sm bg-surface border border-border rounded-xl text-text placeholder:text-muted focus:outline-none focus:border-accent/50"
         />
       </div>
 
-      <div>
-        {rows.map(({ code, program }, i) => (
+      <div className="grid sm:grid-cols-2 gap-2">
+        {rows.map(({ code, program }) => (
           <Link
             key={code}
             href={`/mobility/${branch}/${code}`}
-            className="group flex items-center gap-4 py-4 border-b border-border transition-colors hover:bg-surface/60"
+            className="flex items-center gap-3 px-4 py-3 border border-border rounded-xl hover:border-accent/50 transition-colors"
           >
-            <span className="w-7 font-mono text-xs text-muted shrink-0">{String(i + 1).padStart(2, '0')}</span>
-            <FlagImg code={code} size={28} className="rounded shrink-0" />
-            <div className="flex-1 min-w-0">
-              <div className="font-serif text-lg text-text truncate">{countries[code] ?? code}</div>
-              <div className="text-xs text-muted truncate">{program.program_name}</div>
-            </div>
-            <div className="hidden sm:block text-right shrink-0">
-              <div className="font-mono text-sm text-text">
-                {program.currency} {Number(program.min_investment).toLocaleString()}
-              </div>
-              <div className="font-mono text-xs text-muted">{program.processing_time}</div>
-            </div>
-            <span
-              className="text-lg shrink-0 transition-transform group-hover:translate-x-0.5"
-              style={{ color: accent }}
-            >
-              →
+            <FlagImg code={code} size={20} className="rounded" />
+            <span className="text-sm font-medium text-text flex-1 truncate">{countries[code] ?? code}</span>
+            <span className="text-xs text-muted shrink-0">
+              {program.currency} {Number(program.min_investment).toLocaleString()}
             </span>
           </Link>
         ))}

@@ -11,7 +11,6 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
         mono: ['ui-monospace', 'SF Mono', 'Consolas', 'monospace'],
       },
       colors: {

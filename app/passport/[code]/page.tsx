@@ -99,10 +99,7 @@ export default async function PassportDetailPage({ params }: Props) {
         <div className="flex items-center gap-4 flex-1">
           <FlagImg code={code} size={96} className="rounded" />
           <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-3xl font-bold text-text">{name}</h1>
-              <InvestmentBadge programs={investmentPrograms} code={code} />
-            </div>
+            <h1 className="text-3xl font-bold text-text">{name}</h1>
             <div className="flex items-center gap-3 mt-1 text-sm text-muted">
               <span>Rank <span className="text-accent font-semibold">{rank}</span></span>
               <span>·</span>
@@ -189,6 +186,8 @@ export default async function PassportDetailPage({ params }: Props) {
     Improve
   </Link>
 </section>
+
+<InvestmentBadge programs={investmentPrograms} code={code} />
       </div>
 
       <div className="space-y-10">

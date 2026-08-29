@@ -5,7 +5,7 @@ import FlagImg from '@/components/FlagImg'
 
 export const metadata: Metadata = {
   title: 'Global Mobility — Citizenship & Residency by Investment | Passe',
-  description: 'A dossier of sovereign programs granting citizenship or residency through qualifying investment.',
+  description: 'Sovereign programs granting citizenship or residency through qualifying investment.',
 }
 
 export default async function MobilityHubPage() {
@@ -16,50 +16,35 @@ export default async function MobilityHubPage() {
   ])
 
   const panels = [
-    {
-      href: '/mobility/citizenship',
-      label: 'Citizenship',
-      sub: 'by investment',
-      codes: Object.keys(citizenship),
-      accent: 'var(--seal-citizenship)',
-    },
-    {
-      href: '/mobility/residency',
-      label: 'Residency',
-      sub: 'by investment',
-      codes: Object.keys(residency),
-      accent: 'var(--seal-residency)',
-    },
+    { href: '/mobility/citizenship', label: 'Citizenship', codes: Object.keys(citizenship) },
+    { href: '/mobility/residency', label: 'Residency', codes: Object.keys(residency) },
   ]
 
   return (
-    <div className="max-w-[900px] mx-auto px-4 md:px-6 py-16 md:py-24">
-      <div className="text-center mb-16">
-        <p className="text-xs tracking-[0.2em] uppercase text-muted">Passe Dossier</p>
-        <h1 className="font-serif text-4xl md:text-5xl text-text mt-3">Global Mobility</h1>
-        <p className="text-sm text-muted mt-4 max-w-md mx-auto">
-          A curated record of sovereign programs granting a second passport or right of residence in exchange for qualifying investment.
+    <div className="max-w-[900px] mx-auto px-4 md:px-6 py-10 space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold text-text">Global Mobility</h1>
+        <p className="text-sm text-muted mt-1">
+          Citizenship and residency programs granted in exchange for qualifying investment
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-2 gap-3">
         {panels.map((panel) => (
           <Link
             key={panel.href}
             href={panel.href}
-            className="group flex flex-col items-center gap-5 px-8 py-12 border border-border rounded-2xl transition-colors hover:border-current"
-            style={{ color: panel.accent }}
+            className="flex flex-col gap-4 px-6 py-8 border border-border rounded-xl hover:border-accent/50 transition-colors"
           >
-            <div className="flex -space-x-3">
-              {panel.codes.slice(0, 5).map((code) => (
-                <FlagImg key={code} code={code} size={40} className="rounded ring-2 ring-bg" />
+            <div className="flex -space-x-2">
+              {panel.codes.slice(0, 6).map((code) => (
+                <FlagImg key={code} code={code} size={24} className="rounded ring-2 ring-bg" />
               ))}
             </div>
-            <div className="text-center">
-              <div className="font-serif text-2xl text-text">{panel.label}</div>
-              <div className="text-xs uppercase tracking-widest mt-1">{panel.sub}</div>
+            <div>
+              <div className="text-lg font-semibold text-text">{panel.label}</div>
+              <div className="text-sm text-muted mt-0.5">{panel.codes.length} programs</div>
             </div>
-            <div className="text-xs text-muted">{panel.codes.length} programs on file</div>
           </Link>
         ))}
       </div>

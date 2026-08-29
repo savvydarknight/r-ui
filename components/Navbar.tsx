@@ -84,31 +84,22 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Full-screen mobile menu overlay — sheet slides in left to right */}
+      {/* Full-screen mobile menu overlay */}
       <div
-        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-bg flex flex-col items-start justify-start pt-10 gap-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          open ? 'pointer-events-auto' : 'pointer-events-none'
+        className={`md:hidden fixed top-14 inset-x-0 bottom-0 z-40 bg-bg flex flex-col items-start justify-start pt-10 gap-1 ${
+          open ? 'block' : 'hidden'
         }`}
-        style={{
-          transform: open ? 'translateX(0)' : 'translateX(-100%)',
-        }}
       >
-        {NAV_LINKS.map(({ href, label }, i) => {
+        {NAV_LINKS.map(({ href, label }) => {
           const active = pathname === href
           return (
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-4 w-full px-6 py-3 text-2xl font-semibold transition-[opacity,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+              className={`w-full px-6 py-3 text-2xl font-semibold ${
                 active ? 'text-accent' : 'text-text hover:text-accent'
               }`}
-              style={{
-                transitionDelay: open ? `${i * 60}ms` : '0ms',
-                opacity: open ? 1 : 0,
-                transform: open ? 'translateY(0)' : 'translateY(14px)',
-              }}
             >
-              <span className="w-[18px] h-[2px] bg-accent shrink-0" />
               {label}
             </Link>
           )

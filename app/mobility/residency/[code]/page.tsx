@@ -8,8 +8,6 @@ interface Props {
   params: Promise<{ code: string }>
 }
 
-const ACCENT = '#2AA187'
-
 export async function generateStaticParams() {
   const programs = await fetchInvestmentProgramsByType('residency')
   return Object.keys(programs).map((code) => ({ code }))
@@ -35,10 +33,10 @@ export default async function ResidencyDetailPage({ params }: Props) {
   if (!name || !list || list.length === 0) notFound()
 
   return (
-    <div className="max-w-[720px] mx-auto px-4 md:px-6 py-14">
+    <div className="max-w-[720px] mx-auto px-4 md:px-6 py-10">
       <Link href="/mobility/residency" className="text-xs text-muted hover:text-text">← Residency by Investment</Link>
-      <div className="mt-8">
-        <MobilityDossier programs={list} countryName={name} code={code} accent={ACCENT} accentClass="text-seal-residency border-seal-residency/40 hover:border-seal-residency" />
+      <div className="mt-6">
+        <MobilityDossier programs={list} countryName={name} code={code} />
       </div>
     </div>
   )
