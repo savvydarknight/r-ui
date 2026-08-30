@@ -107,7 +107,7 @@ function SourceButton({ source }: { source: Source }) {
 export default function SourceCite({ sources }: { sources: Source[] }) {
   if (sources.length === 0) return null
   return (
-    <span className="inline-flex flex-col gap-1 align-middle ml-1.5">
+    <span className="inline-flex flex-row gap-1 align-middle ml-1.5">
       {sources.map((s, i) => (
         <SourceButton key={i} source={s} />
       ))}
