@@ -456,22 +456,22 @@
       "min_investment": "800000",
       "currency": "USD",
       "investment_route": "Investment in a Targeted Employment Area (TEA — rural or high-unemployment area, 800000 USD) or standard investment elsewhere (1050000 USD); Investment must create or preserve at least 10 full-time US jobs for qualifying workers",
-      "investment_breakdown": "most applicants invest through a USCIS-designated Regional Center, pooling capital into a project rather than directly running a business",
-      "additional_fees": "USCIS filing fees for Form I-526E and Form I-829 (several thousand USD each), plus regional center administrative fees which vary by project",
+      "investment_breakdown": "figures set by the EB-5 Reform and Integrity Act of 2022 (RIA), in effect since 15 March 2022; the program has been reauthorized through 30 September 2027; the first inflation-based increase to the investment thresholds is scheduled for 1 January 2027; a 'rural area' TEA is any area outside a Metropolitan Statistical Area or outside a city/town of 20,000+ population; a 'high-unemployment' TEA requires an area with unemployment at least 150% of the national average; only DHS may designate high-unemployment areas under the RIA",
+      "additional_fees": "USCIS filing fees for Form I-526E and Form I-829 (several thousand USD each) apply, plus the RIA-mandated EB-5 Integrity Fund fee and regional center administrative fees which vary by project",
       "processing_time": "18-24 months for I-526E processing, plus additional time for visa/adjustment of status; total timeline can extend well beyond 2 years depending on backlog and country of origin",
       "physical_presence_requirement": "no minimum physical presence required to maintain conditional status, though standard green card rules on maintaining US residence apply once issued",
-      "due_diligence": "extensive lawful-source-of-funds due diligence — considered among the strictest of any residency-by-investment program globally",
+      "due_diligence": "extensive lawful-source-of-funds due diligence; effective 30 March 2026, USCIS moved to a first-in-first-out (FIFO) processing approach for Form I-526/I-526E, prioritizing petitions once the associated Form I-956F project application has been officially decided, with rural petitions given further priority within available annual rural-visa allocations",
       "family_inclusion": "spouse and unmarried children under 21",
       "naturalization_timeline": "eligible to apply for US citizenship after 5 years as a lawful permanent resident, the same timeline as any other green card holder",
       "renewal_requirements": "conditional green card issued for 2 years; Form I-829 must be filed before expiry to remove conditions and receive a standard 10-year green card",
       "eligibility_criteria": "18+; Clean criminal record; Verifiable lawful source of investment funds; Investment must create/preserve 10 qualifying US jobs",
-      "key_benefits": "a direct path to a US green card and eventual citizenship with no employer sponsorship or job offer required, unlike most other US work-based visas",
+      "key_benefits": "a direct path to a US green card and eventual citizenship with no employer sponsorship or job offer required, unlike most other US work-based visas; annual visa set-asides guarantee availability for rural (20%), high-unemployment (10%), and infrastructure (2%) project investors, which can significantly shorten wait times, especially for rural TEA investors",
       "taxation_notes": "US tax residents (including green card holders) are taxed on worldwide income once the green card is issued",
       "application_steps": "select a Regional Center project or direct investment; file Form I-526E petition with USCIS; obtain conditional green card via consular processing or adjustment of status; file Form I-829 after 2 years to remove conditions",
       "status": "active",
-      "source_url": "https://www.uscis.gov/eb-5",
+      "source_url": "https://www.congress.gov/crs-product/R44475; https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/about-the-eb-5-visa-classification; https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/eb-5-questions-and-answers",
       "dual_citizenship": "Permitted in practice — the US naturalization oath contains renunciatory language but the US does not actively enforce it or require proof that another nationality was relinquished, so most naturalized US citizens retain their original citizenship if their home country also allows it",
-      "field_sources": ""
+      "field_sources": "investment_breakdown=https://www.congress.gov/crs-product/R44475; due_diligence=https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-fifth-preference-eb-5/eb-5-questions-and-answers; key_benefits=https://www.congress.gov/crs-product/R44475"
     }
   ],
   "PA": [
