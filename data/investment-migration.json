@@ -505,13 +505,13 @@
       "program_name": "Global Investor Programme (GIP)",
       "min_investment": "10000000",
       "currency": "SGD",
-      "investment_route": "Business expansion investment in an existing Singapore-based business (10000000 SGD, minimum 3-year track record and revenue thresholds); Investment into a GIP-approved fund (10000000 SGD); Establishment of a new single family office (200000000 SGD assets under management)",
-      "investment_breakdown": "applicants must submit a detailed business or investment plan for evaluation by the Economic Development Board before any capital is committed",
-      "additional_fees": "no fixed government fee is published; costs are dominated by the qualifying investment itself and professional advisory fees",
-      "processing_time": "6-12 months, including an in-person interview and business plan evaluation",
+      "investment_route": "Option A: invest SGD 10,000,000 in a new business entity or to expand an existing Singapore business (higher turnover requirement applies for specified sectors such as food/beverage, real estate, or construction); Option B: invest SGD 25,000,000 into a GIP-select fund on EDB's approved list; Option C: for family office principals only — set up a Singapore Single Family Office with at least SGD 200,000,000 in assets under management, of which at least SGD 50,000,000 must be deployed into Singapore-based assets, verifiable net worth of at least SGD 200,000,000, and at least 5 family office professionals hired and based in Singapore",
+      "investment_breakdown": "the SGD 2,500,000 figure still circulating on some third-party sites is obsolete; SGD 10,000,000 (Option A/B) has applied since a 2023 tightening of the program; applicants must fulfil the investment condition within 6 months of receiving Approval-in-Principle, and formalise Singapore Permanent Residence within 12 months of that approval",
+      "additional_fees": "non-refundable application fee of SGD 20,000 payable to EDB, revised upward from SGD 10,000 effective 5 May 2025",
+      "processing_time": "approximately 12 months for a complete application, subject to full documentation and due diligence checks",
       "physical_presence_requirement": "case-by-case, generally expected to demonstrate genuine commitment to Singapore over time",
-      "due_diligence": "extensive due diligence including business track record, net worth verification, and a formal interview; among the most selective residency-by-investment programs globally, with a high rejection rate",
-      "family_inclusion": "spouse and unmarried children under 21",
+      "due_diligence": "extensive due diligence including 3+ years of audited financial statements, business plan review, and an in-person interview with EDB to explain how the investment will benefit the Singapore economy; conducted jointly by EDB and the Immigration and Checkpoints Authority (ICA), which issues the Approval-in-Principle",
+      "family_inclusion": "spouse and unmarried children under 21; the principal applicant initially receives a Re-Entry Permit valid for 5 years",
       "naturalization_timeline": "the GIP does not itself grant citizenship; separate naturalization is possible after an extended period of residence and is highly selective",
       "renewal_requirements": "permanent residence is granted directly if approved, without an intermediate temporary-visa stage",
       "eligibility_criteria": "A proven entrepreneurial or business track record; Substantial verifiable net worth well beyond the headline investment figure",
@@ -519,9 +519,9 @@
       "taxation_notes": "Singapore taxes residents only on Singapore-sourced income and on foreign income remitted into Singapore; foreign income kept offshore is generally not taxed",
       "application_steps": "submit a business or investment proposal to the Economic Development Board; undergo evaluation and interview; receive approval in principle; complete the investment; permanent residence granted",
       "status": "active",
-      "source_url": "https://www.edb.gov.sg/",
+      "source_url": "https://www.edb.gov.sg/en/incentives-and-programmes/global-investor-programme.html; https://www.edb.gov.sg/content/dam/edb-en/how-we-help/global-investor-programme/GIP%20Factsheet.pdf; https://growacross.com/insights/singapore-global-investor-programme-gip",
       "dual_citizenship": "Not permitted — Singapore requires renunciation of all other citizenships upon naturalization (note: this program grants permanent residence, not citizenship, but Singapore's broader citizenship law is relevant for investors planning that far ahead)",
-      "field_sources": ""
+      "field_sources": "investment_route=https://www.edb.gov.sg/content/dam/edb-en/how-we-help/global-investor-programme/GIP%20Factsheet.pdf|https://growacross.com/insights/singapore-global-investor-programme-gip; investment_breakdown=https://growacross.com/insights/singapore-global-investor-programme-gip|https://www.edb.gov.sg/content/dam/edb-en/how-we-help/global-investor-programme/GIP%20Factsheet.pdf; additional_fees=https://growacross.com/insights/singapore-global-investor-programme-gip; processing_time=https://www.edb.gov.sg/content/dam/edb-en/how-we-help/global-investor-programme/GIP%20Factsheet.pdf; due_diligence=https://www.edb.gov.sg/content/dam/edb-en/how-we-help/global-investor-programme/GIP%20Factsheet.pdf; family_inclusion=https://www.edb.gov.sg/content/dam/edb-en/how-we-help/global-investor-programme/GIP%20Factsheet.pdf"
     }
   ],
   "BR": [
