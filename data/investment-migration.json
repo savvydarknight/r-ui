@@ -531,11 +531,11 @@
       "min_investment": "500000",
       "currency": "BRL",
       "investment_route": "Business investment (500000 BRL standard, reduced to 150000 BRL for approved technology, AI, or green-energy startups); Passive real estate purchase (1000000 BRL in urban centers, 700000 BRL in the North/Northeast)",
-      "investment_breakdown": "the reduced startup threshold applies only to companies registered with Brazil's approved innovation programs",
+      "investment_breakdown": "the program is officially the Visa de Residencia Permanente por Investimento (VIPER), classified under VITEM IX, administered under National Immigration Council Resolucao Normativa; real estate must be registered with the Registro Geral do Imovel and reported to the Brazilian Central Bank within 30 days of purchase; business-route investors typically qualify for permanent residence immediately, while real estate-route investors begin with temporary residence that converts to permanent residence once renewal and investment-maintenance requirements are met",
       "additional_fees": "company registration and legal fees apply in addition to the core investment for the business route",
       "processing_time": "2-4 months",
       "physical_presence_requirement": "no minimum stay required to maintain the residence permit",
-      "due_diligence": "standard due diligence tied to the registered investment plan",
+      "due_diligence": "investment must be registered with the Brazilian Federal Revenue Service (Receita Federal) and the Central Bank; after arrival, the investor has 90 days to register with the Federal Police to receive the national migration registration card (CRNM); the permanent visa is subject to formal review within the third year after issuance, so maintaining the investment and periodic presence in Brazil matters for that review",
       "family_inclusion": "spouse and dependent children",
       "naturalization_timeline": "eligible to apply for permanent residency after 4 years, and for citizenship after a further 4 years of permanent residence (8 years total)",
       "renewal_requirements": "residence permit renewed periodically provided the investment is maintained",
@@ -544,9 +544,9 @@
       "taxation_notes": "worldwide income taxed only if tax-resident in Brazil (183+ days per year)",
       "application_steps": "register the investment plan with the relevant Brazilian agency; apply for the visa at a Brazilian consulate or convert status in-country; residence permit issued",
       "status": "active",
-      "source_url": "https://www.gov.br/mj/",
+      "source_url": "https://www.bizlatinhub.com/brazilian-investor-visa-permanent-residency/; https://www.globalcitizensolutions.com/brazil-investor-visa/",
       "dual_citizenship": "Fully permitted — Brazil allows dual and multiple citizenship",
-      "field_sources": ""
+      "field_sources": "investment_breakdown=https://www.bizlatinhub.com/brazilian-investor-visa-permanent-residency/; due_diligence=https://www.bizlatinhub.com/brazilian-investor-visa-permanent-residency/"
     }
   ],
   "NZ": [
