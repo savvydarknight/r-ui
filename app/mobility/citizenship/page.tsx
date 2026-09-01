@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { fetchCountries, fetchInvestmentProgramsByType } from '@/lib/data'
 import MobilityLedger from '@/components/MobilityLedger'
 
@@ -16,8 +15,6 @@ export default async function CitizenshipIndexPage() {
 
   return (
     <div className="max-w-[900px] mx-auto px-4 md:px-6 py-10 space-y-8">
-      <Link href="/mobility" className="text-xs text-muted hover:text-text">← Global Mobility</Link>
-
       <div>
         <h1 className="text-3xl font-bold text-text">Citizenship by Investment</h1>
         <p className="text-sm text-muted mt-1">

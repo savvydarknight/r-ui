@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import { fetchCountries, fetchInvestmentProgramsByType } from '@/lib/data'
 import MobilityDossier from '@/components/MobilityDossier'
 
@@ -34,10 +33,7 @@ export default async function ResidencyDetailPage({ params }: Props) {
 
   return (
     <div className="max-w-[720px] mx-auto px-4 md:px-6 py-10">
-      <Link href="/mobility/residency" className="text-xs text-muted hover:text-text">← Residency by Investment</Link>
-      <div className="mt-6">
-        <MobilityDossier programs={list} countryName={name} code={code} />
-      </div>
+      <MobilityDossier programs={list} countryName={name} code={code} />
     </div>
   )
 }
