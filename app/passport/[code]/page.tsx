@@ -71,7 +71,7 @@ export default async function PassportDetailPage({ params }: Props) {
   const score = scores[code] ?? 0
   const counts = countRoutesByStatus(routes)
   const continentReach = CONTINENTS.map((continent) => {
-  const total = Object.keys(countries).filter((c) => getContinent(c) === continent).length
+  const total = Object.keys(countries).filter((c) => getContinent(c) === continent && c !== code).length
   const accessible = routes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr').length
   return { continent, total, accessible, pct: total ? Math.round((accessible / total) * 100) : 0 }
 })
