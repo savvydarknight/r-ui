@@ -26,7 +26,7 @@ export default function PassportCard({ code, name, rank, score }: PassportCardPr
       <div className="flex items-center gap-1.5 text-xs text-muted">
         <span className="text-accent font-semibold">{rank}</span>
         <span>·</span>
-        <span>{score}</span>
+        <span>{Math.round(score)}</span>
       </div>
     </Link>
   )

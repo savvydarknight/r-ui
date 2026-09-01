@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const vf = visaFreeCounts[code] ?? 0
   return {
     title: `${name} Passport — Rank ${rank?.rank ?? '?'} | Passe`,
-    description: `${name} passport holders can visit ${vf} countries visa-free. Rank ${rank?.rank ?? '?'}, mobility score ${rank?.score ?? '?'}.`,
+    description: `${name} passport holders can visit ${vf} countries visa-free. Rank ${rank?.rank ?? '?'}, mobility score ${rank ? Math.round(rank.score) : '?'}.`,
   }
 }
 
@@ -103,7 +103,7 @@ export default async function PassportDetailPage({ params }: Props) {
             <div className="flex items-center gap-3 mt-1 text-sm text-muted">
               <span>Rank <span className="text-accent font-semibold">{rank}</span></span>
               <span>·</span>
-              <span>Mobility score <span className="text-text font-semibold">{score}</span></span>
+              <span>Mobility score <span className="text-text font-semibold">{Math.round(score)}</span></span>
             </div>
           </div>
         </div>

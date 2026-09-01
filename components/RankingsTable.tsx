@@ -127,7 +127,7 @@ export default function RankingsTable({ rows, countries }: Props) {
                     {countries[row.passport] ?? row.passport}
                   </Link>
                 </td>
-                <td className="px-4 py-3 text-right font-semibold text-text">{row.score}</td>
+                <td className="px-4 py-3 text-right font-semibold text-text">{Math.round(row.score)}</td>
                 <td className="px-4 py-3 text-right text-status-vf">{row.counts.vf}</td>
                 <td className="px-4 py-3 text-right text-status-vo">{row.counts.vo}</td>
                 <td className="px-4 py-3 text-right text-status-ev">{row.counts.ev}</td>
@@ -165,7 +165,7 @@ export default function RankingsTable({ rows, countries }: Props) {
               >
                 {countries[row.passport] ?? row.passport}
               </Link>
-              <span className="text-xs text-muted shrink-0">Score {row.score}</span>
+              <span className="text-xs text-muted shrink-0">Score {Math.round(row.score)}</span>
             </div>
             <div className="flex items-center gap-2 text-xs shrink-0">
               <span className="text-status-vf">{row.counts.vf}</span>
