@@ -49,7 +49,7 @@ export default function Navbar() {
               <Link href="/mobility" className="text-sm text-muted hover:text-text transition-colors">
                 Mobility
               </Link>
-              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">
+              <div className="absolute right-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">
                 <div className="bg-surface border border-border rounded-xl overflow-hidden min-w-[160px]">
                   <Link href="/mobility/citizenship" className="block px-4 py-2.5 text-sm text-muted hover:text-text hover:bg-surface2 transition-colors">
                     Citizenship <span className="text-xs text-muted">(CBI)</span>
