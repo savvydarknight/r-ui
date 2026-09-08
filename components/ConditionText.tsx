@@ -48,6 +48,7 @@ interface ConditionLine {
   depth: number;
   bullet: boolean;
   links: string[];
+  newSection: boolean;
 }
 
 interface SourceEntry {
@@ -59,8 +60,14 @@ interface SourceEntry {
 function parseNotes(notes: string): { lines: ConditionLine[]; sources: SourceEntry[] } {
   const lines: ConditionLine[] = [];
   const sources: SourceEntry[] = [];
+  let pendingBreak = false;
 
   for (const raw of notes.split("\n")) {
+    if (raw.trim() === "") {
+      pendingBreak = true;
+      continue;
+    }
+
     const bulletMatch = raw.match(/^(\s*)-\s(.*)$/);
     const depth = bulletMatch ? bulletMatch[1].length / 2 : 0;
     const content = bulletMatch ? bulletMatch[2] : raw;
@@ -82,7 +89,8 @@ function parseNotes(notes: string): { lines: ConditionLine[]; sources: SourceEnt
     const { text, links } = extractLinks(content);
     const cleaned = cleanLine(text);
     if (cleaned) {
-      lines.push({ text: cleaned, depth, bullet: !!bulletMatch, links });
+      lines.push({ text: cleaned, depth, bullet: !!bulletMatch, links, newSection: pendingBreak });
+      pendingBreak = false;
     }
   }
 
@@ -151,7 +159,9 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
             return lines.map((line, i) => (
             <p
               key={i}
-              className={`text-sm text-muted leading-relaxed ${i === 0 ? "" : line.depth === 0 ? "mt-2.5" : "mt-1"}`}
+              className={`text-sm text-muted leading-relaxed ${
+                i === 0 ? "" : line.newSection ? "mt-4" : line.depth === 0 ? "mt-2.5" : "mt-1"
+              }`}
               style={line.depth > 0 ? { paddingLeft: `${line.depth * 0.9}rem` } : undefined}
             >
               {line.bullet && line.depth === 0 && rootBulletCount > 1 && (
