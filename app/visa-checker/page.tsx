@@ -14,7 +14,7 @@ export default async function VisaCheckerPage() {
   ])
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-8">
+    <div className="max-w-content mx-auto px-4 md:px-6 py-10 space-y-8">
       <div>
         <h1 className="text-2xl font-bold text-text">Visa Checker</h1>
         <p className="text-sm text-muted mt-1">Instantly check requirements for any passport-destination pair</p>

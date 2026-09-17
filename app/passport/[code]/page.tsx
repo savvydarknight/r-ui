@@ -91,7 +91,7 @@ export default async function PassportDetailPage({ params }: Props) {
   ]
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10">
+    <div className="max-w-content mx-auto px-4 md:px-6 py-10">
       <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:items-start space-y-10 lg:space-y-0">
 
       <div id="passport-first-column" className="space-y-10">

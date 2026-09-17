@@ -50,7 +50,7 @@ export default async function CountryDetailPage({ params }: Props) {
   ]
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 md:px-6 py-10 space-y-10">
+    <div className="max-w-content mx-auto px-4 md:px-6 py-10 space-y-10">
       {/* Hero */}
       <section className="flex items-center gap-4">
         <FlagImg code={code} size={48} className="rounded" />

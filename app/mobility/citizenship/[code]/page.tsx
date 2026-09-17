@@ -32,7 +32,7 @@ export default async function CitizenshipDetailPage({ params }: Props) {
   if (!name || !list || list.length === 0) notFound()
 
   return (
-    <div className="max-w-[720px] mx-auto px-4 md:px-6 py-10">
+    <div className="max-w-content mx-auto px-4 md:px-6 py-10">
       <MobilityDossier programs={list} countryName={name} code={code} />
     </div>
   )

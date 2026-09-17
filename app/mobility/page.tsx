@@ -21,7 +21,7 @@ export default async function MobilityHubPage() {
   ]
 
   return (
-    <div className="max-w-[900px] mx-auto px-4 md:px-6 py-10 space-y-8">
+    <div className="max-w-content mx-auto px-4 md:px-6 py-10 space-y-8">
       <div>
         <h1 className="text-3xl font-bold text-text">Global Mobility</h1>
         <p className="text-sm text-muted mt-1">

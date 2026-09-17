@@ -59,7 +59,7 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
           transform: visible ? 'scale(1)' : 'scale(0.96)',
           transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out',
         }}
-        className="relative w-full max-w-5xl max-h-[88vh] bg-surface2 border border-border rounded-2xl shadow-xl flex flex-col overflow-hidden"
+        className="relative w-full max-w-content max-h-[88vh] bg-surface2 border border-border rounded-2xl shadow-xl flex flex-col overflow-hidden"
       >
         <div className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-border">
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Visa map</p>

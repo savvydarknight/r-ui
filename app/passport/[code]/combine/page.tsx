@@ -24,7 +24,7 @@ export default async function PassportCombinePage({ params }: Props) {
   if (!name) notFound()
 
   return (
-    <div className="max-w-[700px] mx-auto px-4 md:px-6 py-10 space-y-6">
+    <div className="max-w-content mx-auto px-4 md:px-6 py-10 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-text">Combine with {name}</h1>
         <p className="text-sm text-muted mt-1">
