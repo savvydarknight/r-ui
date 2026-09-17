@@ -159,13 +159,13 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
             return lines.map((line, i) => (
             <div
               key={i}
-              className={`flex text-sm text-muted leading-relaxed ${
+              className={`flex items-baseline text-sm text-muted leading-relaxed ${
                 i === 0 ? "" : line.newSection ? "mt-4" : line.depth === 0 ? "mt-2.5" : "mt-1"
               }`}
               style={line.depth > 0 ? { paddingLeft: `${line.depth * 0.9}rem` } : undefined}
             >
               {line.bullet && line.depth === 0 && rootBulletCount > 1 && (
-                <span className="mr-2 text-[15px] leading-none relative top-px opacity-75 shrink-0">•</span>
+                <span className="mr-2 text-[15px] opacity-75 shrink-0">•</span>
               )}
               {line.bullet && line.depth > 0 && (
                 <span className="mr-1.5 opacity-60 shrink-0">—</span>
