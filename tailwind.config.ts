@@ -18,7 +18,7 @@ const config: Config = {
         status: statusColors,
       },
       maxWidth: {
-        content: '1400px',
+        content: '1300px',
       },
     },
   },

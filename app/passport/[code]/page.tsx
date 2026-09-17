@@ -90,6 +90,23 @@ export default async function PassportDetailPage({ params }: Props) {
     { key: 'vr', label: 'Visa Required' },
   ]
 
+  const territoriesContent = (
+    <>
+      <TerritoryNotes entries={territoryNotes} passportName={name} references={references} />
+      {territoryRoutes.length > 0 && (
+        <section className="space-y-4 pt-8 border-t border-border">
+          <div>
+            <h2 className="text-lg font-semibold text-text">Territories</h2>
+            <p className="text-xs text-muted mt-1">
+              Visa requirements for {name} passport holders at territories with their own immigration authority.
+            </p>
+          </div>
+          <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />
+        </section>
+      )}
+    </>
+  )
+
   return (
     <div className="max-w-content mx-auto px-4 md:px-6 py-10">
       <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:items-start space-y-10 lg:space-y-0">
@@ -187,6 +204,8 @@ export default async function PassportDetailPage({ params }: Props) {
   </Link>
 </section>
 
+<div className="hidden lg:block space-y-10">{territoriesContent}</div>
+
 <InvestmentBadge programs={investmentPrograms} code={code} />
       </div>
 
@@ -203,19 +222,7 @@ export default async function PassportDetailPage({ params }: Props) {
         <DestinationList routes={routes} countries={countries} mode="destination" references={{ [code]: references }} />
       </section>
 
-      <TerritoryNotes entries={territoryNotes} passportName={name} references={references} />
-
-      {territoryRoutes.length > 0 && (
-        <section className="space-y-4 pt-8 border-t border-border">
-          <div>
-            <h2 className="text-lg font-semibold text-text">Territories</h2>
-            <p className="text-xs text-muted mt-1">
-              Visa requirements for {name} passport holders at territories with their own immigration authority.
-            </p>
-          </div>
-          <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />
-        </section>
-      )}
+      <div className="lg:hidden space-y-10">{territoriesContent}</div>
 
       {/* Nearby passports */}
       {nearby.length > 0 && (

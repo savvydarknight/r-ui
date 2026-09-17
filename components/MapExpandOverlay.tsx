@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import MapCanvas, { MapLegend } from './MapCanvas'
+import ZoomPane from './ZoomPane'
 import type { Route } from '@/lib/types'
 
 interface GeoData {
@@ -71,16 +72,18 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
           </button>
         </div>
         <div className="overflow-y-auto px-5 pt-4 pb-5">
-          <MapCanvas
-            geo={geo}
-            code={code}
-            byCode={byCode}
-            countries={countries}
-            mode={mode}
-            activeCode={activeCode}
-            onOpen={onOpen}
-            svgClassName="w-full h-auto max-h-[70vh]"
-          />
+          <ZoomPane className="w-full h-[68vh] rounded-lg bg-surface">
+            <MapCanvas
+              geo={geo}
+              code={code}
+              byCode={byCode}
+              countries={countries}
+              mode={mode}
+              activeCode={activeCode}
+              onOpen={onOpen}
+              svgClassName="w-full h-full"
+            />
+          </ZoomPane>
           <MapLegend mode={mode} />
         </div>
       </div>

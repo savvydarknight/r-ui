@@ -64,7 +64,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
   const tooltipTop = Math.min(hoverPos.y + OFFSET, Math.max(8, containerH - tooltipSize.h - 8))
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative w-full h-full">
       <svg
         viewBox={`0 0 ${geo.width} ${geo.height}`}
         className={svgClassName ?? 'w-full h-auto'}
