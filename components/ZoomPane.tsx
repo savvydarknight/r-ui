@@ -171,32 +171,35 @@ export default function ZoomPane({ children, className }: Props) {
   const pct = Math.round(t.scale * 100)
 
   return (
-    <div
-      ref={containerRef}
-      className={`relative overflow-hidden touch-none select-none ${className ?? ''}`}
-      onWheel={onWheel}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      onDoubleClick={onDoubleClick}
-      onClickCapture={onClickCapture}
-      style={{ cursor: t.scale > MIN_SCALE ? 'grab' : 'default' }}
-    >
+    <div className={`relative overflow-hidden ${className ?? ''}`}>
       <div
-        style={{
-          transform: `translate(${t.x}px, ${t.y}px) scale(${t.scale})`,
-          transformOrigin: '0 0',
-          transition: animated ? 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-          width: '100%',
-          height: '100%',
-        }}
+        ref={containerRef}
+        className="absolute inset-0 touch-none select-none"
+        onWheel={onWheel}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onDoubleClick={onDoubleClick}
+        onClickCapture={onClickCapture}
+        style={{ cursor: t.scale > MIN_SCALE ? 'grab' : 'default' }}
       >
-        {children}
+        <div
+          style={{
+            transform: `translate(${t.x}px, ${t.y}px) scale(${t.scale})`,
+            transformOrigin: '0 0',
+            transition: animated ? 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+            width: '100%',
+            height: '100%',
+          }}
+        >
+          {children}
+        </div>
       </div>
 
-      <div className="absolute bottom-3 right-3 flex flex-col gap-1">
+      <div className="absolute bottom-3 right-3 flex flex-col gap-1 z-20">
         <button
+          type="button"
           onClick={() => stepZoom(1)}
           aria-label="Zoom in"
           className="w-7 h-7 flex items-center justify-center rounded-md border border-border bg-surface2/90 backdrop-blur-sm text-muted hover:text-text transition-colors text-base leading-none"
@@ -204,6 +207,7 @@ export default function ZoomPane({ children, className }: Props) {
           +
         </button>
         <button
+          type="button"
           onClick={() => stepZoom(-1)}
           aria-label="Zoom out"
           className="w-7 h-7 flex items-center justify-center rounded-md border border-border bg-surface2/90 backdrop-blur-sm text-muted hover:text-text transition-colors text-base leading-none"
@@ -211,6 +215,7 @@ export default function ZoomPane({ children, className }: Props) {
           −
         </button>
         <button
+          type="button"
           onClick={reset}
           aria-label="Reset zoom"
           className="w-7 h-7 flex items-center justify-center rounded-md border border-border bg-surface2/90 backdrop-blur-sm text-muted hover:text-text transition-colors text-[9px] font-medium"
