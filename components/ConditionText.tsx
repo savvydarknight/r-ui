@@ -157,34 +157,36 @@ export default function ConditionText({ notes, sourceUrl, reciprocity, footnoteI
           {(() => {
             const rootBulletCount = lines.filter((l) => l.depth === 0 && l.bullet).length
             return lines.map((line, i) => (
-            <p
+            <div
               key={i}
-              className={`text-sm text-muted leading-relaxed ${
+              className={`flex text-sm text-muted leading-relaxed ${
                 i === 0 ? "" : line.newSection ? "mt-4" : line.depth === 0 ? "mt-2.5" : "mt-1"
               }`}
               style={line.depth > 0 ? { paddingLeft: `${line.depth * 0.9}rem` } : undefined}
             >
               {line.bullet && line.depth === 0 && rootBulletCount > 1 && (
-                <span className="mr-2 text-[15px] leading-none relative top-px opacity-75">•</span>
+                <span className="mr-2 text-[15px] leading-none relative top-px opacity-75 shrink-0">•</span>
               )}
               {line.bullet && line.depth > 0 && (
-                <span className="mr-1.5 opacity-60">—</span>
+                <span className="mr-1.5 opacity-60 shrink-0">—</span>
               )}
-              {line.text}
-              {line.links.map((url, j) => (
-                <a
-                  key={j}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-0.5 ml-1.5 text-accent/80 hover:text-accent align-middle"
-                >
-                  <LinkIcon />
-                  <span className="text-xs">{hostnameOf(url)}</span>
-                </a>
-              ))}
-            </p>
+              <span>
+                {line.text}
+                {line.links.map((url, j) => (
+                  <a
+                    key={j}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-0.5 ml-1.5 text-accent/80 hover:text-accent align-middle"
+                  >
+                    <LinkIcon />
+                    <span className="text-xs">{hostnameOf(url)}</span>
+                  </a>
+                ))}
+              </span>
+            </div>
             ))
           })()}
         </div>
