@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import MapCanvas, { MapLegend } from './MapCanvas'
 import ZoomPane from './ZoomPane'
@@ -25,6 +25,8 @@ interface Props {
 
 export default function MapExpandOverlay({ geo, code, byCode, countries, mode, activeCode, onOpen, onClose }: Props) {
   const [visible, setVisible] = useState(false)
+  const mapAreaRef = useRef<HTMLDivElement>(null)
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null)
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true))
@@ -40,6 +42,28 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
       document.body.style.overflow = prevOverflow
     }
   }, [])
+
+  useEffect(() => {
+    const el = mapAreaRef.current
+    if (!el) return
+    const ratio = geo.width / geo.height
+    function update() {
+      const availW = el!.clientWidth
+      const availH = el!.clientHeight
+      if (!availW || !availH) return
+      let w = availW
+      let h = w / ratio
+      if (h > availH) {
+        h = availH
+        w = h * ratio
+      }
+      setBox({ w, h })
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [geo.width, geo.height])
 
   function dismiss() {
     setVisible(false)
@@ -59,7 +83,7 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
           transform: visible ? 'scale(1)' : 'scale(0.96)',
           transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out',
         }}
-        className="relative w-full h-full md:h-auto md:max-w-content md:max-h-[88vh] bg-surface2 border-0 md:border border-border rounded-none md:rounded-2xl shadow-xl flex flex-col overflow-hidden"
+        className="relative w-full h-full md:h-[88vh] md:max-w-content bg-surface2 border-0 md:border border-border rounded-none md:rounded-2xl shadow-xl flex flex-col overflow-hidden"
       >
         <div className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-border">
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Visa map</p>
@@ -70,24 +94,23 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
             ×
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto flex flex-col items-center justify-center">
-          <ZoomPane
-            className="w-full max-h-[80vh] md:max-h-[70vh] md:rounded-lg bg-surface"
-            style={{ width: '100%', aspectRatio: `${geo.width} / ${geo.height}` }}
-          >
-            <MapCanvas
-              geo={geo}
-              code={code}
-              byCode={byCode}
-              countries={countries}
-              mode={mode}
-              activeCode={activeCode}
-              onOpen={onOpen}
-              fill
-            />
-          </ZoomPane>
-          <MapLegend mode={mode} />
+        <div ref={mapAreaRef} className="flex-1 min-h-0 flex items-center justify-center">
+          {box && (
+            <ZoomPane className="md:rounded-lg bg-surface" style={{ width: box.w, height: box.h }}>
+              <MapCanvas
+                geo={geo}
+                code={code}
+                byCode={byCode}
+                countries={countries}
+                mode={mode}
+                activeCode={activeCode}
+                onOpen={onOpen}
+                fill
+              />
+            </ZoomPane>
+          )}
         </div>
+        <MapLegend mode={mode} />
       </div>
     </div>,
     document.body
