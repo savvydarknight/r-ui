@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import MapCanvas, { MapLegend } from './MapCanvas'
 import ZoomPane from './ZoomPane'
@@ -25,8 +25,6 @@ interface Props {
 
 export default function MapExpandOverlay({ geo, code, byCode, countries, mode, activeCode, onOpen, onClose }: Props) {
   const [visible, setVisible] = useState(false)
-  const mapAreaRef = useRef<HTMLDivElement>(null)
-  const [box, setBox] = useState<{ w: number; h: number } | null>(null)
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setVisible(true))
@@ -42,28 +40,6 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
       document.body.style.overflow = prevOverflow
     }
   }, [])
-
-  useEffect(() => {
-    const el = mapAreaRef.current
-    if (!el) return
-    const ratio = geo.width / geo.height
-    function update() {
-      const availW = el!.clientWidth
-      const availH = el!.clientHeight
-      if (!availW || !availH) return
-      let w = availW
-      let h = w / ratio
-      if (h > availH) {
-        h = availH
-        w = h * ratio
-      }
-      setBox({ w, h })
-    }
-    update()
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [geo.width, geo.height])
 
   function dismiss() {
     setVisible(false)
@@ -94,21 +70,19 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
             ×
           </button>
         </div>
-        <div ref={mapAreaRef} className="flex-1 min-h-0 flex items-center justify-center">
-          {box && (
-            <ZoomPane className="md:rounded-lg bg-surface" style={{ width: box.w, height: box.h }}>
-              <MapCanvas
-                geo={geo}
-                code={code}
-                byCode={byCode}
-                countries={countries}
-                mode={mode}
-                activeCode={activeCode}
-                onOpen={onOpen}
-                fill
-              />
-            </ZoomPane>
-          )}
+        <div className="flex-1 min-h-0">
+          <ZoomPane className="w-full h-full">
+            <MapCanvas
+              geo={geo}
+              code={code}
+              byCode={byCode}
+              countries={countries}
+              mode={mode}
+              activeCode={activeCode}
+              onOpen={onOpen}
+              fill
+            />
+          </ZoomPane>
         </div>
         <MapLegend mode={mode} />
       </div>
