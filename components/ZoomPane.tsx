@@ -27,11 +27,38 @@ export default function ZoomPane({ children, className, style }: Props) {
 
   const [animated, setAnimated] = useState(false)
   const animTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const reducedMotionRef = useRef(false)
 
   const pointers = useRef<Map<number, { x: number; y: number }>>(new Map())
   const pinchStart = useRef<{ dist: number; scale: number } | null>(null)
   const panStart = useRef<{ x: number; y: number; tx: number; ty: number } | null>(null)
   const movedFarRef = useRef(false)
+
+  // Batch every wheel/drag/pinch-driven transform update into at most one
+  // React state commit per animation frame. Trackpad wheel and pointermove
+  // can both fire far faster than the display refreshes; without this a
+  // fast scroll or drag causes a re-render per event instead of per frame,
+  // which is wasted main-thread work (and battery) for no visible gain.
+  const pendingRef = useRef<Transform | null>(null)
+  const rafRef = useRef<number | null>(null)
+  function commit(next: Transform) {
+    pendingRef.current = next
+    if (rafRef.current != null) return
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null
+      if (pendingRef.current) setT(pendingRef.current)
+    })
+  }
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    reducedMotionRef.current = mq.matches
+    const onChange = () => { reducedMotionRef.current = mq.matches }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => () => { if (rafRef.current != null) cancelAnimationFrame(rafRef.current) }, [])
 
   function clamp(next: Transform, containerW: number, containerH: number): Transform {
     const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next.scale))
@@ -46,7 +73,7 @@ export default function ZoomPane({ children, className, style }: Props) {
     }
   }
 
-  function zoomAt(px: number, py: number, targetScale: number, animate: boolean) {
+  function zoomAt(px: number, py: number, targetScale: number, animate: boolean, immediate = false) {
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
     const cur = transformRef.current
@@ -58,10 +85,12 @@ export default function ZoomPane({ children, className, style }: Props) {
       rect.height
     )
     if (animate) triggerAnimated()
-    setT(next)
+    if (immediate) setT(next)
+    else commit(next)
   }
 
   function triggerAnimated() {
+    if (reducedMotionRef.current) return
     setAnimated(true)
     if (animTimer.current) clearTimeout(animTimer.current)
     animTimer.current = setTimeout(() => setAnimated(false), 320)
@@ -114,16 +143,16 @@ export default function ZoomPane({ children, className, style }: Props) {
     }
 
     if (pointers.current.size === 1 && panStart.current) {
+      if (transformRef.current.scale <= MIN_SCALE) return
       const dx = e.clientX - panStart.current.x
       const dy = e.clientY - panStart.current.y
       if (Math.hypot(dx, dy) > 4) movedFarRef.current = true
-      if (transformRef.current.scale <= MIN_SCALE) return
       const next = clamp(
         { scale: transformRef.current.scale, x: panStart.current.tx + dx, y: panStart.current.ty + dy },
         rect.width,
         rect.height
       )
-      setT(next)
+      commit(next)
     }
   }
 
@@ -165,6 +194,8 @@ export default function ZoomPane({ children, className, style }: Props) {
   }
 
   function reset() {
+    if (rafRef.current != null) { cancelAnimationFrame(rafRef.current); rafRef.current = null }
+    pendingRef.current = null
     triggerAnimated()
     setT({ scale: 1, x: 0, y: 0 })
   }
