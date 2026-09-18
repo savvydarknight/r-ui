@@ -47,7 +47,7 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 md:p-8">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center">
       <div
         onClick={dismiss}
         style={{ opacity: visible ? 1 : 0 }}
@@ -59,7 +59,7 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
           transform: visible ? 'scale(1)' : 'scale(0.96)',
           transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out',
         }}
-        className="relative w-full max-w-content max-h-[88vh] bg-surface2 border border-border rounded-2xl shadow-xl flex flex-col overflow-hidden"
+        className="relative w-full h-full md:h-auto md:max-w-content md:max-h-[88vh] bg-surface2 border-0 md:border border-border rounded-none md:rounded-2xl shadow-xl flex flex-col overflow-hidden"
       >
         <div className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-border">
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Visa map</p>
@@ -70,10 +70,10 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
             ×
           </button>
         </div>
-        <div className="overflow-y-auto px-5 pt-4 pb-5">
+        <div className="flex-1 overflow-y-auto flex flex-col items-center justify-center">
           <ZoomPane
-            className="rounded-lg bg-surface mx-auto"
-            style={{ width: '100%', maxHeight: '70vh', aspectRatio: `${geo.width} / ${geo.height}` }}
+            className="w-full max-h-[80vh] md:max-h-[70vh] md:rounded-lg bg-surface"
+            style={{ width: '100%', aspectRatio: `${geo.width} / ${geo.height}` }}
           >
             <MapCanvas
               geo={geo}
