@@ -77,7 +77,7 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
   const sheetRoute = sheetCode ? byCode[sheetCode] : null
 
   if (!geo) {
-    return <div className="aspect-[960/500] rounded-xl border border-border bg-surface animate-pulse" />
+    return <div className="aspect-[1600/780] rounded-xl border border-border bg-surface animate-pulse" />
   }
 
   return (
