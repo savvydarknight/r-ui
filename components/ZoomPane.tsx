@@ -10,6 +10,7 @@ const BUTTON_STEP = 1.5
 interface Props {
   children: React.ReactNode
   className?: string
+  style?: React.CSSProperties
 }
 
 interface Transform {
@@ -18,7 +19,7 @@ interface Transform {
   y: number
 }
 
-export default function ZoomPane({ children, className }: Props) {
+export default function ZoomPane({ children, className, style }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [t, setT] = useState<Transform>({ scale: 1, x: 0, y: 0 })
   const transformRef = useRef(t)
@@ -171,7 +172,7 @@ export default function ZoomPane({ children, className }: Props) {
   const pct = Math.round(t.scale * 100)
 
   return (
-    <div className={`relative overflow-hidden ${className ?? ''}`}>
+    <div className={`relative overflow-hidden ${className ?? ''}`} style={style}>
       <div
         ref={containerRef}
         className="absolute inset-0 touch-none select-none"

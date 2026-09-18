@@ -72,7 +72,10 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
           </button>
         </div>
         <div className="overflow-y-auto px-5 pt-4 pb-5">
-          <ZoomPane className="w-full h-[68vh] rounded-lg bg-surface">
+          <ZoomPane
+            className="rounded-lg bg-surface mx-auto"
+            style={{ width: '100%', maxHeight: '70vh', aspectRatio: `${geo.width} / ${geo.height}` }}
+          >
             <MapCanvas
               geo={geo}
               code={code}
@@ -81,7 +84,7 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
               mode={mode}
               activeCode={activeCode}
               onOpen={onOpen}
-              svgClassName="w-full h-full"
+              fill
             />
           </ZoomPane>
           <MapLegend mode={mode} />

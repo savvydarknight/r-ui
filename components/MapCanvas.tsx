@@ -1,6 +1,7 @@
 'use client'
 
 import { useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { Route } from '@/lib/types'
 import { STATUS_COLORS, STATUS_LABELS } from '@/lib/utils'
 import StatusBadge from './StatusBadge'
@@ -25,28 +26,27 @@ interface Props {
   mode: 'destination' | 'passport'
   activeCode: string | null
   onOpen: (code: string) => void
-  svgClassName?: string
+  fill?: boolean
 }
 
-export default function MapCanvas({ geo, code, byCode, countries, mode, activeCode, onOpen, svgClassName }: Props) {
+export default function MapCanvas({ geo, code, byCode, countries, mode, activeCode, onOpen, fill }: Props) {
   const [hoverCode, setHoverCode] = useState<string | null>(null)
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 })
   const [tooltipSize, setTooltipSize] = useState({ w: 0, h: 0 })
+  const [mounted, setMounted] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const tooltipRef = useRef<HTMLDivElement>(null)
 
+  useLayoutEffect(() => { setMounted(true) }, [])
+
   function showTooltip(f: string, e: React.PointerEvent) {
-    const rect = containerRef.current?.getBoundingClientRect()
-    if (!rect) return
     setHoverCode(f)
-    setHoverPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    setHoverPos({ x: e.clientX, y: e.clientY })
   }
 
   function moveTooltip(e: React.PointerEvent) {
     if (!hoverCode) return
-    const rect = containerRef.current?.getBoundingClientRect()
-    if (!rect) return
-    setHoverPos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    setHoverPos({ x: e.clientX, y: e.clientY })
   }
 
   useLayoutEffect(() => {
@@ -57,17 +57,22 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
   }, [hoverCode])
 
   const hoverRoute = hoverCode ? byCode[hoverCode] : null
-  const containerW = containerRef.current?.getBoundingClientRect().width ?? 0
-  const containerH = containerRef.current?.getBoundingClientRect().height ?? 0
   const OFFSET = 14
-  const tooltipLeft = Math.min(hoverPos.x + OFFSET, Math.max(8, containerW - tooltipSize.w - 8))
-  const tooltipTop = Math.min(hoverPos.y + OFFSET, Math.max(8, containerH - tooltipSize.h - 8))
+  const viewportW = typeof window !== 'undefined' ? window.innerWidth : 0
+  const viewportH = typeof window !== 'undefined' ? window.innerHeight : 0
+  const tooltipLeft = Math.min(hoverPos.x + OFFSET, Math.max(8, viewportW - tooltipSize.w - 8))
+  const tooltipTop = Math.min(hoverPos.y + OFFSET, Math.max(8, viewportH - tooltipSize.h - 8))
 
   return (
-    <div ref={containerRef} className="relative w-full h-full">
+    <div
+      ref={containerRef}
+      className={fill ? 'relative w-full h-full' : 'relative w-full'}
+      style={fill ? undefined : { aspectRatio: `${geo.width} / ${geo.height}` }}
+    >
       <svg
         viewBox={`0 0 ${geo.width} ${geo.height}`}
-        className={svgClassName ?? 'w-full h-auto'}
+        className="absolute inset-0 w-full h-full"
+        preserveAspectRatio="xMidYMid meet"
         onPointerMove={moveTooltip}
         onPointerLeave={() => setHoverCode(null)}
       >
@@ -98,16 +103,17 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
         })}
       </svg>
 
-      {hoverRoute && hoverCode && (
+      {hoverRoute && hoverCode && mounted && createPortal(
         <div
           ref={tooltipRef}
-          className="pointer-events-none absolute z-10 w-max flex items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface2 px-2.5 py-1.5 shadow-lg"
+          className="pointer-events-none fixed z-[80] w-max flex items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface2 px-2.5 py-1.5 shadow-lg"
           style={{ left: tooltipLeft, top: tooltipTop, opacity: tooltipSize.w ? 1 : 0 }}
         >
           <span className="shrink-0"><FlagImg code={hoverCode} size={14} /></span>
           <span className="shrink-0 text-xs text-text font-medium">{countries[hoverCode] ?? hoverCode}</span>
           <span className="shrink-0"><StatusBadge status={hoverRoute.status} days={hoverRoute.days} /></span>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )
