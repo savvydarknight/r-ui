@@ -72,7 +72,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
       <svg
         viewBox={`0 0 ${geo.width} ${geo.height}`}
         className="absolute inset-0 w-full h-full"
-        preserveAspectRatio={fill ? 'xMidYMid slice' : 'xMidYMid meet'}
+        preserveAspectRatio="xMidYMid meet"
         onPointerMove={moveTooltip}
         onPointerLeave={() => setHoverCode(null)}
       >

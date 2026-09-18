@@ -9,6 +9,7 @@ const BUTTON_STEP = 1.5
 
 interface Props {
   children: React.ReactNode
+  contentAspect: number
   className?: string
   style?: React.CSSProperties
 }
@@ -19,11 +20,20 @@ interface Transform {
   y: number
 }
 
-export default function ZoomPane({ children, className, style }: Props) {
+function coverSize(containerW: number, containerH: number, aspect: number) {
+  const containerAspect = containerW / containerH
+  if (containerAspect > aspect) {
+    return { w: containerW, h: containerW / aspect }
+  }
+  return { w: containerH * aspect, h: containerH }
+}
+
+export default function ZoomPane({ children, contentAspect, className, style }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [t, setT] = useState<Transform>({ scale: 1, x: 0, y: 0 })
-  const transformRef = useRef(t)
-  transformRef.current = t
+  const [containerSize, setContainerSize] = useState({ w: 0, h: 0 })
+  const [t, setT] = useState<Transform | null>(null)
+  const transformRef = useRef<Transform>({ scale: 1, x: 0, y: 0 })
+  const contentRef = useRef({ w: 0, h: 0 })
 
   const [animated, setAnimated] = useState(false)
   const animTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -41,8 +51,13 @@ export default function ZoomPane({ children, className, style }: Props) {
     if (rafRef.current != null) return
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = null
-      if (pendingRef.current) setT(pendingRef.current)
+      if (pendingRef.current) applyTransform(pendingRef.current)
     })
+  }
+
+  function applyTransform(next: Transform) {
+    transformRef.current = next
+    setT(next)
   }
 
   useEffect(() => {
@@ -55,12 +70,45 @@ export default function ZoomPane({ children, className, style }: Props) {
 
   useEffect(() => () => { if (rafRef.current != null) cancelAnimationFrame(rafRef.current) }, [])
 
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    function update() {
+      const w = el!.clientWidth
+      const h = el!.clientHeight
+      if (!w || !h) return
+      setContainerSize({ w, h })
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!containerSize.w || !containerSize.h) return
+    const content = coverSize(containerSize.w, containerSize.h, contentAspect)
+    contentRef.current = content
+    setT((prev) => {
+      const centered: Transform = {
+        scale: 1,
+        x: (containerSize.w - content.w) / 2,
+        y: (containerSize.h - content.h) / 2,
+      }
+      const base = prev ?? centered
+      const next = clamp(base, containerSize.w, containerSize.h)
+      transformRef.current = next
+      return next
+    })
+  }, [containerSize.w, containerSize.h, contentAspect])
+
   function clamp(next: Transform, containerW: number, containerH: number): Transform {
     const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next.scale))
+    const { w: contentW, h: contentH } = contentRef.current
     const maxX = 0
-    const minX = Math.min(0, containerW - containerW * scale)
+    const minX = Math.min(0, containerW - contentW * scale)
     const maxY = 0
-    const minY = Math.min(0, containerH - containerH * scale)
+    const minY = Math.min(0, containerH - contentH * scale)
     return {
       scale,
       x: Math.min(maxX, Math.max(minX, next.x)),
@@ -80,7 +128,7 @@ export default function ZoomPane({ children, className, style }: Props) {
       rect.height
     )
     if (animate) triggerAnimated()
-    if (immediate) setT(next)
+    if (immediate) applyTransform(next)
     else commit(next)
   }
 
@@ -137,7 +185,6 @@ export default function ZoomPane({ children, className, style }: Props) {
     }
 
     if (pointers.current.size === 1 && panStart.current) {
-      if (transformRef.current.scale <= MIN_SCALE) return
       const dx = e.clientX - panStart.current.x
       const dy = e.clientY - panStart.current.y
       if (Math.hypot(dx, dy) > 4) movedFarRef.current = true
@@ -202,10 +249,12 @@ export default function ZoomPane({ children, className, style }: Props) {
     if (rafRef.current != null) { cancelAnimationFrame(rafRef.current); rafRef.current = null }
     pendingRef.current = null
     triggerAnimated()
-    setT({ scale: 1, x: 0, y: 0 })
+    const { w: containerW, h: containerH } = containerSize
+    const content = contentRef.current
+    applyTransform({ scale: 1, x: (containerW - content.w) / 2, y: (containerH - content.h) / 2 })
   }
 
-  const pct = Math.round(t.scale * 100)
+  const pct = t ? Math.round(t.scale * 100) : 100
 
   return (
     <div className={`relative overflow-hidden ${className ?? ''}`} style={style}>
@@ -216,19 +265,24 @@ export default function ZoomPane({ children, className, style }: Props) {
         onPointerDown={onPointerDown}
         onDoubleClick={onDoubleClick}
         onClickCapture={onClickCapture}
-        style={{ cursor: t.scale > MIN_SCALE ? 'grab' : 'default' }}
+        style={{ cursor: t && t.scale > MIN_SCALE ? 'grab' : 'default' }}
       >
-        <div
-          style={{
-            transform: `translate(${t.x}px, ${t.y}px) scale(${t.scale})`,
-            transformOrigin: '0 0',
-            transition: animated ? 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-            width: '100%',
-            height: '100%',
-          }}
-        >
-          {children}
-        </div>
+        {t && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: contentRef.current.w,
+              height: contentRef.current.h,
+              transform: `translate(${t.x}px, ${t.y}px) scale(${t.scale})`,
+              transformOrigin: '0 0',
+              transition: animated ? 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+            }}
+          >
+            {children}
+          </div>
+        )}
       </div>
 
       <div className="absolute bottom-3 right-3 flex flex-col gap-1 z-20">

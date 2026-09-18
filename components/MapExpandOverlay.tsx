@@ -71,7 +71,7 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
           </button>
         </div>
         <div className="flex-1 min-h-0">
-          <ZoomPane className="w-full h-full">
+          <ZoomPane className="w-full h-full" contentAspect={geo.width / geo.height}>
             <MapCanvas
               geo={geo}
               code={code}
