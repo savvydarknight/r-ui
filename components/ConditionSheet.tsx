@@ -108,7 +108,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
   const progress = Math.min(dragY / 400, 1)
 
   return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-end md:items-center md:justify-center">
+    <div className="fixed inset-0 z-[90] flex items-end md:items-center md:justify-center">
       <div
         onClick={dismiss}
         style={{ opacity: visible ? Math.max(1 - progress, 0.15) : 0 }}
