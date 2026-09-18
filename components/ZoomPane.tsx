@@ -105,7 +105,6 @@ export default function ZoomPane({ children, className, style }: Props) {
   }, [])
 
   function onPointerDown(e: React.PointerEvent) {
-    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
     pointers.current.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top })
@@ -120,7 +119,7 @@ export default function ZoomPane({ children, className, style }: Props) {
     }
   }
 
-  function onPointerMove(e: React.PointerEvent) {
+  function movePointer(e: PointerEvent) {
     if (!pointers.current.has(e.pointerId)) return
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
@@ -151,7 +150,7 @@ export default function ZoomPane({ children, className, style }: Props) {
     }
   }
 
-  function onPointerUp(e: React.PointerEvent) {
+  function upPointer(e: PointerEvent) {
     pointers.current.delete(e.pointerId)
     if (pointers.current.size === 1) {
       const [p] = Array.from(pointers.current.entries())
@@ -162,6 +161,17 @@ export default function ZoomPane({ children, className, style }: Props) {
       pinchStart.current = null
     }
   }
+
+  useEffect(() => {
+    window.addEventListener('pointermove', movePointer)
+    window.addEventListener('pointerup', upPointer)
+    window.addEventListener('pointercancel', upPointer)
+    return () => {
+      window.removeEventListener('pointermove', movePointer)
+      window.removeEventListener('pointerup', upPointer)
+      window.removeEventListener('pointercancel', upPointer)
+    }
+  }, [])
 
   function onClickCapture(e: React.MouseEvent) {
     if (movedFarRef.current) {
@@ -204,9 +214,6 @@ export default function ZoomPane({ children, className, style }: Props) {
         className="absolute inset-0 touch-none select-none"
         onWheel={onWheel}
         onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
         onDoubleClick={onDoubleClick}
         onClickCapture={onClickCapture}
         style={{ cursor: t.scale > MIN_SCALE ? 'grab' : 'default' }}
