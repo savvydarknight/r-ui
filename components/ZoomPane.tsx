@@ -34,11 +34,6 @@ export default function ZoomPane({ children, className, style }: Props) {
   const panStart = useRef<{ x: number; y: number; tx: number; ty: number } | null>(null)
   const movedFarRef = useRef(false)
 
-  // Batch every wheel/drag/pinch-driven transform update into at most one
-  // React state commit per animation frame. Trackpad wheel and pointermove
-  // can both fire far faster than the display refreshes; without this a
-  // fast scroll or drag causes a re-render per event instead of per frame,
-  // which is wasted main-thread work (and battery) for no visible gain.
   const pendingRef = useRef<Transform | null>(null)
   const rafRef = useRef<number | null>(null)
   function commit(next: Transform) {

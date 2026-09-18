@@ -39,7 +39,6 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function dismiss() {
