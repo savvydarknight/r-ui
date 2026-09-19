@@ -85,7 +85,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
             : route
             ? STATUS_COLORS[route.status]
             : '#30363d'
-          const opacity = isActive ? 1 : isHome ? 0.9 : route ? (hoverCode === f.code ? 0.85 : 0.55) : 0.3
+          const opacity = isActive ? 1 : isHome ? 0.9 : route ? (hoverCode === f.code ? 0.85 : 0.55) : 0.5
           return (
             <path
               key={f.code}

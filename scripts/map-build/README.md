@@ -18,6 +18,33 @@ Kosovo (no ISO code) is pulled in separately from the `datasets/geo-countries`
 Natural Earth export and projected with the same projection instance for
 pixel-perfect alignment.
 
+## Splice-in territories
+
+A handful of de-facto-separate territories are excluded from their parent
+country's own polygon in `world-atlas`, leaving a real visible hole on the
+map — verified against raw, unsimplified geometry from two independent
+sources, so it's a genuine source-data gap, not something our pipeline
+introduced:
+
+- **Somaliland** — missing from Somalia's polygon entirely (the whole
+  Gulf of Aden coastal strip was blank).
+- **Northern Cyprus** (+ the UN buffer zone and the two UK Sovereign Base
+  Areas) — Cyprus's polygon only covers the Republic of Cyprus
+  (government-controlled south), stopping around 35.19°N; real Cyprus
+  reaches ~35.7°N at the Kyrenia range, and the Karpas Peninsula panhandle
+  was entirely absent.
+
+Both are spliced in from `geo-countries`, same technique as Kosovo, under
+their parent's ISO code (`SO`, `CY`) so they inherit that country's visa
+status and render as one seamless shape.
+
+Western Sahara (`EH`) already has complete, correct geometry under its own
+code — it isn't in this splice list. It has no route data in the app itself
+(not a passport-issuing or separately-tracked visa destination), which
+previously rendered it at 0.3 opacity — visually indistinguishable from the
+background. Fixed in `MapCanvas.tsx` by raising the no-route-data opacity to
+0.5, which applies to any territory in this situation, not just this one.
+
 ## Size/quality tradeoff
 
 | variant                        | raw size | gzip   |

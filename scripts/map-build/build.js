@@ -63,10 +63,26 @@ for (const f of fc.features) {
 }
 
 const geoCountries = JSON.parse(fs.readFileSync(path.join(__dirname, '../countries.geojson'), 'utf8'))
-const kosovo = geoCountries.features.find((f) => f.properties && f.properties.name === 'Kosovo')
-if (kosovo) {
-  const d = pathGen(kosovo)
-  if (d) features.push({ code: 'XK', d })
+
+const extraByName = [
+  ['Kosovo', 'XK'],
+  ['Somaliland', 'SO'],
+  ['Northern Cyprus', 'CY'],
+  ['Cyprus No Mans Area', 'CY'],
+  ['Akrotiri Sovereign Base Area', 'CY'],
+  ['Dhekelia Sovereign Base Area', 'CY'],
+]
+for (const [name, code] of extraByName) {
+  const feature = geoCountries.features.find((f) => f.properties && f.properties.name === name)
+  if (!feature) { console.log('extra territory not found:', name); continue }
+  const g = feature.geometry
+  if (g.type === 'Polygon') {
+    for (const ring of g.coordinates) fixRing(ring)
+  } else if (g.type === 'MultiPolygon') {
+    for (const poly of g.coordinates) for (const ring of poly) fixRing(ring)
+  }
+  const d = pathGen(feature)
+  if (d) features.push({ code, d })
 }
 
 const out = { width: W, height: H, features }
