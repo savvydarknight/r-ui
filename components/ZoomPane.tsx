@@ -119,11 +119,12 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
   function zoomAt(px: number, py: number, targetScale: number, animate: boolean, immediate = false) {
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
+    const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, targetScale))
     const cur = transformRef.current
     const worldX = (px - cur.x) / cur.scale
     const worldY = (py - cur.y) / cur.scale
     const next = clamp(
-      { scale: targetScale, x: px - worldX * targetScale, y: py - worldY * targetScale },
+      { scale, x: px - worldX * scale, y: py - worldY * scale },
       rect.width,
       rect.height
     )
@@ -190,7 +191,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
       const dist = Math.hypot(a.x - b.x, a.y - b.y)
       const midX = (a.x + b.x) / 2
       const midY = (a.y + b.y) / 2
-      const target = pinchStart.current.scale * (dist / pinchStart.current.dist)
+      const target = pinchStart.current.scale * (dist / Math.max(pinchStart.current.dist, 10))
       movedFarRef.current = true
       zoomAt(midX, midY, target, false)
       return
