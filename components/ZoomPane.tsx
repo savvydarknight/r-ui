@@ -152,7 +152,19 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     zoomAt(px, py, target, false)
   }, [])
 
+  function flushPending() {
+    if (rafRef.current != null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+    if (pendingRef.current) {
+      applyTransform(pendingRef.current)
+      pendingRef.current = null
+    }
+  }
+
   function onPointerDown(e: React.PointerEvent) {
+    flushPending()
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
     pointers.current.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top })
@@ -200,6 +212,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
   function upPointer(e: PointerEvent) {
     pointers.current.delete(e.pointerId)
     if (pointers.current.size === 1) {
+      flushPending()
       const [p] = Array.from(pointers.current.entries())
       panStart.current = { x: e.clientX, y: e.clientY, tx: transformRef.current.x, ty: transformRef.current.y }
       pinchStart.current = null
