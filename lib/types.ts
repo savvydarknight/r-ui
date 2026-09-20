@@ -12,7 +12,7 @@ export interface RankEntry {
 export interface Route {
   passport: string
   destination: string
-  status: 'vf' | 'vo' | 'ev' | 'et' | 'vr'
+  status: 'vf' | 'et' | 'vo' | 'ev' | 'vr' | 'ar'
   days: string
   notes?: string
   sourceUrl?: string
@@ -90,8 +90,9 @@ export type Matrix = Record<string, Record<string, string[]>>
 
 export interface StatusCounts {
   vf: number
+  et: number
   vo: number
   ev: number
-  et: number
   vr: number
+  ar: number
 }

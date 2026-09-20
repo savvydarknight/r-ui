@@ -53,17 +53,18 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
   const countsA = countRoutesByStatus(routesA)
 const countsB = countRoutesByStatus(routesB)
   
-  const reachA = routesA.length ? Math.round(((routesA.length - countsA.vr) / routesA.length) * 100) : 0
-const reachB = routesB.length ? Math.round(((routesB.length - countsB.vr) / routesB.length) * 100) : 0
+  const reachA = routesA.length ? Math.round(((routesA.length - countsA.vr - countsA.ar) / routesA.length) * 100) : 0
+const reachB = routesB.length ? Math.round(((routesB.length - countsB.vr - countsB.ar) / routesB.length) * 100) : 0
 
 const statRows = [
   { label: 'Rank', a: rankA?.rank ? `${rankA.rank}` : '—', b: rankB?.rank ? `${rankB.rank}` : '—', aVal: rankA?.rank ?? 999, bVal: rankB?.rank ?? 999, lowerBetter: true },
   { label: 'Score', a: String(Math.round(scores[codeA] ?? 0)), b: String(Math.round(scores[codeB] ?? 0)), aVal: scores[codeA] ?? 0, bVal: scores[codeB] ?? 0, lowerBetter: false },
   { label: 'Visa Free', a: String(countsA.vf), b: String(countsB.vf), aVal: countsA.vf, bVal: countsB.vf, lowerBetter: false },
+  { label: 'ETA', a: String(countsA.et), b: String(countsB.et), aVal: countsA.et, bVal: countsB.et, lowerBetter: false },
   { label: 'On Arrival', a: String(countsA.vo), b: String(countsB.vo), aVal: countsA.vo, bVal: countsB.vo, lowerBetter: false },
   { label: 'eVisa', a: String(countsA.ev), b: String(countsB.ev), aVal: countsA.ev, bVal: countsB.ev, lowerBetter: false },
-  { label: 'ETA', a: String(countsA.et), b: String(countsB.et), aVal: countsA.et, bVal: countsB.et, lowerBetter: false },
   { label: 'Visa Required', a: String(countsA.vr), b: String(countsB.vr), aVal: countsA.vr, bVal: countsB.vr, lowerBetter: true },
+  { label: 'Admission Refused', a: String(countsA.ar), b: String(countsB.ar), aVal: countsA.ar, bVal: countsB.ar, lowerBetter: true },
   { label: 'Global Reach', a: `${reachA}%`, b: `${reachB}%`, aVal: reachA, bVal: reachB, lowerBetter: false },
 ]
 

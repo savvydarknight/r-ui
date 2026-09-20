@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Route } from '@/lib/types'
 import { STATUS_COLORS, STATUS_LABELS } from '@/lib/utils'
+import { statusOrder } from '@/lib/theme'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
 
@@ -122,7 +123,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
 export function MapLegend({ mode }: { mode: 'destination' | 'passport' }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-2 pt-3 pb-1">
-      {(['vf', 'vo', 'ev', 'et', 'vr'] as const).map((s) => (
+      {statusOrder.map((s) => (
         <div key={s} className="flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: STATUS_COLORS[s], opacity: 0.7 }} />
           <span className="text-xs text-muted">{STATUS_LABELS[s]}</span>

@@ -43,10 +43,11 @@ export default async function CountryDetailPage({ params }: Props) {
 
   const STAT_CARDS = [
     { key: 'vf', label: 'Visa Free', color: STATUS_COLORS.vf },
+    { key: 'et', label: 'ETA', color: STATUS_COLORS.et },
     { key: 'vo', label: 'Visa On Arrival', color: STATUS_COLORS.vo },
     { key: 'ev', label: 'eVisa', color: STATUS_COLORS.ev },
-    { key: 'et', label: 'ETA', color: STATUS_COLORS.et },
     { key: 'vr', label: 'Visa Required', color: STATUS_COLORS.vr },
+    { key: 'ar', label: 'Admission Refused', color: STATUS_COLORS.ar },
   ]
 
   return (
@@ -74,7 +75,7 @@ export default async function CountryDetailPage({ params }: Props) {
       ) : null
     })}
   </div>
-  <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-3">
+  <div className="grid grid-cols-2 sm:grid-cols-6 gap-x-4 gap-y-3">
     {STAT_CARDS.map(({ key, label, color }) => {
       const count = counts[key as keyof typeof counts]
       const pct = Math.round((count / routes.length) * 100)
