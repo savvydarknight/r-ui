@@ -57,17 +57,32 @@ for (const f of fc.features) {
   const numeric = String(parseInt(f.id, 10))
   const alpha2 = numToAlpha2.get(numeric)
   if (!alpha2) { missing.push(f.id); continue }
+  if (alpha2 === 'SO' || alpha2 === 'CY') continue
   const d = pathGen(f)
   if (!d) continue
   features.push({ code: alpha2, d })
 }
 
+const topoV1 = JSON.parse(fs.readFileSync(path.join(__dirname, 'vendor/world-atlas-v1-110m.json'), 'utf8'))
+const geomsV1 = topoV1.objects.countries.geometries
+function mergedFromV1(indices, label) {
+  const merged = topojson.merge(topoV1, indices.map((i) => geomsV1[i]))
+  if (merged.type === 'Polygon') {
+    for (const ring of merged.coordinates) fixRing(ring)
+  } else if (merged.type === 'MultiPolygon') {
+    for (const poly of merged.coordinates) for (const ring of poly) fixRing(ring)
+  }
+  const d = pathGen(merged)
+  if (!d) console.log('merge produced empty path for', label)
+  return d
+}
+features.push({ code: 'SO', d: mergedFromV1([145, 146], 'Somalia+Somaliland') })
+features.push({ code: 'CY', d: mergedFromV1([38, 39], 'Cyprus+Northern Cyprus') })
+
 const geoCountries = JSON.parse(fs.readFileSync(path.join(__dirname, '../countries.geojson'), 'utf8'))
 
 const extraByName = [
   ['Kosovo', 'XK'],
-  ['Somaliland', 'SO'],
-  ['Northern Cyprus', 'CY'],
   ['Cyprus No Mans Area', 'CY'],
   ['Akrotiri Sovereign Base Area', 'CY'],
   ['Dhekelia Sovereign Base Area', 'CY'],

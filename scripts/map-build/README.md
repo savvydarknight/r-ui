@@ -18,13 +18,13 @@ Kosovo (no ISO code) is pulled in separately from the `datasets/geo-countries`
 Natural Earth export and projected with the same projection instance for
 pixel-perfect alignment.
 
-## Splice-in territories
+## Splice-in / merged territories
 
 A handful of de-facto-separate territories are excluded from their parent
-country's own polygon in `world-atlas`, leaving a real visible hole on the
-map — verified against raw, unsimplified geometry from two independent
-sources, so it's a genuine source-data gap, not something our pipeline
-introduced:
+country's own polygon in current `world-atlas` (2.x — checked all three
+tiers: 10m, 50m, 110m, all agree), leaving a real visible hole on the map —
+verified against raw, unsimplified geometry, so it's a genuine source-data
+gap, not something our pipeline introduced:
 
 - **Somaliland** — missing from Somalia's polygon entirely (the whole
   Gulf of Aden coastal strip was blank).
@@ -34,9 +34,35 @@ introduced:
   reaches ~35.7°N at the Kyrenia range, and the Karpas Peninsula panhandle
   was entirely absent.
 
-Both are spliced in from `geo-countries`, same technique as Kosovo, under
-their parent's ISO code (`SO`, `CY`) so they inherit that country's visa
-status and render as one seamless shape.
+Somalia and Cyprus are sourced from `vendor/world-atlas-v1-110m.json`
+instead — an older `world-atlas@1.1.4` release that models Somaliland and
+Northern Cyprus as their own features sharing topology arcs with their
+parent. Their exact indices in that file's `objects.countries.geometries`
+array (145+146 for Somalia+Somaliland, 38+39 for Cyprus+Northern Cyprus)
+were found by direct `geoBounds`/`geoArea` search against known real-world
+coordinates — **do not trust the bundled `.tsv` row order**, it's offset
+from the geometries array by more than one row for reasons we didn't chase
+down further. `topojson.merge()` (not `@turf/union`) dissolves the shared
+arc between each pair into one seamless polygon with no internal border —
+verified both by area (sums exactly, e.g. Somalia: 0.00414 + 0.01199 =
+0.01613 sr, matching the merged result) and visually at production
+simplification settings.
+
+`@turf/union` was tried first and rejected: run on the same two same
+-topology, perfectly-adjacent pairs above, it produced a "unioned" result
+of ~4π steradians — nearly the entire sphere — regardless of which ring
+-winding convention was fed in. That's not a data-quality problem (these
+two features tile with zero gap, confirmed by rendering them side by side),
+it's `@turf/union` v7.4.0 mishandling these inputs. `topojson.merge` doesn't
+have this problem since it dissolves shared arcs directly rather than
+recomputing geometry from scratch — use it, not `@turf/union`, for anything
+like this in the future.
+
+The tiny UN buffer zone and the two UK Sovereign Base Areas on Cyprus
+aren't in the v1 dataset at all; they're spliced in separately from
+`geo-countries` (same technique as Kosovo) as their own small paths under
+Cyprus's code — small enough that a visible seam there is a fine tradeoff
+over chasing a three/four-way merge.
 
 Western Sahara (`EH`) already has complete, correct geometry under its own
 code — it isn't in this splice list. It has no route data in the app itself
@@ -59,6 +85,8 @@ cost during pan/zoom) drops by roughly 9x versus raw. This is the file
 actually shipped.
 
 Run: `node build.js` from this directory, with `countries-10m.json` and
-`countries.geojson` (geo-countries, only needed for Kosovo) present one level
-up. Writes `world-geo-new.json` — copy that over `public/world-geo.json`.
-Override the simplification level with `SIMPLIFY_WEIGHT=<number> node build.js`.
+`countries.geojson` (geo-countries, only needed for Kosovo + the small Cyprus
+slivers) present one level up, and `vendor/world-atlas-v1-110m.json` (Somalia
++ Cyprus source, see above) present alongside this script. Writes
+`world-geo-new.json` — copy that over `public/world-geo.json`. Override the
+simplification level with `SIMPLIFY_WEIGHT=<number> node build.js`.
