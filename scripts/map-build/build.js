@@ -83,9 +83,6 @@ const geoCountries = JSON.parse(fs.readFileSync(path.join(__dirname, '../countri
 
 const extraByName = [
   ['Kosovo', 'XK'],
-  ['Cyprus No Mans Area', 'CY'],
-  ['Akrotiri Sovereign Base Area', 'CY'],
-  ['Dhekelia Sovereign Base Area', 'CY'],
 ]
 for (const [name, code] of extraByName) {
   const feature = geoCountries.features.find((f) => f.properties && f.properties.name === name)

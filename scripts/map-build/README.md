@@ -58,11 +58,17 @@ have this problem since it dissolves shared arcs directly rather than
 recomputing geometry from scratch — use it, not `@turf/union`, for anything
 like this in the future.
 
-The tiny UN buffer zone and the two UK Sovereign Base Areas on Cyprus
-aren't in the v1 dataset at all; they're spliced in separately from
-`geo-countries` (same technique as Kosovo) as their own small paths under
-Cyprus's code — small enough that a visible seam there is a fine tradeoff
-over chasing a three/four-way merge.
+The tiny UN buffer zone and the two UK Sovereign Base Areas on Cyprus are
+deliberately **not** spliced in from a separate source. They were initially,
+which was the actual bug behind an early version of this fix: the merged
+Cyprus+Northern Cyprus shape above already covers the entire island with no
+holes (verified by rendering it alone, cropped, at production simplification
+settings), because this low-resolution v1 source doesn't distinguish those
+slivers as separate territory in the first place — they're already part of
+the surrounding country's polygon. Splicing them in from a different, higher
+-resolution source on top of an already-complete shape didn't fill anything;
+it just drew extra stroked outlines straight through the middle of the
+island, which is exactly the seam that prompted this fix in the first place.
 
 Western Sahara (`EH`) already has complete, correct geometry under its own
 code — it isn't in this splice list. It has no route data in the app itself
