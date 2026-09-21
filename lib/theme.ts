@@ -26,32 +26,32 @@ export const colors = {
 
 export const statusColors = {
   vf: '#3fb950',
-  et: '#d29922',
   vo: '#39c5cf',
   ev: '#a371f7',
+  et: '#d29922',
   vr: '#f85149',
   ar: '#d6336c',
 } as const
 
 export const statusLabels = {
   vf: 'Visa Free',
-  et: 'ETA',
   vo: 'VOA',
   ev: 'eVisa',
+  et: 'ETA',
   vr: 'Visa Required',
   ar: 'Admission Refused',
 } as const
 
 export const statusBg = {
   vf: `text-[${statusColors.vf}]`,
-  et: `text-[${statusColors.et}]`,
   vo: `text-[${statusColors.vo}]`,
   ev: `text-[${statusColors.ev}]`,
+  et: `text-[${statusColors.et}]`,
   vr: `text-[${statusColors.vr}]`,
   ar: `text-[${statusColors.ar}]`,
 } as const
 
-export const statusOrder = ['vf', 'et', 'vo', 'ev', 'vr', 'ar'] as const
+export const statusOrder = ['vf', 'vo', 'ev', 'et', 'vr', 'ar'] as const
 
 export type ColorKey = keyof typeof colors
 export type StatusKey = keyof typeof statusColors

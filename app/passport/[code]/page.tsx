@@ -84,9 +84,9 @@ export default async function PassportDetailPage({ params }: Props) {
 
   const STAT_CARDS = [
     { key: 'vf', label: 'Visa Free' },
-    { key: 'et', label: 'ETA' },
     { key: 'vo', label: 'Visa on Arrival' },
     { key: 'ev', label: 'eVisa' },
+    { key: 'et', label: 'ETA' },
     { key: 'vr', label: 'Visa Required' },
     { key: 'ar', label: 'Admission Refused' },
   ]
