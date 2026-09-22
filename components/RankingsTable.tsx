@@ -51,12 +51,14 @@ export default function RankingsTable({ rows, countries }: Props) {
     setSort((prev) => (prev.key === key ? { key, asc: !prev.asc } : { key, asc: false }))
   }
 
-  function SortBtn({ k, label }: { k: SortKey; label: string }) {
+  function SortBtn({ k, label, align = 'right' }: { k: SortKey; label: string; align?: 'left' | 'right' }) {
     const active = sort.key === k
     return (
       <button
         onClick={() => toggleSort(k)}
-        className={`flex items-center gap-1 hover:text-text transition-colors ${active ? 'text-accent' : 'text-muted'}`}
+        className={`w-full flex items-center gap-1 hover:text-text transition-colors ${
+          align === 'right' ? 'justify-end' : 'justify-start'
+        } ${active ? 'text-accent' : 'text-muted'}`}
       >
         {label}
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
@@ -91,7 +93,7 @@ export default function RankingsTable({ rows, countries }: Props) {
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-surface border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left"><SortBtn k="rank" label="#" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="rank" label="#" align="left" /></th>
               <th className="px-4 py-3 text-left text-muted font-medium">Flag</th>
               <th className="px-4 py-3 text-left text-muted font-medium">Country</th>
               <th className="px-4 py-3 text-right"><SortBtn k="score" label="Score" /></th>
