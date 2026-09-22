@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
     confidence: meta?.confidence ?? 'unverified',
     reciprocity: meta?.reciprocity ?? '',
     footnoteIds: meta?.footnote_ids ?? '',
+    display: meta?.display ?? '',
     references,
   })
 }

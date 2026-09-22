@@ -19,6 +19,7 @@ export interface Route {
   confidence?: string
   reciprocity?: string
   footnoteIds?: string
+  display?: string
 }
 
 export interface RouteMetaEntry {
@@ -28,6 +29,7 @@ export interface RouteMetaEntry {
   confidence: string
   reciprocity?: string
   footnote_ids?: string
+  display?: string
 }
 
 export interface TerritoryNote {
