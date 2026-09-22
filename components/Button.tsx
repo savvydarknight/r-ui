@@ -19,9 +19,13 @@ const VARIANT: Record<ButtonVariant, string> = {
   iconFloat: 'border border-border bg-surface2/80 backdrop-blur-sm text-muted hover:text-text',
 }
 
+// Full replacement class sets for the active state — kept separate from
+// VARIANT rather than appended to it, since Tailwind utilities share
+// specificity and conflicting bg-*/text-* pairs in one class string
+// resolve by stylesheet order, not string order.
 const VARIANT_ACTIVE: Partial<Record<ButtonVariant, string>> = {
-  chip: 'bg-accent border-accent text-white hover:text-white',
-  ghost: 'bg-surface2 text-text',
+  chip: 'bg-accent border border-accent text-white hover:text-white',
+  ghost: 'bg-surface2 text-text hover:bg-surface2',
 }
 
 const SIZE: Record<ButtonSize, string> = {
@@ -49,8 +53,8 @@ export function buttonClass({ variant = 'secondary', size = 'md', active = false
   const isIcon = variant === 'icon' || variant === 'iconFloat'
   const isBare = variant === 'link'
   const sizeClass = isIcon ? ICON_SIZE[size] : isBare ? LINK_SIZE[size] : SIZE[size]
-  const activeClass = active ? VARIANT_ACTIVE[variant] ?? '' : ''
-  return [BASE, VARIANT[variant], sizeClass, activeClass, className].filter(Boolean).join(' ')
+  const variantClass = (active && VARIANT_ACTIVE[variant]) || VARIANT[variant]
+  return [BASE, variantClass, sizeClass, className].filter(Boolean).join(' ')
 }
 
 type CommonProps = VariantProps & { href?: string }

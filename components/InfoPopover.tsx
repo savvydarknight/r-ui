@@ -13,7 +13,7 @@ interface Props {
 }
 
 const MARGIN = 8
-const WIDTH = 340
+const WIDTH = 380
 const OUTSIDE_CLOSE_MS = 400
 const ACTIVE_CHANGE_EVENT = 'info-popover-active-change'
 
