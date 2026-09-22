@@ -94,13 +94,13 @@ export default function RankingsTable({ rows, countries }: Props) {
               <th className="px-4 py-3 text-left"><SortBtn k="rank" label="#" /></th>
               <th className="px-4 py-3 text-left text-muted font-medium">Flag</th>
               <th className="px-4 py-3 text-left text-muted font-medium">Country</th>
-              <th className="px-4 py-3 text-right"><SortBtn k="score" label="Score" /></th>
-              <th className="px-4 py-3 text-right"><SortBtn k="vf" label="VF" /></th>
-              <th className="px-4 py-3 text-right"><SortBtn k="vo" label="VOA" /></th>
-              <th className="px-4 py-3 text-right"><SortBtn k="ev" label="eVisa" /></th>
-              <th className="px-4 py-3 text-right"><SortBtn k="et" label="ETA" /></th>
-              <th className="px-4 py-3 text-right"><SortBtn k="vr" label="Req'd" /></th>
-              <th className="px-4 py-3 text-right"><SortBtn k="ar" label="Ref" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="score" label="Score" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="vf" label="VF" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="vo" label="VOA" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="ev" label="eVisa" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="et" label="ETA" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="vr" label="Req'd" /></th>
+              <th className="px-4 py-3 text-left"><SortBtn k="ar" label="Ref" /></th>
             </tr>
           </thead>
           <tbody>
@@ -121,13 +121,13 @@ export default function RankingsTable({ rows, countries }: Props) {
                     {countries[row.passport] ?? row.passport}
                   </Link>
                 </td>
-                <td className="px-4 py-3 text-right font-semibold text-text">{Math.round(row.score)}</td>
-                <td className="px-4 py-3 text-right text-status-vf">{row.counts.vf}</td>
-                <td className="px-4 py-3 text-right text-status-vo">{row.counts.vo}</td>
-                <td className="px-4 py-3 text-right text-status-ev">{row.counts.ev}</td>
-                <td className="px-4 py-3 text-right text-status-et">{row.counts.et}</td>
-                <td className="px-4 py-3 text-right text-status-vr">{row.counts.vr}</td>
-                <td className="px-4 py-3 text-right text-status-ar">{row.counts.ar}</td>
+                <td className="px-4 py-3 text-left font-semibold text-text">{Math.round(row.score)}</td>
+                <td className="px-4 py-3 text-left text-status-vf">{row.counts.vf}</td>
+                <td className="px-4 py-3 text-left text-status-vo">{row.counts.vo}</td>
+                <td className="px-4 py-3 text-left text-status-ev">{row.counts.ev}</td>
+                <td className="px-4 py-3 text-left text-status-et">{row.counts.et}</td>
+                <td className="px-4 py-3 text-left text-status-vr">{row.counts.vr}</td>
+                <td className="px-4 py-3 text-left text-status-ar">{row.counts.ar}</td>
               </tr>
             ))}
           </tbody>
