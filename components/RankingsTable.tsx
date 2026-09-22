@@ -19,6 +19,15 @@ interface Props {
 
 type SortKey = 'rank' | 'score' | 'vf' | 'vo' | 'ev' | 'et' | 'vr' | 'ar'
 
+const MOBILE_COLS: { key: keyof StatusCounts; label: string; color: string }[] = [
+  { key: 'vf', label: 'VF', color: 'text-status-vf' },
+  { key: 'vo', label: 'VOA', color: 'text-status-vo' },
+  { key: 'ev', label: 'eVisa', color: 'text-status-ev' },
+  { key: 'et', label: 'ETA', color: 'text-status-et' },
+  { key: 'vr', label: 'Req', color: 'text-status-vr' },
+  { key: 'ar', label: 'Ref', color: 'text-status-ar' },
+]
+const MOBILE_GRID = 'grid grid-cols-[28px_30px_38px_26px_28px_22px] gap-x-2 ml-auto'
 const REGION_FILTERS = ['All', 'Top 10', ...CONTINENTS]
 
 export default function RankingsTable({ rows, countries }: Props) {
@@ -136,15 +145,16 @@ export default function RankingsTable({ rows, countries }: Props) {
 
       {/* Mobile cards */}
       <div className="md:hidden">
-        <div className="flex items-center gap-3 px-1 pb-1 text-[10px] text-muted justify-end">
-          <span className="text-status-vf">VF</span>
-          <span className="text-status-vo">VOA</span>
-          <span className="text-status-ev">eVisa</span>
-          <span className="text-status-et">ETA</span>
-          <span className="text-status-vr">Req</span>
-          <span className="text-status-ar">Ref</span>
+        <div className="sticky top-14 z-30 bg-bg flex items-center gap-3 px-4 py-2 border-b border-border">
+          <span className="w-8 shrink-0" />
+          <span className="w-5 shrink-0" />
+          <span className="flex-1" />
+          <div className={MOBILE_GRID}>
+            {MOBILE_COLS.map(({ key, label, color }) => (
+              <span key={key} className={`text-[10px] text-left ${color}`}>{label}</span>
+            ))}
+          </div>
         </div>
-        <div className="border-t border-border">
         {filtered.map((row) => (
           <div
             key={row.passport}
@@ -163,17 +173,13 @@ export default function RankingsTable({ rows, countries }: Props) {
               </Link>
               <span className="text-xs text-muted shrink-0">Score {Math.round(row.score)}</span>
             </div>
-            <div className="flex items-center gap-2 text-xs shrink-0">
-              <span className="text-status-vf">{row.counts.vf}</span>
-              <span className="text-status-vo">{row.counts.vo}</span>
-              <span className="text-status-ev">{row.counts.ev}</span>
-              <span className="text-status-et">{row.counts.et}</span>
-              <span className="text-status-vr">{row.counts.vr}</span>
-              <span className="text-status-ar">{row.counts.ar}</span>
+            <div className={`${MOBILE_GRID} text-xs shrink-0`}>
+              {MOBILE_COLS.map(({ key, color }) => (
+                <span key={key} className={`text-left ${color}`}>{row.counts[key]}</span>
+              ))}
             </div>
           </div>
         ))}
-        </div>
       </div>
     </div>
   )
