@@ -7,6 +7,7 @@ import { countRoutesByStatus } from '@/lib/utils'
 import type { Route } from '@/lib/types'
 import PassportSelect from './PassportSelect'
 import FlagImg from './FlagImg'
+import Button from './Button'
 
 type Matrix = Record<string, Record<string, string[]>>
 
@@ -90,12 +91,7 @@ const statRows = [
         <PassportSelect excludeCode={codeB} options={options} value={codeA} onChange={handleA} className="flex-1" />
         <span className="text-center text-muted font-medium">vs</span>
         <PassportSelect excludeCode={codeA} options={options} value={codeB} onChange={handleB} className="flex-1" />
-        <button
-          onClick={share}
-          className="px-4 py-3 bg-surface2 border border-border text-muted rounded-xl text-sm hover:text-text transition-colors"
-        >
-          Share
-        </button>
+        <Button onClick={share} variant="secondary" size="lg">Share</Button>
       </div>
 
       {!codeA || !codeB ? (
@@ -186,12 +182,9 @@ function CompareSection({
             ))}
           </div>
           {codes.length > CAP && (
-            <button
-              onClick={() => setShowAll((s) => !s)}
-              className="text-xs text-muted hover:text-accent transition-colors"
-            >
+            <Button onClick={() => setShowAll((s) => !s)} variant="link" size="sm">
               {showAll ? 'Show less' : `Show all ${codes.length}`}
-            </button>
+            </Button>
           )}
         </div>
       )}

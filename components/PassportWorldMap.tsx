@@ -5,6 +5,7 @@ import type { Route, CountryMap, ReferencesMap } from '@/lib/types'
 import ConditionSheet from './ConditionSheet'
 import MapCanvas, { MapLegend } from './MapCanvas'
 import MapExpandOverlay from './MapExpandOverlay'
+import Button from './Button'
 
 interface GeoFeature {
   code: string
@@ -82,15 +83,11 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
 
   return (
     <div className="relative rounded-xl border border-border bg-surface p-2">
-      <button
-        onClick={() => setExpanded(true)}
-        aria-label="Expand map"
-        className="absolute top-3 right-3 z-10 flex items-center justify-center w-7 h-7 rounded-md border border-border bg-surface2/80 backdrop-blur-sm text-muted hover:text-text hover:border-text/30 transition-colors"
-      >
+      <Button onClick={() => setExpanded(true)} aria-label="Expand map" variant="iconFloat" className="absolute top-3 right-3 z-10">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M4 9V4h5M4 4l5 5M20 9V4h-5M20 4l-5 5M4 15v5h5M4 20l5-5M20 15v5h-5M20 20l-5-5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </button>
+      </Button>
 
       <MapCanvas geo={geo} code={code} byCode={byCode} countries={countries} mode={mode} activeCode={activeCode} onOpen={openSheet} />
       <MapLegend mode={mode} />

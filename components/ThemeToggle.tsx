@@ -2,6 +2,7 @@
 
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
+import Button from './Button'
 
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -11,13 +12,9 @@ export default function ThemeToggle() {
 
   const isDark = theme === 'dark'
   return (
-    <button
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      aria-label="Toggle theme"
-      className="flex items-center justify-center w-8 h-8 rounded-lg text-muted hover:text-text hover:bg-surface2 transition-colors"
-    >
+    <Button onClick={() => setTheme(isDark ? 'light' : 'dark')} aria-label="Toggle theme" variant="icon" size="lg">
       {isDark ? <SunIcon /> : <MoonIcon />}
-    </button>
+    </Button>
   )
 }
 

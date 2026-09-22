@@ -19,6 +19,7 @@ import DestinationList from '@/components/DestinationList'
 import PassportWorldMap from '@/components/PassportWorldMap'
 import TerritoryNotes from '@/components/TerritoryNotes'
 import InvestmentBadge from '@/components/InvestmentBadge'
+import Button from '@/components/Button'
 
 interface Props {
   params: Promise<{ code: string }>
@@ -191,18 +192,8 @@ export default async function PassportDetailPage({ params }: Props) {
 
 {/* Compare / Improve */}
 <section className="grid grid-cols-2 gap-3">
-  <Link
-    href={`/compare?a=${code}`}
-    className="inline-flex items-center justify-center px-4 py-2.5 border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/50 transition-colors"
-  >
-    Compare
-  </Link>
-  <Link
-    href={`/passport/${code}/combine`}
-    className="inline-flex items-center justify-center px-4 py-2.5 border border-border rounded-xl text-sm text-muted hover:text-accent hover:border-accent/50 transition-colors"
-  >
-    Improve
-  </Link>
+  <Button href={`/compare?a=${code}`} variant="secondary">Compare</Button>
+  <Button href={`/passport/${code}/combine`} variant="secondary">Improve</Button>
 </section>
 
 <div className="hidden lg:block space-y-10">{territoriesContent}</div>

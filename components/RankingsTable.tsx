@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import FlagImg from './FlagImg'
+import Button from './Button'
 import { STATUS_COLORS, getContinent, CONTINENTS, normalizeSearch } from '@/lib/utils'
 import type { RankEntry, CountryMap, StatusCounts } from '@/lib/types'
 
@@ -79,17 +80,9 @@ export default function RankingsTable({ rows, countries }: Props) {
 
       <div className="flex gap-2 mb-2 overflow-x-auto scrollbar-hide">
         {REGION_FILTERS.map((f) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              filter === f
-                ? 'bg-accent text-white'
-                : 'bg-surface border border-border text-muted hover:text-text hover:border-muted'
-            }`}
-          >
+          <Button key={f} onClick={() => setFilter(f)} variant="chip" size="sm" active={filter === f}>
             {f}
-          </button>
+          </Button>
         ))}
       </div>
 

@@ -6,6 +6,7 @@ import type { CountryMap, Matrix, PassportOption } from '@/lib/types'
 import { STATUS_LABELS, STATUS_COLORS } from '@/lib/utils'
 import FlagImg from './FlagImg'
 import PassportSelect from './PassportSelect'
+import Button from './Button'
 
 interface Props {
   baseCode: string
@@ -99,12 +100,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
             className="flex-1"
           />
         )}
-        <button
-          onClick={share}
-          className="px-4 py-2.5 bg-surface2 border border-border text-muted rounded-xl text-sm hover:text-text transition-colors shrink-0"
-        >
-          Share
-        </button>
+        <Button onClick={share} variant="secondary" className="shrink-0">Share</Button>
       </div>
 
       <div className="flex items-center justify-between gap-2 py-3 border-y border-border overflow-x-auto scrollbar-hide">

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import ConditionText from './ConditionText'
 import FlagImg from './FlagImg'
 import StatusBadge from './StatusBadge'
+import Button from './Button'
 import type { Route } from '@/lib/types'
 
 interface Props {
@@ -138,9 +139,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
           className="shrink-0 flex items-center justify-between px-5 py-4 border-b border-border cursor-grab"
         >
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Conditions</p>
-          <button onClick={dismiss} className="text-muted hover:text-text transition-colors text-xl leading-none w-6 h-6 flex items-center justify-center">
-            ×
-          </button>
+          <Button onClick={dismiss} variant="icon" size="sm" className="text-xl leading-none">×</Button>
         </div>
         <div ref={contentRef} className="overflow-y-auto px-5 pb-5 pt-3" style={{ touchAction: 'pan-y' }}>
           {countryCode && (

@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import FlagImg from './FlagImg'
+import Button from './Button'
 import { normalizeSearch } from '@/lib/utils'
 import type { CountryMap, InvestmentMigrationMap } from '@/lib/types'
 
@@ -44,17 +45,11 @@ export default function MobilityLedger({ branch, programs, countries }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-        <div className="flex gap-1 p-1 bg-surface rounded-xl w-fit">
+        <div className="flex gap-2 w-fit">
           {(['investment', 'processing'] as SortKey[]).map((key) => (
-            <button
-              key={key}
-              onClick={() => setSort(key)}
-              className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                sort === key ? 'bg-accent/15 text-accent' : 'text-muted hover:text-text'
-              }`}
-            >
+            <Button key={key} onClick={() => setSort(key)} variant="chip" size="sm" active={sort === key}>
               {key === 'investment' ? 'By investment' : 'By speed'}
-            </button>
+            </Button>
           ))}
         </div>
         <input

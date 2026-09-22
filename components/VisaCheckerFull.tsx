@@ -1,12 +1,12 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import type { PassportOption, CountryMap } from '@/lib/types'
 import PassportSelect from './PassportSelect'
 import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
 import ConditionText from './ConditionText'
+import Button from './Button'
 
 interface Props {
   options: PassportOption[]
@@ -117,20 +117,14 @@ export default function VisaCheckerFull({ options, countries }: Props) {
           )}
 
           <div className="flex flex-col sm:flex-row gap-2 pt-2">
-            <Link
-              href={`/passport/${passportCode}`}
-              className="flex items-center gap-2 px-4 py-2.5 bg-surface2 border border-border rounded-xl text-sm text-muted hover:text-text transition-colors"
-            >
+            <Button href={`/passport/${passportCode}`} variant="secondary">
               View {passportName} passport
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </Link>
-            <Link
-              href={`/country/${destCode}`}
-              className="flex items-center gap-2 px-4 py-2.5 bg-surface2 border border-border rounded-xl text-sm text-muted hover:text-text transition-colors"
-            >
+            </Button>
+            <Button href={`/country/${destCode}`} variant="secondary">
               View {destName} as destination
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </Link>
+            </Button>
           </div>
         </div>
       )}
@@ -140,15 +134,11 @@ export default function VisaCheckerFull({ options, countries }: Props) {
           <p className="text-sm text-muted">Visa-free destinations for {passportName}:</p>
           <div className="flex flex-col sm:flex-row gap-2">
             {suggestions.map(({ code, days }) => (
-              <button
-                key={code}
-                onClick={() => { setDestCode(code); setResult(null) }}
-                className="flex items-center gap-2 px-4 py-2.5 bg-surface border border-border rounded-xl text-sm text-muted hover:text-text hover:border-accent/40 transition-colors"
-              >
+              <Button key={code} onClick={() => { setDestCode(code); setResult(null) }} variant="secondary">
                 <FlagImg code={code} size={16} />
                 {countries[code] ?? code}
                 {days && days !== '0' && <span className="opacity-60">· {days}d</span>}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

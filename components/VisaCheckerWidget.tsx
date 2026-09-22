@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { PassportOption } from '@/lib/types'
 import PassportSelect from './PassportSelect'
 import StatusBadge from './StatusBadge'
+import Button from './Button'
 import FlagImg from './FlagImg'
 import { STATUS_LABELS } from '@/lib/utils'
 
@@ -52,13 +53,9 @@ export default function VisaCheckerWidget({ options, matrix }: VisaCheckerWidget
           placeholder="Destination…"
           className="flex-1"
         />
-        <button
-          onClick={check}
-          disabled={!passportCode || !destCode}
-          className="px-6 py-3 bg-accent text-white rounded-xl text-sm font-medium hover:bg-[#388bfd] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-        >
+        <Button onClick={check} disabled={!passportCode || !destCode} variant="primary" size="lg">
           Check
-        </button>
+        </Button>
       </div>
 
       {result && passportName && destName && (

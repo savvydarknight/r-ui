@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import Button from './Button'
 
 const MIN_SCALE = 1
 const MAX_SCALE = 8
@@ -300,30 +301,15 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
       </div>
 
       <div className="absolute bottom-3 right-3 flex flex-col gap-1 z-20">
-        <button
-          type="button"
-          onClick={() => stepZoom(1)}
-          aria-label="Zoom in"
-          className="w-7 h-7 flex items-center justify-center rounded-md border border-border bg-surface2/90 backdrop-blur-sm text-muted hover:text-text transition-colors text-base leading-none"
-        >
+        <Button onClick={() => stepZoom(1)} aria-label="Zoom in" variant="iconFloat" size="md" className="text-base leading-none">
           +
-        </button>
-        <button
-          type="button"
-          onClick={() => stepZoom(-1)}
-          aria-label="Zoom out"
-          className="w-7 h-7 flex items-center justify-center rounded-md border border-border bg-surface2/90 backdrop-blur-sm text-muted hover:text-text transition-colors text-base leading-none"
-        >
+        </Button>
+        <Button onClick={() => stepZoom(-1)} aria-label="Zoom out" variant="iconFloat" size="md" className="text-base leading-none">
           −
-        </button>
-        <button
-          type="button"
-          onClick={reset}
-          aria-label="Reset zoom"
-          className="w-7 h-7 flex items-center justify-center rounded-md border border-border bg-surface2/90 backdrop-blur-sm text-muted hover:text-text transition-colors text-[9px] font-medium"
-        >
+        </Button>
+        <Button onClick={reset} aria-label="Reset zoom" variant="iconFloat" size="md" className="text-[9px] font-medium">
           {pct}%
-        </button>
+        </Button>
       </div>
     </div>
   )

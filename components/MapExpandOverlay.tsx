@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import MapCanvas, { MapLegend } from './MapCanvas'
 import ZoomPane from './ZoomPane'
+import Button from './Button'
 import type { Route } from '@/lib/types'
 
 interface GeoData {
@@ -63,12 +64,9 @@ export default function MapExpandOverlay({ geo, code, byCode, countries, mode, a
       >
         <div className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-border">
           <p className="text-xs font-medium text-muted uppercase tracking-wide">Visa map</p>
-          <button
-            onClick={dismiss}
-            className="text-muted hover:text-text transition-colors text-xl leading-none w-6 h-6 flex items-center justify-center"
-          >
+          <Button onClick={dismiss} variant="icon" size="sm" className="text-xl leading-none">
             ×
-          </button>
+          </Button>
         </div>
         <div className="flex-1 min-h-0">
           <ZoomPane className="w-full h-full" contentAspect={geo.width / geo.height}>

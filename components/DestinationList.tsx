@@ -10,6 +10,7 @@ import FlagImg from './FlagImg'
 import TerritoryFlag from './TerritoryFlag'
 import InfoPopover from './InfoPopover'
 import ConditionSheet from './ConditionSheet'
+import Button from './Button'
 
 const LONG_NOTES_THRESHOLD = 280
 const HIGHLIGHT_MS = 1200
@@ -198,17 +199,9 @@ export default function DestinationList({ routes, countries, mode, references, i
     <div className="space-y-4">
       <div className="flex gap-2 overflow-x-auto scrollbar-hide">
         {TABS.map(({ key, label }) => (
-          <button
-            key={key}
-            onClick={() => setTab(key)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors shrink-0 ${
-              tab === key
-                ? 'bg-accent text-white'
-                : 'bg-surface border border-border text-muted hover:text-text'
-            }`}
-          >
+          <Button key={key} onClick={() => setTab(key)} variant="chip" size="sm" active={tab === key} className="shrink-0">
             {label} <span className="opacity-70">({counts[key] ?? 0})</span>
-          </button>
+          </Button>
         ))}
       </div>
 
