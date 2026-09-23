@@ -96,7 +96,7 @@ export default function RankingsTable({ rows, countries }: Props) {
       </div>
 
       {/* Desktop table */}
-      <div className="hidden md:block overflow-x-auto rounded-xl border border-border">
+      <div className="hidden md:block max-h-[70vh] overflow-auto rounded-xl border border-border">
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-surface border-b border-border">
             <tr>
