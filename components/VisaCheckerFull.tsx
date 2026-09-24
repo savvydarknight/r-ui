@@ -22,6 +22,7 @@ interface CheckResult {
   reciprocity: string
   footnoteIds: string
   display: string
+  stayDisplay: string
   references: Record<string, string>
 }
 
@@ -104,7 +105,7 @@ export default function VisaCheckerFull({ options, countries }: Props) {
           </div>
 
           <div>
-            <StatusBadge status={result.status} days={result.days} size="md" label={result.display} />
+            <StatusBadge status={result.status} days={result.days} size="md" label={result.display} stayDisplay={result.stayDisplay} />
           </div>
 
           {result.notes && (

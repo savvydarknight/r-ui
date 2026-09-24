@@ -258,7 +258,7 @@ export default function DestinationList({ routes, countries, mode, references, i
             </div>
           )
         )}
-        <StatusBadge status={route.status} days={route.days} label={route.display} />
+        <StatusBadge status={route.status} days={route.days} label={route.display} stayDisplay={route.stayDisplay} />
       </div>
     )
   })}

@@ -19,6 +19,7 @@ interface Props {
   status?: Route['status']
   days?: string
   display?: string
+  stayDisplay?: string
   onClose: () => void
 }
 
@@ -26,7 +27,7 @@ const DISMISS_DISTANCE = 90
 const DISMISS_VELOCITY = 0.6
 const VELOCITY_WINDOW_MS = 80
 
-export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, display, onClose }: Props) {
+export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, display, stayDisplay, onClose }: Props) {
   const [visible, setVisible] = useState(false)
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -147,7 +148,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             <div className="flex items-center gap-2 pb-3 mb-3 border-b border-border/60">
               <FlagImg code={countryCode} size={18} className="rounded-sm" />
               <span className="text-sm font-semibold text-text">{countryName ?? countryCode}</span>
-              {status && <StatusBadge status={status} days={days} label={display} />}
+              {status && <StatusBadge status={status} days={days} label={display} stayDisplay={stayDisplay} />}
               {reciprocity && (
                 <span
                   className={

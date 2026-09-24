@@ -41,6 +41,7 @@ export async function GET(req: NextRequest) {
     reciprocity: meta?.reciprocity ?? '',
     footnoteIds: meta?.footnote_ids ?? '',
     display: meta?.display ?? '',
+    stayDisplay: meta?.stay_display ?? '',
     references,
   })
 }

@@ -112,7 +112,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
         >
           <span className="shrink-0"><FlagImg code={hoverCode} size={14} /></span>
           <span className="shrink-0 text-xs text-text font-medium">{countries[hoverCode] ?? hoverCode}</span>
-          <span className="shrink-0"><StatusBadge status={hoverRoute.status} days={hoverRoute.days} label={hoverRoute.display} /></span>
+          <span className="shrink-0"><StatusBadge status={hoverRoute.status} days={hoverRoute.days} label={hoverRoute.display} stayDisplay={hoverRoute.stayDisplay} /></span>
         </div>,
         document.body
       )}

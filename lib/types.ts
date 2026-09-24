@@ -20,6 +20,7 @@ export interface Route {
   reciprocity?: string
   footnoteIds?: string
   display?: string
+  stayDisplay?: string
 }
 
 export interface RouteMetaEntry {
@@ -30,6 +31,7 @@ export interface RouteMetaEntry {
   reciprocity?: string
   footnote_ids?: string
   display?: string
+  stay_display?: string
 }
 
 export interface TerritoryNote {

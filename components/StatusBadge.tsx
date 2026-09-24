@@ -5,16 +5,18 @@ interface StatusBadgeProps {
   days?: string
   size?: 'sm' | 'md'
   label?: string
+  stayDisplay?: string
 }
 
-export default function StatusBadge({ status, days, size = 'sm', label }: StatusBadgeProps) {
+export default function StatusBadge({ status, days, size = 'sm', label, stayDisplay }: StatusBadgeProps) {
   const text = label || STATUS_LABELS[status] || status
   const cls = STATUS_BG[status] ?? 'text-gray-400'
   const px = size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
+  const stayText = stayDisplay || (days && days !== '0' ? `${days}d` : null)
 
   return (
     <span className={`inline-flex items-center rounded-full font-medium ${px} ${cls}`}>
-      {text}{days && days !== '0' ? <span className="opacity-80">· {days}d</span> : null}
+      {text}{stayText ? <span className="opacity-80">· {stayText}</span> : null}
     </span>
   )
 }
