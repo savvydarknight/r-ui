@@ -42,6 +42,7 @@ export async function GET(req: NextRequest) {
     footnoteIds: meta?.footnote_ids ?? '',
     display: meta?.display ?? '',
     stayDisplay: meta?.stay_display ?? '',
+    travelAdvisory: meta?.travel_advisory ?? '',
     references,
   })
 }

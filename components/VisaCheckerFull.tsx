@@ -23,6 +23,7 @@ interface CheckResult {
   footnoteIds: string
   display: string
   stayDisplay: string
+  travelAdvisory: string
   references: Record<string, string>
 }
 
@@ -106,6 +107,11 @@ export default function VisaCheckerFull({ options, countries }: Props) {
 
           <div>
             <StatusBadge status={result.status} days={result.days} size="md" label={result.display} stayDisplay={result.stayDisplay} />
+            {result.travelAdvisory && (
+              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-black text-white">
+                {result.travelAdvisory}
+              </span>
+            )}
           </div>
 
           {result.notes && (

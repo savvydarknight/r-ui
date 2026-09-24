@@ -119,6 +119,7 @@ export async function getPassportRoutes(code: string): Promise<Route[]> {
         footnoteIds: m?.footnote_ids || undefined,
         display: m?.display || undefined,
         stayDisplay: m?.stay_display || undefined,
+        travelAdvisory: m?.travel_advisory || undefined,
       }
     })
 }
@@ -142,6 +143,7 @@ export async function getPassportTerritoryRoutes(code: string): Promise<Route[]>
         footnoteIds: m?.footnote_ids || undefined,
         display: m?.display || undefined,
         stayDisplay: m?.stay_display || undefined,
+        travelAdvisory: m?.travel_advisory || undefined,
       }
     })
 }
@@ -165,6 +167,7 @@ export async function getCountryInboundRoutes(code: string): Promise<Route[]> {
         footnoteIds: m?.footnote_ids || undefined,
         display: m?.display || undefined,
         stayDisplay: m?.stay_display || undefined,
+        travelAdvisory: m?.travel_advisory || undefined,
       })
     }
   }

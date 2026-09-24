@@ -21,6 +21,7 @@ export interface Route {
   footnoteIds?: string
   display?: string
   stayDisplay?: string
+  travelAdvisory?: string
 }
 
 export interface RouteMetaEntry {
@@ -32,6 +33,7 @@ export interface RouteMetaEntry {
   footnote_ids?: string
   display?: string
   stay_display?: string
+  travel_advisory?: string
 }
 
 export interface TerritoryNote {

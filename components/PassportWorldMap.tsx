@@ -118,6 +118,7 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
           days={sheetRoute.days}
           display={sheetRoute.display}
           stayDisplay={sheetRoute.stayDisplay}
+          travelAdvisory={sheetRoute.travelAdvisory}
           onClose={closeSheet}
         />
       )}
