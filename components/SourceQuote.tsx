@@ -101,7 +101,7 @@ export default function SourceQuote({ text }: Props) {
       </button>
       {open && typeof document !== 'undefined' && createPortal(
         <>
-          <div onClick={(e) => { e.stopPropagation(); setOpen(false) }} style={{ position: 'fixed', inset: 0, zIndex: 78 }} />
+          <div onClick={(e) => { e.stopPropagation(); setOpen(false) }} style={{ position: 'fixed', inset: 0, zIndex: 98 }} />
           <div
             ref={panelRef}
             style={{
@@ -110,7 +110,7 @@ export default function SourceQuote({ text }: Props) {
               left: coords.left,
               width: `min(${WIDTH}px, calc(100vw - ${MARGIN * 2}px))`,
               opacity: ready ? 1 : 0,
-              zIndex: 80,
+              zIndex: 100,
             }}
             className="p-3 bg-surface2 border border-border rounded-lg shadow-xl transition-opacity duration-150"
           >
