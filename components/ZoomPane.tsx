@@ -213,7 +213,11 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
 
   function upPointer(e: PointerEvent) {
     pointers.current.delete(e.pointerId)
-    if (pointers.current.size === 1) {
+    if (pointers.current.size === 2) {
+      const [a, b] = Array.from(pointers.current.values())
+      pinchStart.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), scale: transformRef.current.scale }
+      panStart.current = null
+    } else if (pointers.current.size === 1) {
       flushPending()
       const [p] = Array.from(pointers.current.entries())
       panStart.current = { x: e.clientX, y: e.clientY, tx: transformRef.current.x, ty: transformRef.current.y }
