@@ -110,6 +110,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
   }
 
   const progress = Math.min(dragY / 400, 1)
+  const isLong = notes.length > 300
 
   return createPortal(
     <div className="fixed inset-0 z-[90] flex items-end md:items-center md:justify-center">
@@ -129,7 +130,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
             ? 'transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1)'
             : 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
-        className={`relative w-full md:w-[440px] max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col ${
+        className={`relative w-full ${isLong ? 'md:w-[550px]' : 'md:w-[440px]'} max-h-[80vh] md:max-h-[70vh] bg-surface2 border border-border rounded-t-2xl md:rounded-2xl shadow-xl flex flex-col ${
           visible ? 'translate-y-0 md:opacity-100' : 'translate-y-full md:translate-y-2 md:opacity-0'
         }`}
       >
