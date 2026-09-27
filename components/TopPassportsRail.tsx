@@ -55,7 +55,7 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
     if (!el || paused.current) return
     const rect = el.getBoundingClientRect()
     const x = e.clientX - rect.left
-    const zone = 96
+    const zone = 220
     if (x < zone) {
       autoScrollDir.current = -1
     } else if (x > rect.width - zone) {
