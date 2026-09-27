@@ -138,7 +138,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     if (reducedMotionRef.current) return
     setAnimated(true)
     if (animTimer.current) clearTimeout(animTimer.current)
-    animTimer.current = setTimeout(() => setAnimated(false), 320)
+    animTimer.current = setTimeout(() => setAnimated(false), 440)
   }
 
   useEffect(() => () => { if (animTimer.current) clearTimeout(animTimer.current) }, [])
@@ -300,7 +300,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
               height: contentRef.current.h,
               transform: `translate(${t.x}px, ${t.y}px) scale(${t.scale})`,
               transformOrigin: '0 0',
-              transition: animated ? 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+              transition: animated ? 'transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)' : 'none',
             }}
           >
             {children}
