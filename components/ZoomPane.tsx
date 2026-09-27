@@ -6,7 +6,8 @@ import Button from './Button'
 const MIN_SCALE = 1
 const MAX_SCALE = 8
 const DBLCLICK_SCALE = 2.5
-const BUTTON_STEP = 1.5
+const BUTTON_STEP = 2
+const PAN_SPEED = 1.35
 
 interface Props {
   children: React.ReactNode
@@ -246,8 +247,8 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     }
 
     if (pointers.current.size === 1 && panStart.current) {
-      const dx = e.clientX - panStart.current.x
-      const dy = e.clientY - panStart.current.y
+      const dx = (e.clientX - panStart.current.x) * PAN_SPEED
+      const dy = (e.clientY - panStart.current.y) * PAN_SPEED
       if (Math.hypot(dx, dy) > 4) movedFarRef.current = true
       const next = clamp(
         { scale: transformRef.current.scale, x: panStart.current.tx + dx, y: panStart.current.ty + dy },
