@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { fetchCountries, fetchRankings, getPassportOptions } from '@/lib/data'
-import PassportCard from '@/components/PassportCard'
 import HomePassportSearch from '@/components/HomePassportSearch'
+import TopPassportsRail from '@/components/TopPassportsRail'
 
 export const metadata: Metadata = {
   title: 'Passe — Your passport, explored.',
@@ -17,7 +17,12 @@ export default async function HomePage() {
     getPassportOptions(),
   ])
 
-  const top10 = rankings.slice(0, 10)
+  const top10 = rankings.slice(0, 10).map((entry) => ({
+    code: entry.passport,
+    name: countries[entry.passport] ?? entry.passport,
+    rank: entry.rank,
+    score: entry.score,
+  }))
 
   return (
     <div className="max-w-content mx-auto px-4 md:px-6 py-16 min-h-[calc(100dvh-56px)] flex flex-col">
@@ -48,17 +53,7 @@ export default async function HomePage() {
             All rankings
           </Link>
         </div>
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-          {top10.map((entry) => (
-            <PassportCard
-              key={entry.passport}
-              code={entry.passport}
-              name={countries[entry.passport] ?? entry.passport}
-              rank={entry.rank}
-              score={entry.score}
-            />
-          ))}
-        </div>
+        <TopPassportsRail entries={top10} />
       </section>
     </div>
   )
