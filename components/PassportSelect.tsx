@@ -40,6 +40,7 @@ export default function PassportSelect({
   const ref = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const launchTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => { getGeoCountry().then(setGeoCode) }, [])
 
@@ -66,10 +67,17 @@ export default function PassportSelect({
   }
 
   function launch() {
-    setOpen(true)
-    setQuery('')
-    setActiveIdx(-1)
+    if (launchTimer.current) clearTimeout(launchTimer.current)
+    launchTimer.current = setTimeout(() => {
+      setOpen(true)
+      setQuery('')
+      setActiveIdx(-1)
+    }, 160)
   }
+
+  useEffect(() => () => {
+    if (launchTimer.current) clearTimeout(launchTimer.current)
+  }, [])
 
   function pick(code: string) {
     onChange(code)
@@ -110,7 +118,7 @@ export default function PassportSelect({
       <button
         type="button"
         onClick={launch}
-        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[17.28px] text-left text-sm hover:bg-surface2 focus:outline-none transition-colors"
+        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[17.28px] text-left text-sm hover:bg-surface2 active:scale-[0.985] focus:outline-none transition-all duration-150"
       >
         {selected ? (
           <>
@@ -121,6 +129,7 @@ export default function PassportSelect({
         ) : (
           <span className="text-muted flex-1">{placeholder}</span>
         )}
+        <ChevronIcon open={open} />
       </button>
 
       {open && (
@@ -195,6 +204,20 @@ export default function PassportSelect({
         </div>
       )}
     </div>
+  )
+}
+
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      className={`text-muted transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+    >
+      <path d="M3 5L7 9L11 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 
