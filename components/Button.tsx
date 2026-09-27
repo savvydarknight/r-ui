@@ -19,10 +19,6 @@ const VARIANT: Record<ButtonVariant, string> = {
   iconFloat: 'border border-border bg-surface2/80 backdrop-blur-sm text-muted hover:text-text',
 }
 
-// Full replacement class sets for the active state — kept separate from
-// VARIANT rather than appended to it, since Tailwind utilities share
-// specificity and conflicting bg-*/text-* pairs in one class string
-// resolve by stylesheet order, not string order.
 const VARIANT_ACTIVE: Partial<Record<ButtonVariant, string>> = {
   chip: 'bg-accent border border-accent text-white hover:text-white',
   ghost: 'bg-surface2 text-text hover:bg-surface2',

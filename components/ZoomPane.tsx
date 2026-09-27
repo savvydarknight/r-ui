@@ -59,11 +59,6 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     setT(next)
   }
 
-  // Real spring physics (Hooke's law + damping), integrated per frame -
-  // not a CSS easing curve. A single scalar progress p is driven from 0
-  // toward 1 by the spring; since the spring is underdamped it overshoots
-  // p past 1 before settling, which we use to extrapolate scale/x/y
-  // slightly beyond the target for a genuine elastic snap.
   const SPRING_STIFFNESS = 170
   const SPRING_DAMPING = 20
   const SPRING_MASS = 1
