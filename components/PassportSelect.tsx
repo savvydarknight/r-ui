@@ -121,13 +121,12 @@ export default function PassportSelect({
         ) : (
           <span className="text-muted flex-1">{placeholder}</span>
         )}
-        <ChevronIcon open={open} />
       </button>
 
       {open && (
         <div
           onClick={close}
-          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh] bg-black/70 backdrop-blur-sm animate-veil"
+          className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/70 backdrop-blur-sm animate-veil"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -180,12 +179,6 @@ export default function PassportSelect({
                         />
                         <FlagImg code={o.code} size={20} className="rounded-[3px]" />
                         <span className={`flex-1 text-left truncate ${isSelected ? 'text-accent' : 'text-text'}`}>{o.name}</span>
-                        {geoCode === o.code && !query && (
-                          <span className="flex items-center gap-1.5 text-[11px] text-muted">
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                            Near you
-                          </span>
-                        )}
                         <span className="font-mono text-xs text-muted">{o.code}</span>
                       </button>
                     </li>
@@ -202,20 +195,6 @@ export default function PassportSelect({
         </div>
       )}
     </div>
-  )
-}
-
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      className={`text-muted transition-transform ${open ? 'rotate-180' : ''}`}
-    >
-      <path d="M3 5L7 9L11 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   )
 }
 
