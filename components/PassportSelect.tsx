@@ -1,9 +1,8 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import type { PassportOption } from '@/lib/types'
 import { normalizeSearch } from '@/lib/utils'
-import Button from './Button'
 import FlagImg from './FlagImg'
 
 interface PassportSelectProps {
@@ -60,18 +59,31 @@ export default function PassportSelect({
       )
     : ordered
 
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
-    }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
-  }, [])
+  function close() {
+    setOpen(false)
+    setQuery('')
+    setActiveIdx(-1)
+  }
 
-  // Reset active index when filtered changes
+  function launch() {
+    setOpen(true)
+    setQuery('')
+    setActiveIdx(-1)
+  }
+
+  function pick(code: string) {
+    onChange(code)
+    close()
+  }
+
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [open])
+
   useEffect(() => { setActiveIdx(-1) }, [filtered.length])
 
-  // Scroll active item into view
   useEffect(() => {
     if (activeIdx < 0 || !listRef.current) return
     const item = listRef.current.children[activeIdx] as HTMLElement
@@ -80,15 +92,15 @@ export default function PassportSelect({
 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (!open) {
-      if (e.key === 'ArrowDown' || e.key === 'Enter') { setOpen(true); e.preventDefault() }
+      if (e.key === 'ArrowDown' || e.key === 'Enter') { launch(); e.preventDefault() }
       return
     }
-    if (e.key === 'Escape') { setOpen(false); e.preventDefault() }
+    if (e.key === 'Escape') { close(); e.preventDefault() }
     else if (e.key === 'ArrowDown') { setActiveIdx((i) => Math.min(i + 1, filtered.length - 1)); e.preventDefault() }
     else if (e.key === 'ArrowUp') { setActiveIdx((i) => Math.max(i - 1, 0)); e.preventDefault() }
     else if (e.key === 'Enter' && activeIdx >= 0) {
       const opt = filtered[activeIdx]
-      if (opt) { onChange(opt.code); setOpen(false); setQuery('') }
+      if (opt) pick(opt.code)
       e.preventDefault()
     }
   }
@@ -97,75 +109,96 @@ export default function PassportSelect({
     <div ref={ref} className={`relative ${className}`} onKeyDown={handleKeyDown}>
       <button
         type="button"
-        onClick={() => { setOpen(!open); setQuery(''); setActiveIdx(-1) }}
-        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[17.28px] text-left text-sm hover:border-accent/60 focus:outline-none transition-colors"
+        onClick={launch}
+        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[17.28px] text-left text-sm hover:bg-surface2 focus:outline-none transition-colors"
       >
         {selected ? (
           <>
             <FlagImg code={selected.code} size={18} />
-            <span className="text-text flex-1">{selected.name}</span>
+            <span className="text-text flex-1 truncate">{selected.name}</span>
             <span className="font-mono text-xs text-muted">{selected.code}</span>
           </>
         ) : (
           <span className="text-muted flex-1">{placeholder}</span>
         )}
+        <ChevronIcon open={open} />
       </button>
 
       {open && (
-        <div className="absolute z-50 mt-1.5 w-full bg-surface rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
-          <div className="p-2 border-b border-border">
-            <div className="relative">
+        <div
+          onClick={close}
+          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh] bg-black/70 backdrop-blur-sm animate-veil"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-surface rounded-2xl shadow-2xl shadow-black/60 overflow-hidden animate-panel"
+          >
+            <div className="flex items-center gap-3 px-5 py-4">
+              <SearchIcon />
               <input
                 ref={inputRef}
                 autoFocus
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search…"
-                className="w-full px-3 py-2 pr-9 bg-bg rounded-lg text-sm text-text placeholder-muted focus:outline-none transition-colors"
+                placeholder="Search country or passport code…"
+                className="flex-1 bg-transparent text-[15px] text-text placeholder-muted focus:outline-none"
               />
               {query && (
-                <Button
+                <button
+                  type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  variant="icon"
-                  size="fill"
-                  className="absolute inset-y-0 right-0 text-lg leading-none"
-                  style={{ borderTopRightRadius: '0.5rem', borderBottomRightRadius: '0.5rem' }}
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-text transition-colors"
                 >
                   ×
-                </Button>
+                </button>
               )}
             </div>
+            <div className="h-px bg-border/60" />
+            <ul ref={listRef} className="max-h-[min(60vh,420px)] overflow-y-auto scrollbar-hide py-2">
+              {filtered.length === 0 ? (
+                <li className="px-5 py-10 text-center text-sm text-muted">No matches for "{query}"</li>
+              ) : (
+                filtered.map((o, idx) => {
+                  const isActive = idx === activeIdx
+                  const isSelected = o.code === value
+                  return (
+                    <li key={o.code}>
+                      <button
+                        type="button"
+                        onClick={() => pick(o.code)}
+                        onMouseEnter={() => setActiveIdx(idx)}
+                        className={`group relative w-full flex items-center gap-3 pl-5 pr-4 py-3 text-sm transition-colors ${
+                          isActive || isSelected ? 'bg-surface2' : 'hover:bg-surface2/60'
+                        }`}
+                      >
+                        <span
+                          className={`absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[2px] rounded-full bg-accent transition-opacity ${
+                            isSelected ? 'opacity-100' : 'opacity-0'
+                          }`}
+                        />
+                        <FlagImg code={o.code} size={20} className="rounded-[3px]" />
+                        <span className={`flex-1 text-left truncate ${isSelected ? 'text-accent' : 'text-text'}`}>{o.name}</span>
+                        {geoCode === o.code && !query && (
+                          <span className="flex items-center gap-1.5 text-[11px] text-muted">
+                            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                            Near you
+                          </span>
+                        )}
+                        <span className="font-mono text-xs text-muted">{o.code}</span>
+                      </button>
+                    </li>
+                  )
+                })
+              )}
+            </ul>
+            <div className="flex items-center gap-4 px-5 py-3 border-t border-border/60 text-[11px] text-muted">
+              <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd>Navigate</span>
+              <span className="flex items-center gap-1.5"><Kbd>↵</Kbd>Select</span>
+              <span className="flex items-center gap-1.5"><Kbd>Esc</Kbd>Close</span>
+            </div>
           </div>
-          <ul ref={listRef} className="max-h-64 overflow-y-auto py-1">
-            {filtered.length === 0 ? (
-              <li className="px-4 py-3 text-sm text-muted">No results</li>
-            ) : (
-              filtered.map((o, idx) => (
-                <li key={o.code}>
-                  <button
-                    type="button"
-                    onClick={() => { onChange(o.code); setOpen(false); setQuery('') }}
-                    className={`w-full flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors ${
-                      idx === activeIdx
-                        ? 'bg-surface2 text-accent'
-                        : o.code === value
-                        ? 'bg-surface2 text-accent'
-                        : 'text-text hover:bg-surface2'
-                    }`}
-                  >
-                    <FlagImg code={o.code} size={16} />
-                    <span className="flex-1 text-left">{o.name}</span>
-                    {geoCode === o.code && !query && (
-                      <span className="text-[10px] font-medium text-accent/80 border border-accent/30 rounded-full px-1.5 py-0.5">Recommended</span>
-                    )}
-                    <span className="font-mono text-xs text-muted">{o.code}</span>
-                  </button>
-                </li>
-              ))
-            )}
-          </ul>
         </div>
       )}
     </div>
@@ -183,5 +216,22 @@ function ChevronIcon({ open }: { open: boolean }) {
     >
       <path d="M3 5L7 9L11 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  )
+}
+
+function SearchIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-muted flex-shrink-0">
+      <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M17 17L13.5 13.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded bg-surface2 text-[10px] font-mono text-muted">
+      {children}
+    </kbd>
   )
 }
