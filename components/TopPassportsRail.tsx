@@ -13,6 +13,8 @@ interface RailEntry {
 export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const autoScrollDir = useRef(0)
+  const paused = useRef(false)
+  const clickAnim = useRef<number | null>(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
 
@@ -50,7 +52,7 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const el = scrollRef.current
-    if (!el) return
+    if (!el || paused.current) return
     const rect = el.getBoundingClientRect()
     const x = e.clientX - rect.left
     const zone = 96
@@ -67,10 +69,35 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
     autoScrollDir.current = 0
   }
 
+  function pauseAutoScroll() {
+    paused.current = true
+    autoScrollDir.current = 0
+  }
+
+  function resumeAutoScroll() {
+    paused.current = false
+  }
+
   function nudge(dir: number) {
     const el = scrollRef.current
     if (!el) return
-    el.scrollLeft += dir * 300
+    if (clickAnim.current) cancelAnimationFrame(clickAnim.current)
+    const start = el.scrollLeft
+    const max = el.scrollWidth - el.clientWidth
+    const target = Math.max(0, Math.min(max, start + dir * 320))
+    const duration = 420
+    const startTime = performance.now()
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3)
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration)
+      el.scrollLeft = start + (target - start) * ease(t)
+      if (t < 1) {
+        clickAnim.current = requestAnimationFrame(step)
+      } else {
+        clickAnim.current = null
+      }
+    }
+    clickAnim.current = requestAnimationFrame(step)
   }
 
   return (
@@ -83,6 +110,8 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
 
       <button
         onClick={() => nudge(-1)}
+        onMouseEnter={pauseAutoScroll}
+        onMouseLeave={resumeAutoScroll}
         aria-label="Scroll left"
         className={`absolute left-0 top-0 bottom-0 w-20 flex items-center justify-start pl-2 bg-gradient-to-r from-bg to-transparent transition-opacity duration-500 ease-out ${
           atStart ? 'opacity-0 pointer-events-none' : 'opacity-100'
@@ -95,6 +124,8 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
 
       <button
         onClick={() => nudge(1)}
+        onMouseEnter={pauseAutoScroll}
+        onMouseLeave={resumeAutoScroll}
         aria-label="Scroll right"
         className={`absolute right-0 top-0 bottom-0 w-20 flex items-center justify-end pr-2 bg-gradient-to-l from-bg to-transparent transition-opacity duration-500 ease-out ${
           atEnd ? 'opacity-0 pointer-events-none' : 'opacity-100'
