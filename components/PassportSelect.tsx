@@ -157,7 +157,7 @@ export default function PassportSelect({
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-text transition-colors"
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-text focus:outline-none transition-colors"
                 >
                   ×
                 </button>
@@ -177,7 +177,7 @@ export default function PassportSelect({
                         type="button"
                         onClick={() => pick(o.code)}
                         onMouseEnter={() => setActiveIdx(idx)}
-                        className={`group relative w-full flex items-center gap-3 pl-5 pr-4 py-3 text-sm transition-colors ${
+                        className={`group relative w-full flex items-center gap-3 pl-5 pr-4 py-3 text-sm transition-colors focus:outline-none ${
                           isActive || isSelected ? 'bg-surface2' : 'hover:bg-surface2/60'
                         }`}
                       >
