@@ -169,6 +169,10 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     flushPending()
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
+    if (pointers.current.has(e.pointerId)) {
+      pointers.current.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top })
+      return
+    }
     pointers.current.set(e.pointerId, { x: e.clientX - rect.left, y: e.clientY - rect.top })
     movedFarRef.current = false
 
