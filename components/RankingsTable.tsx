@@ -78,13 +78,27 @@ export default function RankingsTable({ rows, countries }: Props) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row gap-3">
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search country or code…"
-          className="flex-1 px-4 py-2.5 bg-surface rounded-xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
-        />
+        <div className="relative flex-1">
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search country or code…"
+            className="w-full px-4 py-2.5 pr-11 bg-surface rounded-xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
+          />
+          {query && (
+            <Button
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              variant="icon"
+              size="fill"
+              className="absolute inset-y-0 right-0 text-lg leading-none"
+              style={{ borderTopRightRadius: '0.75rem', borderBottomRightRadius: '0.75rem' }}
+            >
+              ×
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="flex gap-2 mb-2 overflow-x-auto scrollbar-hide">

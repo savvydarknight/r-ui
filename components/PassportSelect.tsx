@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import type { PassportOption } from '@/lib/types'
 import { normalizeSearch } from '@/lib/utils'
+import Button from './Button'
 import FlagImg from './FlagImg'
 
 interface PassportSelectProps {
@@ -113,15 +114,29 @@ export default function PassportSelect({
       {open && (
         <div className="absolute z-50 mt-1.5 w-full bg-surface rounded-xl shadow-2xl shadow-black/50 overflow-hidden">
           <div className="p-2 border-b border-border">
-            <input
-              ref={inputRef}
-              autoFocus
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search…"
-              className="w-full px-3 py-2 bg-bg rounded-lg text-sm text-text placeholder-muted focus:outline-none transition-colors"
-            />
+            <div className="relative">
+              <input
+                ref={inputRef}
+                autoFocus
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search…"
+                className="w-full px-3 py-2 pr-9 bg-bg rounded-lg text-sm text-text placeholder-muted focus:outline-none transition-colors"
+              />
+              {query && (
+                <Button
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  variant="icon"
+                  size="fill"
+                  className="absolute inset-y-0 right-0 text-lg leading-none"
+                  style={{ borderTopRightRadius: '0.5rem', borderBottomRightRadius: '0.5rem' }}
+                >
+                  ×
+                </Button>
+              )}
+            </div>
           </div>
           <ul ref={listRef} className="max-h-64 overflow-y-auto py-1">
             {filtered.length === 0 ? (

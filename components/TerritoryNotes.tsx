@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import type { TerritoryNote } from '@/lib/types'
 import { normalizeSearch, TERRITORY_NAME_TO_CODE } from '@/lib/utils'
+import Button from './Button'
 import ConditionText from './ConditionText'
 import TerritoryFlag from './TerritoryFlag'
 
@@ -37,13 +38,26 @@ export default function TerritoryNotes({ entries, passportName, references }: Pr
           Visa requirements for {passportName} passport holders for visits to various territories, disputed areas, partially recognised countries, and restricted zones.
         </p>
       </div>
-      <input
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search territories…"
-        className="w-full px-4 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
-      />
+      <div className="relative">
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search territories…"
+          className="w-full px-4 py-2.5 pr-11 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
+        />
+        {query && (
+          <Button
+            onClick={() => setQuery('')}
+            aria-label="Clear search"
+            variant="icon"
+            size="fill"
+            className="absolute inset-y-0 right-0 text-lg leading-none"
+          >
+            ×
+          </Button>
+        )}
+      </div>
       {filtered.length === 0 ? (
         <p className="text-sm text-muted">No territories match "{query}".</p>
       ) : (

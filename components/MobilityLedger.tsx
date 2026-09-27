@@ -52,12 +52,26 @@ export default function MobilityLedger({ branch, programs, countries }: Props) {
             </Button>
           ))}
         </div>
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search country"
-          className="px-3 py-1.5 text-sm bg-surface border border-border rounded-xl text-text placeholder:text-muted focus:outline-none focus:border-accent/50"
-        />
+        <div className="relative">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search country"
+            className="px-3 py-1.5 pr-9 text-sm bg-surface border border-border rounded-xl text-text placeholder:text-muted focus:outline-none focus:border-accent/50"
+          />
+          {query && (
+            <Button
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              variant="icon"
+              size="fill"
+              className="absolute inset-y-0 right-0 text-lg leading-none"
+              style={{ borderTopRightRadius: '0.75rem', borderBottomRightRadius: '0.75rem' }}
+            >
+              ×
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-2">
