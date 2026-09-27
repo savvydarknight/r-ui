@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'chip' | 'icon' | 'iconFloat'
-export type ButtonSize = 'sm' | 'md' | 'lg'
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'fill'
 
 const BASE =
   'inline-flex items-center justify-center gap-2 font-medium transition-colors ' +
@@ -14,13 +14,13 @@ const VARIANT: Record<ButtonVariant, string> = {
   secondary: 'bg-surface2 border border-border text-muted hover:text-text hover:border-accent/50',
   ghost: 'text-muted hover:text-text hover:bg-surface2',
   link: 'text-muted hover:text-accent',
-  chip: 'bg-surface border border-border text-muted hover:text-text',
+  chip: 'bg-surface text-muted hover:text-text',
   icon: 'text-muted hover:text-text hover:bg-surface2',
   iconFloat: 'border border-border bg-surface2/80 backdrop-blur-sm text-muted hover:text-text',
 }
 
 const VARIANT_ACTIVE: Partial<Record<ButtonVariant, string>> = {
-  chip: 'bg-accent border border-accent text-white hover:text-white',
+  chip: 'bg-accent text-white hover:text-white',
   ghost: 'bg-surface2 text-text hover:bg-surface2',
 }
 
@@ -28,15 +28,17 @@ const SIZE: Record<ButtonSize, string> = {
   sm: 'px-3 py-1.5 text-xs rounded-lg',
   md: 'px-4 py-2.5 text-sm rounded-xl',
   lg: 'px-6 py-3 text-sm rounded-xl',
+  fill: 'px-4 py-2.5 text-sm rounded-xl',
 }
 
 const ICON_SIZE: Record<ButtonSize, string> = {
   sm: 'w-6 h-6 rounded-md',
   md: 'w-7 h-7 rounded-md',
   lg: 'w-8 h-8 rounded-lg',
+  fill: 'w-11 h-full rounded-r-2xl',
 }
 
-const LINK_SIZE: Record<ButtonSize, string> = { sm: 'text-xs', md: 'text-sm', lg: 'text-sm' }
+const LINK_SIZE: Record<ButtonSize, string> = { sm: 'text-xs', md: 'text-sm', lg: 'text-sm', fill: 'text-sm' }
 
 interface VariantProps {
   variant?: ButtonVariant

@@ -205,13 +205,33 @@ export default function DestinationList({ routes, countries, mode, references, i
         ))}
       </div>
 
-      <input
-        type="text"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder={`Search ${mode === 'destination' ? 'destination' : 'passport'}…`}
-        className="w-full px-4 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
-      />
+      <div className="relative">
+        <svg
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
+          width="16" height="16" viewBox="0 0 16 16" fill="none"
+        >
+          <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M11.5 11.5L15 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={`Search ${mode === 'destination' ? 'destination' : 'passport'}…`}
+          className="w-full pl-11 pr-11 py-2.5 bg-surface rounded-2xl text-sm text-text placeholder-muted focus:outline-none transition-colors"
+        />
+        {query && (
+          <Button
+            onClick={() => setQuery('')}
+            aria-label="Clear search"
+            variant="icon"
+            size="fill"
+            className="absolute inset-y-0 right-0 text-lg leading-none"
+          >
+            ×
+          </Button>
+        )}
+      </div>
 
       <div
         ref={containerRef}
