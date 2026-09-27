@@ -262,8 +262,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
       panStart.current = null
     } else if (pointers.current.size === 1) {
       flushPending()
-      const [p] = Array.from(pointers.current.entries())
-      panStart.current = { x: e.clientX, y: e.clientY, tx: transformRef.current.x, ty: transformRef.current.y }
+      panStart.current = null
       pinchStart.current = null
     } else if (pointers.current.size === 0) {
       panStart.current = null
