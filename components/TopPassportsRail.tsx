@@ -84,7 +84,8 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
     if (clickAnim.current) cancelAnimationFrame(clickAnim.current)
     const start = el.scrollLeft
     const max = el.scrollWidth - el.clientWidth
-    const target = Math.max(0, Math.min(max, start + dir * 320))
+    const distance = Math.max(el.clientWidth - 160, 320)
+    const target = Math.max(0, Math.min(max, start + dir * distance))
     const duration = 420
     const startTime = performance.now()
     const ease = (t: number) => 1 - Math.pow(1 - t, 3)
