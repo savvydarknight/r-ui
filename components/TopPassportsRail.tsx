@@ -68,7 +68,9 @@ export default function TopPassportsRail({ entries }: { entries: RailEntry[] }) 
   }
 
   function nudge(dir: number) {
-    scrollRef.current?.scrollBy({ left: dir * 300, behavior: 'smooth' })
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollLeft += dir * 300
   }
 
   return (
