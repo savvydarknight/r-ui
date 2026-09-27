@@ -35,9 +35,6 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
   const [t, setT] = useState<Transform | null>(null)
   const transformRef = useRef<Transform>({ scale: 1, x: 0, y: 0 })
   const contentRef = useRef({ w: 0, h: 0 })
-
-  const [animated, setAnimated] = useState(false)
-  const animTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const reducedMotionRef = useRef(false)
 
   const pointers = useRef<Map<number, { x: number; y: number }>>(new Map())
@@ -61,6 +58,60 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     setT(next)
   }
 
+  // Real spring physics (Hooke's law + damping), integrated per frame -
+  // not a CSS easing curve. A single scalar progress p is driven from 0
+  // toward 1 by the spring; since the spring is underdamped it overshoots
+  // p past 1 before settling, which we use to extrapolate scale/x/y
+  // slightly beyond the target for a genuine elastic snap.
+  const SPRING_STIFFNESS = 170
+  const SPRING_DAMPING = 20
+  const SPRING_MASS = 1
+  const springRef = useRef<{ raf: number; from: Transform; to: Transform; p: number; v: number } | null>(null)
+
+  function cancelSpring() {
+    if (springRef.current) {
+      cancelAnimationFrame(springRef.current.raf)
+      springRef.current = null
+    }
+  }
+
+  function springTo(to: Transform) {
+    cancelSpring()
+    if (rafRef.current != null) { cancelAnimationFrame(rafRef.current); rafRef.current = null }
+    pendingRef.current = null
+    if (reducedMotionRef.current) {
+      applyTransform(to)
+      return
+    }
+    const from = transformRef.current
+    const state = { raf: 0, from, to, p: 0, v: 0 }
+    springRef.current = state
+    let last = performance.now()
+    const step = (now: number) => {
+      if (springRef.current !== state) return
+      const dt = Math.min((now - last) / 1000, 0.032)
+      last = now
+      const Fspring = -SPRING_STIFFNESS * (state.p - 1)
+      const Fdamp = -SPRING_DAMPING * state.v
+      const a = (Fspring + Fdamp) / SPRING_MASS
+      state.v += a * dt
+      state.p += state.v * dt
+      const settled = Math.abs(state.v) < 0.001 && Math.abs(state.p - 1) < 0.001
+      if (settled) {
+        springRef.current = null
+        applyTransform(to)
+        return
+      }
+      applyTransform({
+        scale: from.scale + (to.scale - from.scale) * state.p,
+        x: from.x + (to.x - from.x) * state.p,
+        y: from.y + (to.y - from.y) * state.p,
+      })
+      state.raf = requestAnimationFrame(step)
+    }
+    state.raf = requestAnimationFrame(step)
+  }
+
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     reducedMotionRef.current = mq.matches
@@ -69,7 +120,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  useEffect(() => () => { if (rafRef.current != null) cancelAnimationFrame(rafRef.current) }, [])
+  useEffect(() => () => { if (rafRef.current != null) cancelAnimationFrame(rafRef.current); cancelSpring() }, [])
 
   useEffect(() => {
     const el = containerRef.current
@@ -129,19 +180,10 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
       rect.width,
       rect.height
     )
-    if (animate) triggerAnimated()
-    if (immediate) applyTransform(next)
+    if (animate) springTo(next)
+    else if (immediate) applyTransform(next)
     else commit(next)
   }
-
-  function triggerAnimated() {
-    if (reducedMotionRef.current) return
-    setAnimated(true)
-    if (animTimer.current) clearTimeout(animTimer.current)
-    animTimer.current = setTimeout(() => setAnimated(false), 440)
-  }
-
-  useEffect(() => () => { if (animTimer.current) clearTimeout(animTimer.current) }, [])
 
   const onWheel = useCallback((e: React.WheelEvent) => {
     e.preventDefault()
@@ -167,6 +209,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
 
   function onPointerDown(e: React.PointerEvent) {
     flushPending()
+    cancelSpring()
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return
     if (pointers.current.has(e.pointerId)) {
@@ -269,12 +312,9 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
   }
 
   function reset() {
-    if (rafRef.current != null) { cancelAnimationFrame(rafRef.current); rafRef.current = null }
-    pendingRef.current = null
-    triggerAnimated()
     const { w: containerW, h: containerH } = containerSize
     const content = contentRef.current
-    applyTransform({ scale: 1, x: (containerW - content.w) / 2, y: (containerH - content.h) / 2 })
+    springTo({ scale: 1, x: (containerW - content.w) / 2, y: (containerH - content.h) / 2 })
   }
 
   const pct = t ? Math.round(t.scale * 100) : 100
@@ -300,7 +340,6 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
               height: contentRef.current.h,
               transform: `translate(${t.x}px, ${t.y}px) scale(${t.scale})`,
               transformOrigin: '0 0',
-              transition: animated ? 'transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1)' : 'none',
             }}
           >
             {children}
