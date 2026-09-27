@@ -59,9 +59,10 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
     setT(next)
   }
 
-  const SPRING_STIFFNESS = 170
-  const SPRING_DAMPING = 20
+  const SPRING_STIFFNESS = 220
+  const SPRING_DAMPING = 18
   const SPRING_MASS = 1
+  const SPRING_START_VELOCITY = 8
   const springRef = useRef<{ raf: number; from: Transform; to: Transform; p: number; v: number } | null>(null)
 
   function cancelSpring() {
@@ -80,7 +81,7 @@ export default function ZoomPane({ children, contentAspect, className, style }: 
       return
     }
     const from = transformRef.current
-    const state = { raf: 0, from, to, p: 0, v: 0 }
+    const state = { raf: 0, from, to, p: 0, v: SPRING_START_VELOCITY }
     springRef.current = state
     let last = performance.now()
     const step = (now: number) => {
