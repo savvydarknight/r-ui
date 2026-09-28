@@ -12,6 +12,7 @@ interface PassportSelectProps {
   placeholder?: string
   className?: string
   excludeCode?: string
+  slow?: boolean
 }
 
 let geoPromise: Promise<string | null> | null = null
@@ -32,6 +33,7 @@ export default function PassportSelect({
   placeholder = 'Select passport…',
   className = '',
   excludeCode,
+  slow = false,
 }: PassportSelectProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -118,7 +120,7 @@ export default function PassportSelect({
       <button
         type="button"
         onClick={launch}
-        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[17.28px] text-left text-sm hover:bg-surface2 active:scale-[0.985] focus:outline-none transition-all duration-150"
+        className="w-full flex items-center gap-2.5 px-4 py-[15.6px] bg-surface rounded-[17.28px] text-left text-sm hover:bg-surface2 outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent] transition-colors"
       >
         {selected ? (
           <>
@@ -135,11 +137,11 @@ export default function PassportSelect({
       {open && (
         <div
           onClick={close}
-          className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/70 backdrop-blur-sm animate-veil"
+          className={`fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/70 backdrop-blur-sm ${slow ? 'animate-veil-slow' : 'animate-veil'}`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-surface rounded-2xl shadow-2xl shadow-black/60 overflow-hidden animate-panel"
+            className={`w-full max-w-md bg-surface rounded-2xl shadow-2xl shadow-black/60 overflow-hidden ${slow ? 'animate-panel-slow' : 'animate-panel'}`}
           >
             <div className="flex items-center gap-3 px-5 py-4">
               <SearchIcon />
@@ -157,7 +159,7 @@ export default function PassportSelect({
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-text focus:outline-none transition-colors"
+                  className="w-5 h-5 rounded-full flex items-center justify-center text-muted hover:text-text outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent] transition-colors"
                 >
                   ×
                 </button>
@@ -177,7 +179,7 @@ export default function PassportSelect({
                         type="button"
                         onClick={() => pick(o.code)}
                         onMouseEnter={() => setActiveIdx(idx)}
-                        className={`group relative w-full flex items-center gap-3 pl-5 pr-4 py-3 text-sm transition-colors focus:outline-none ${
+                        className={`group relative w-full flex items-center gap-3 pl-5 pr-4 py-3 text-sm transition-colors outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent] ${
                           isActive || isSelected ? 'bg-surface2' : 'hover:bg-surface2/60'
                         }`}
                       >

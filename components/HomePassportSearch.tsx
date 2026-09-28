@@ -13,6 +13,7 @@ export default function HomePassportSearch({ options }: { options: PassportOptio
       value=""
       onChange={(code) => router.push(`/passport/${code}`)}
       placeholder="Search or select your passport…"
+      slow
     />
   )
 }
