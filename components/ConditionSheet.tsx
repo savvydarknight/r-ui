@@ -170,6 +170,11 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
               )}
             </div>
           )}
+          {!countryCode && travelAdvisory && (
+            <span className="flex w-fit items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-black text-white mb-3">
+              {travelAdvisory}
+            </span>
+          )}
           <ConditionText notes={notes} sourceUrl={sourceUrl} reciprocity={countryCode ? undefined : reciprocity} footnoteIds={footnoteIds} references={references} />
         </div>
       </div>

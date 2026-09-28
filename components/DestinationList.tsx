@@ -274,7 +274,7 @@ export default function DestinationList({ routes, countries, mode, references, i
             </button>
           ) : (
             <div onClick={(e) => e.stopPropagation()}>
-              <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} reciprocity={route.reciprocity} footnoteIds={route.footnoteIds} references={references?.[route.passport]} />
+              <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} reciprocity={route.reciprocity} footnoteIds={route.footnoteIds} references={references?.[route.passport]} travelAdvisory={route.travelAdvisory} />
             </div>
           )
         )}
@@ -290,6 +290,7 @@ export default function DestinationList({ routes, countries, mode, references, i
             reciprocity={sheetRoute.reciprocity}
             footnoteIds={sheetRoute.footnoteIds}
             references={references?.[sheetRoute.passport]}
+            travelAdvisory={sheetRoute.travelAdvisory}
             onClose={closeSheet}
           />
         )}
