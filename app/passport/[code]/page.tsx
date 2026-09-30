@@ -73,11 +73,11 @@ export default async function PassportDetailPage({ params }: Props) {
   const counts = countRoutesByStatus(routes)
   const continentReach = CONTINENTS.map((continent) => {
   const total = Object.keys(countries).filter((c) => getContinent(c) === continent && c !== code).length
-  const accessible = routes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr' && r.status !== 'ar').length
+  const accessible = routes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr').length
   return { continent, total, accessible, pct: total ? Math.round((accessible / total) * 100) : 0 }
 })
   const worldReachPct = routes.length
-    ? Math.round((routes.filter((r) => r.status !== 'vr' && r.status !== 'ar').length / routes.length) * 100)
+    ? Math.round((routes.filter((r) => r.status !== 'vr').length / routes.length) * 100)
     : 0
 
   // Nearby passports
@@ -89,7 +89,6 @@ export default async function PassportDetailPage({ params }: Props) {
     { key: 'ev', label: 'eVisa' },
     { key: 'et', label: 'ETA' },
     { key: 'vr', label: 'Visa Required' },
-    { key: 'ar', label: 'Admission Refused' },
   ]
 
   const territoriesContent = (

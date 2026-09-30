@@ -30,7 +30,6 @@ const TABS = [
   { key: 'ev', label: 'eVisa' },
   { key: 'et', label: 'ETA' },
   { key: 'vr', label: 'Required' },
-  { key: 'ar', label: 'Refused' },
 ]
 
 function isBackNavigation() {
@@ -81,7 +80,7 @@ export default function DestinationList({ routes, countries, mode, references, i
   }, [])
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { all: routes.length, vf: 0, vo: 0, ev: 0, et: 0, vr: 0, ar: 0 }
+    const c: Record<string, number> = { all: routes.length, vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
     routes.forEach((r) => { c[r.status] = (c[r.status] ?? 0) + 1 })
     return c
   }, [routes])

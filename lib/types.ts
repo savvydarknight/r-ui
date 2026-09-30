@@ -12,7 +12,7 @@ export interface RankEntry {
 export interface Route {
   passport: string
   destination: string
-  status: 'vf' | 'vo' | 'ev' | 'et' | 'vr' | 'ar'
+  status: 'vf' | 'vo' | 'ev' | 'et' | 'vr'
   days: string
   notes?: string
   sourceUrl?: string
@@ -100,5 +100,4 @@ export interface StatusCounts {
   ev: number
   et: number
   vr: number
-  ar: number
 }

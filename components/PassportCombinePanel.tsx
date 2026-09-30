@@ -16,9 +16,9 @@ interface Props {
 }
 
 const MAX_PASSPORTS = 5
-const EASE: Record<string, number> = { vf: 5, et: 4, vo: 3, ev: 2, vr: 1, ar: 0 }
+const EASE: Record<string, number> = { vf: 5, et: 4, vo: 3, ev: 2, vr: 1 }
 const STATUS_ORDER: ('vf' | 'vo' | 'ev' | 'et')[] = ['vf', 'vo', 'ev', 'et']
-const isBlocked = (status: string) => status === 'vr' || status === 'ar'
+const isBlocked = (status: string) => status === 'vr'
 
 export default function PassportCombinePanel({ baseCode, countries, options, matrix }: Props) {
   const searchParams = useSearchParams()
@@ -63,7 +63,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
       )
     })
 
-    const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0, ar: 0 }
+    const totals: Record<string, number> = { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 }
     Object.values(bestByDest).forEach((status) => {
       totals[status] = (totals[status] ?? 0) + 1
     })

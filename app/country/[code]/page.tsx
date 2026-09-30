@@ -47,7 +47,6 @@ export default async function CountryDetailPage({ params }: Props) {
     { key: 'ev', label: 'eVisa', color: STATUS_COLORS.ev },
     { key: 'et', label: 'ETA', color: STATUS_COLORS.et },
     { key: 'vr', label: 'Visa Required', color: STATUS_COLORS.vr },
-    { key: 'ar', label: 'Admission Refused', color: STATUS_COLORS.ar },
   ]
 
   return (

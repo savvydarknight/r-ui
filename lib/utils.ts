@@ -31,7 +31,7 @@ export function countRoutesByStatus(routes: Route[]): StatusCounts {
       acc[r.status] = (acc[r.status] ?? 0) + 1
       return acc
     },
-    { vf: 0, vo: 0, ev: 0, et: 0, vr: 0, ar: 0 } as StatusCounts
+    { vf: 0, vo: 0, ev: 0, et: 0, vr: 0 } as StatusCounts
   )
 }
 

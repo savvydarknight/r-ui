@@ -17,7 +17,7 @@ interface Props {
   countries: CountryMap
 }
 
-type SortKey = 'rank' | 'score' | 'vf' | 'vo' | 'ev' | 'et' | 'vr' | 'ar'
+type SortKey = 'rank' | 'score' | 'vf' | 'vo' | 'ev' | 'et' | 'vr'
 
 const MOBILE_COLS: { key: keyof StatusCounts; label: string; color: string }[] = [
   { key: 'vf', label: 'VF', color: 'text-status-vf' },
@@ -25,9 +25,8 @@ const MOBILE_COLS: { key: keyof StatusCounts; label: string; color: string }[] =
   { key: 'ev', label: 'eVisa', color: 'text-status-ev' },
   { key: 'et', label: 'ETA', color: 'text-status-et' },
   { key: 'vr', label: 'Req', color: 'text-status-vr' },
-  { key: 'ar', label: 'Ref', color: 'text-status-ar' },
 ]
-const MOBILE_GRID = 'grid grid-cols-[28px_30px_38px_26px_28px_22px] gap-x-2 ml-auto'
+const MOBILE_GRID = 'grid grid-cols-[28px_30px_38px_26px_28px] gap-x-2 ml-auto'
 const REGION_FILTERS = ['All', 'Top 10', ...CONTINENTS]
 
 export default function RankingsTable({ rows, countries }: Props) {
@@ -123,7 +122,6 @@ export default function RankingsTable({ rows, countries }: Props) {
               <th className="px-4 py-3 text-left"><SortBtn k="ev" label="eVisa" /></th>
               <th className="px-4 py-3 text-left"><SortBtn k="et" label="ETA" /></th>
               <th className="px-4 py-3 text-left"><SortBtn k="vr" label="Req'd" /></th>
-              <th className="px-4 py-3 text-left"><SortBtn k="ar" label="Ref" /></th>
             </tr>
           </thead>
           <tbody>
@@ -150,7 +148,6 @@ export default function RankingsTable({ rows, countries }: Props) {
                 <td className="px-4 py-3 text-left text-status-ev">{row.counts.ev}</td>
                 <td className="px-4 py-3 text-left text-status-et">{row.counts.et}</td>
                 <td className="px-4 py-3 text-left text-status-vr">{row.counts.vr}</td>
-                <td className="px-4 py-3 text-left text-status-ar">{row.counts.ar}</td>
               </tr>
             ))}
           </tbody>
