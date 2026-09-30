@@ -5,8 +5,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'chip' 
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'fill'
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 font-medium transition-colors ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ' +
+  'inline-flex items-center justify-center gap-2 font-medium transition-colors outline-none ' +
   'disabled:opacity-40 disabled:pointer-events-none'
 
 const VARIANT: Record<ButtonVariant, string> = {
