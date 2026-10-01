@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import type { CountryMap, Matrix, PassportOption } from '@/lib/types'
-import { STATUS_LABELS, STATUS_COLORS } from '@/lib/utils'
+import { STATUS_LABELS, STATUS_COLORS, UNSCORED_DESTINATION_CODES } from '@/lib/utils'
 import FlagImg from './FlagImg'
 import PassportSelect from './PassportSelect'
 import Button from './Button'
@@ -48,7 +48,7 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
       const routes = matrix[code] ?? {}
       const newDests: string[] = []
       Object.entries(routes).forEach(([dest, statusArr]) => {
-        if (homeSet.has(dest)) return
+        if (homeSet.has(dest) || UNSCORED_DESTINATION_CODES.has(dest)) return
         const status = statusArr[0] ?? 'vr'
         const prev = bestByDest[dest] ?? 'vr'
         const wasAccessible = !isBlocked(prev)

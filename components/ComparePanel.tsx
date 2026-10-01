@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import type { PassportOption, CountryMap, RankEntry } from '@/lib/types'
-import { countRoutesByStatus } from '@/lib/utils'
+import { countRoutesByStatus, UNSCORED_DESTINATION_CODES } from '@/lib/utils'
 import type { Route } from '@/lib/types'
 import PassportSelect from './PassportSelect'
 import FlagImg from './FlagImg'
@@ -40,16 +40,20 @@ export default function ComparePanel({ options, countries, rankings, scores, vis
   const nameB = countries[codeB] ?? codeB
 
   // Compute status counts from matrix for both passports
-  const routesA: Route[] = Object.entries(matrix[codeA] ?? {}).map(([dest, statuses]) => ({
-    passport: codeA, destination: dest,
-    status: (statuses[0] ?? 'vr') as Route['status'],
-    days: statuses[1] ?? '',
-  }))
-  const routesB: Route[] = Object.entries(matrix[codeB] ?? {}).map(([dest, statuses]) => ({
-    passport: codeB, destination: dest,
-    status: (statuses[0] ?? 'vr') as Route['status'],
-    days: statuses[1] ?? '',
-  }))
+  const routesA: Route[] = Object.entries(matrix[codeA] ?? {})
+    .filter(([dest]) => !UNSCORED_DESTINATION_CODES.has(dest))
+    .map(([dest, statuses]) => ({
+      passport: codeA, destination: dest,
+      status: (statuses[0] ?? 'vr') as Route['status'],
+      days: statuses[1] ?? '',
+    }))
+  const routesB: Route[] = Object.entries(matrix[codeB] ?? {})
+    .filter(([dest]) => !UNSCORED_DESTINATION_CODES.has(dest))
+    .map(([dest, statuses]) => ({
+      passport: codeB, destination: dest,
+      status: (statuses[0] ?? 'vr') as Route['status'],
+      days: statuses[1] ?? '',
+    }))
   
   const countsA = countRoutesByStatus(routesA)
 const countsB = countRoutesByStatus(routesB)

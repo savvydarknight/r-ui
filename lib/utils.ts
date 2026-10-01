@@ -1,5 +1,11 @@
-import type { Route, StatusCounts } from './types'
+import type { Route, StatusCounts, TerritoriesFile } from './types'
 import { statusLabels, statusColors, statusBg } from './theme'
+import unscoredDestinationsData from '@/data/unscored-destinations.json'
+
+// Destinations carried out of the territories section for display (map, destination list,
+// condition sheet) but never counted toward score, rank, or any visa-free/reach total: their
+// status as a destination is disputed rather than functional (see Palestine, Western Sahara).
+export const UNSCORED_DESTINATION_CODES = new Set((unscoredDestinationsData as TerritoriesFile).codes)
 
 export function normalizeSearch(s: string): string {
   return s
@@ -28,6 +34,7 @@ export const STATUS_BG: Record<string, string> = statusBg
 export function countRoutesByStatus(routes: Route[]): StatusCounts {
   return routes.reduce(
     (acc, r) => {
+      if (UNSCORED_DESTINATION_CODES.has(r.destination)) return acc
       acc[r.status] = (acc[r.status] ?? 0) + 1
       return acc
     },

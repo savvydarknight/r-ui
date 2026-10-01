@@ -12,7 +12,7 @@ import {
   fetchReferences,
   fetchInvestmentPrograms,
 } from '@/lib/data'
-import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS, TERRITORY_NAME_TO_CODE } from '@/lib/utils'
+import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS, TERRITORY_NAME_TO_CODE, UNSCORED_DESTINATION_CODES } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
@@ -71,13 +71,14 @@ export default async function PassportDetailPage({ params }: Props) {
   const rank = rankEntry?.rank ?? 0
   const score = scores[code] ?? 0
   const counts = countRoutesByStatus(routes)
+  const scoredRoutes = routes.filter((r) => !UNSCORED_DESTINATION_CODES.has(r.destination))
   const continentReach = CONTINENTS.map((continent) => {
   const total = Object.keys(countries).filter((c) => getContinent(c) === continent && c !== code).length
-  const accessible = routes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr').length
+  const accessible = scoredRoutes.filter((r) => getContinent(r.destination) === continent && r.status !== 'vr').length
   return { continent, total, accessible, pct: total ? Math.round((accessible / total) * 100) : 0 }
 })
-  const worldReachPct = routes.length
-    ? Math.round((routes.filter((r) => r.status !== 'vr').length / routes.length) * 100)
+  const worldReachPct = scoredRoutes.length
+    ? Math.round((scoredRoutes.filter((r) => r.status !== 'vr').length / scoredRoutes.length) * 100)
     : 0
 
   // Nearby passports
@@ -132,7 +133,7 @@ export default async function PassportDetailPage({ params }: Props) {
   <div className="space-y-2">
     {STAT_CARDS.map(({ key, label }) => {
       const count = counts[key as keyof typeof counts]
-      const pct = Math.round((count / routes.length) * 100)
+      const pct = scoredRoutes.length ? Math.round((count / scoredRoutes.length) * 100) : 0
       return (
         <div key={key} className="flex items-center gap-2">
           <span className="text-sm font-semibold text-text">{count}</span>
