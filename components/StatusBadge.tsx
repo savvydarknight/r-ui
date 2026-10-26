@@ -13,8 +13,10 @@ interface StatusBadgeProps {
 export default function StatusBadge({ status, days, size = 'sm', label, stayDisplay }: StatusBadgeProps) {
   const text = label || STATUS_LABELS[status] || status
   const cls = STATUS_BG[status] ?? 'text-gray-400'
-  const px = size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
-  const shape = text.length > LONG_BADGE_THRESHOLD ? 'rounded-lg leading-snug' : 'rounded-full'
+  const long = text.length > LONG_BADGE_THRESHOLD
+  const textSize = size === 'md' ? 'text-sm' : 'text-xs'
+  const px = long ? textSize : size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
+  const shape = long ? 'leading-snug' : 'rounded-full'
   const stayText = stayDisplay || (days && days !== '0' ? `${days}d` : null)
 
   return (
