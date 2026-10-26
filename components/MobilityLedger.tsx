@@ -57,7 +57,7 @@ export default function MobilityLedger({ branch, programs, countries }: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search country"
-            className="px-3 py-1.5 pr-9 text-sm bg-surface border border-border rounded-xl text-text placeholder:text-muted focus:outline-none focus:border-accent/50"
+            className="px-3 py-1.5 pr-9 text-sm bg-surface rounded-xl text-text placeholder:text-muted focus:outline-none"
           />
           {query && (
             <Button
