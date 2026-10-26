@@ -248,14 +248,12 @@ export default function DestinationList({ routes, countries, mode, references, i
       <div
         key={code}
         onClick={() => router.push(`/passport/${code}`)}
-        className={`flex gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer ${
-          longBadge ? 'items-start' : 'items-center'
-        } ${highlightCode === code ? 'bg-surface2' : ''}`}
+        className={`flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer ${
+          highlightCode === code ? 'bg-surface2' : ''
+        }`}
       >
-        <span className={`shrink-0 ${longBadge ? 'mt-0.5' : ''}`}>
-          {imageMode === 'flag' ? <TerritoryFlag code={code} size={18} /> : <FlagImg code={code} size={18} />}
-        </span>
-        <div className="flex-1 min-w-0">
+        {imageMode === 'flag' ? <TerritoryFlag code={code} size={18} /> : <FlagImg code={code} size={18} />}
+        <div className={longBadge ? 'min-w-0 shrink-0 max-w-[55%]' : 'flex-1 min-w-0'}>
           <Link
             href={`/country/${code}`}
             onClick={(e) => e.stopPropagation()}
@@ -263,7 +261,6 @@ export default function DestinationList({ routes, countries, mode, references, i
           >
             {name}
           </Link>
-          {longBadge && <div className="mt-1.5">{badge}</div>}
         </div>
         {route.notes && (
           isLong ? (
@@ -282,7 +279,7 @@ export default function DestinationList({ routes, countries, mode, references, i
             </div>
           )
         )}
-        {!longBadge && badge}
+        {longBadge ? <div className="flex-1 min-w-0 text-right">{badge}</div> : badge}
       </div>
     )
   })}
