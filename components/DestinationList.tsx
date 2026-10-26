@@ -274,7 +274,7 @@ export default function DestinationList({ routes, countries, mode, references, i
               </span>
             </button>
           ) : (
-            <div onClick={(e) => e.stopPropagation()}>
+            <div className="flex" onClick={(e) => e.stopPropagation()}>
               <InfoPopover notes={route.notes} sourceUrl={route.sourceUrl} reciprocity={route.reciprocity} footnoteIds={route.footnoteIds} references={references?.[route.passport]} travelAdvisory={route.travelAdvisory} />
             </div>
           )
