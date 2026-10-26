@@ -72,7 +72,7 @@ export default function MobilityDossier({ programs, countryName, code }: Props) 
         const fieldSources = parseFieldSources(p.field_sources)
 
         return (
-          <section key={i} className="space-y-6 border border-border rounded-xl p-5">
+          <section key={i} className="space-y-6">
             <div className="flex items-start gap-4">
               <FlagImg code={code} size={48} className="rounded shrink-0" />
               <div className="min-w-0">

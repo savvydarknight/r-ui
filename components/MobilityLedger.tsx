@@ -74,15 +74,15 @@ export default function MobilityLedger({ branch, programs, countries }: Props) {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-2">
+      <div className="grid sm:grid-cols-2 gap-2 sm:gap-x-8">
         {rows.map(({ code, program }) => (
           <Link
             key={code}
             href={`/mobility/${branch}/${code}`}
-            className="flex items-center gap-3 px-4 py-3 border border-border rounded-xl hover:border-accent/50 transition-colors"
+            className="group flex items-center gap-3 py-3"
           >
             <FlagImg code={code} size={20} className="rounded" />
-            <span className="text-sm font-medium text-text flex-1 truncate">{countries[code] ?? code}</span>
+            <span className="text-sm font-medium text-text flex-1 truncate group-hover:text-accent transition-colors">{countries[code] ?? code}</span>
             <span className="text-xs text-muted shrink-0">
               {program.currency} {Number(program.min_investment).toLocaleString()}
             </span>
