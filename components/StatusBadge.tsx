@@ -16,7 +16,7 @@ export default function StatusBadge({ status, days, size = 'sm', label, stayDisp
   const long = text.length > LONG_BADGE_THRESHOLD
   const textSize = size === 'md' ? 'text-sm' : 'text-xs'
   const px = long ? textSize : size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
-  const display = long ? 'inline-block leading-snug' : 'inline-flex items-center rounded-full'
+  const display = long ? 'inline-block leading-4' : 'inline-flex items-center rounded-full'
   const stayText = stayDisplay || (days && days !== '0' ? `${days}d` : null)
 
   return (
