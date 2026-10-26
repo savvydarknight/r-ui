@@ -1,5 +1,7 @@
 import { STATUS_LABELS, STATUS_BG } from '@/lib/utils'
 
+export const LONG_BADGE_THRESHOLD = 28
+
 interface StatusBadgeProps {
   status: string
   days?: string
@@ -12,10 +14,11 @@ export default function StatusBadge({ status, days, size = 'sm', label, stayDisp
   const text = label || STATUS_LABELS[status] || status
   const cls = STATUS_BG[status] ?? 'text-gray-400'
   const px = size === 'md' ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-xs'
+  const shape = text.length > LONG_BADGE_THRESHOLD ? 'rounded-lg leading-snug' : 'rounded-full'
   const stayText = stayDisplay || (days && days !== '0' ? `${days}d` : null)
 
   return (
-    <span className={`inline-flex items-center rounded-full font-medium ${px} ${cls}`}>
+    <span className={`inline-flex items-center font-medium ${shape} ${px} ${cls}`}>
       {text}{stayText ? <span className="opacity-80">· {stayText}</span> : null}
     </span>
   )

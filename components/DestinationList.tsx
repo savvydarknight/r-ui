@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import type { Route, CountryMap, ReferencesMap } from '@/lib/types'
 import { STATUS_LABELS, normalizeSearch, visibleNotesLength } from '@/lib/utils'
-import StatusBadge from './StatusBadge'
+import StatusBadge, { LONG_BADGE_THRESHOLD } from './StatusBadge'
 import FlagImg from './FlagImg'
 import TerritoryFlag from './TerritoryFlag'
 import InfoPopover from './InfoPopover'
@@ -242,15 +242,19 @@ export default function DestinationList({ routes, countries, mode, references, i
     const code = mode === 'destination' ? route.destination : route.passport
     const name = countries[code] ?? code
     const isLong = route.notes ? visibleNotesLength(route.notes) > LONG_NOTES_THRESHOLD : false
+    const longBadge = !!route.display && route.display.length > LONG_BADGE_THRESHOLD
+    const badge = <StatusBadge status={route.status} days={route.days} label={route.display} stayDisplay={route.stayDisplay} />
     return (
       <div
         key={code}
         onClick={() => router.push(`/passport/${code}`)}
-        className={`flex items-center gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer ${
-          highlightCode === code ? 'bg-surface2' : ''
-        }`}
+        className={`flex gap-3 px-4 py-3 hover:bg-surface transition-colors group cursor-pointer ${
+          longBadge ? 'items-start' : 'items-center'
+        } ${highlightCode === code ? 'bg-surface2' : ''}`}
       >
-        {imageMode === 'flag' ? <TerritoryFlag code={code} size={18} /> : <FlagImg code={code} size={18} />}
+        <span className={`shrink-0 ${longBadge ? 'mt-0.5' : ''}`}>
+          {imageMode === 'flag' ? <TerritoryFlag code={code} size={18} /> : <FlagImg code={code} size={18} />}
+        </span>
         <div className="flex-1 min-w-0">
           <Link
             href={`/country/${code}`}
@@ -259,6 +263,7 @@ export default function DestinationList({ routes, countries, mode, references, i
           >
             {name}
           </Link>
+          {longBadge && <div className="mt-1.5">{badge}</div>}
         </div>
         {route.notes && (
           isLong ? (
@@ -277,7 +282,7 @@ export default function DestinationList({ routes, countries, mode, references, i
             </div>
           )
         )}
-        <StatusBadge status={route.status} days={route.days} label={route.display} stayDisplay={route.stayDisplay} />
+        {!longBadge && badge}
       </div>
     )
   })}
