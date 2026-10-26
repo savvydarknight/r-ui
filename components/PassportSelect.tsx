@@ -15,6 +15,9 @@ interface PassportSelectProps {
   slow?: boolean
 }
 
+const KEYBOARD_DELAY = 500
+const CLOSE_DELAY = 250
+
 let geoPromise: Promise<string | null> | null = null
 function getGeoCountry(): Promise<string | null> {
   if (!geoPromise) {
@@ -43,6 +46,8 @@ export default function PassportSelect({
   const listRef = useRef<HTMLUListElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const launchTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const focusTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => { getGeoCountry().then(setGeoCode) }, [])
 
@@ -62,10 +67,22 @@ export default function PassportSelect({
       )
     : ordered
 
-  function close() {
+  function delayed() {
+    return slow && typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+  }
+
+  function finishClose() {
+    closeTimer.current = null
     setOpen(false)
     setQuery('')
     setActiveIdx(-1)
+  }
+
+  function close() {
+    if (closeTimer.current) return
+    if (!delayed()) { finishClose(); return }
+    inputRef.current?.blur()
+    closeTimer.current = setTimeout(finishClose, CLOSE_DELAY)
   }
 
   function launch() {
@@ -79,7 +96,16 @@ export default function PassportSelect({
 
   useEffect(() => () => {
     if (launchTimer.current) clearTimeout(launchTimer.current)
+    if (focusTimer.current) clearTimeout(focusTimer.current)
+    if (closeTimer.current) clearTimeout(closeTimer.current)
   }, [])
+
+  useEffect(() => {
+    if (!open) return
+    if (!delayed()) { inputRef.current?.focus(); return }
+    focusTimer.current = setTimeout(() => inputRef.current?.focus(), KEYBOARD_DELAY)
+    return () => { if (focusTimer.current) clearTimeout(focusTimer.current) }
+  }, [open, slow])
 
   function pick(code: string) {
     onChange(code)
@@ -147,7 +173,6 @@ export default function PassportSelect({
               <SearchIcon />
               <input
                 ref={inputRef}
-                autoFocus
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}

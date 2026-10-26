@@ -71,5 +71,5 @@ body {
   animation: veil-in 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .animate-panel-slow {
-  animation: panel-in 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: panel-in 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }

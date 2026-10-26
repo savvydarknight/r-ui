@@ -33,6 +33,7 @@ interface Props {
 export default function MapCanvas({ geo, code, byCode, countries, mode, activeCode, onOpen, fill }: Props) {
   const [hoverCode, setHoverCode] = useState<string | null>(null)
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 })
+  const [hoverTouch, setHoverTouch] = useState(false)
   const [tooltipSize, setTooltipSize] = useState({ w: 0, h: 0 })
   const [mounted, setMounted] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -42,6 +43,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
 
   function showTooltip(f: string, e: React.PointerEvent) {
     setHoverCode(f)
+    setHoverTouch(e.pointerType !== 'mouse' && e.pointerType !== 'pen')
     setHoverPos({ x: e.clientX, y: e.clientY })
   }
 
@@ -58,11 +60,25 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
   }, [hoverCode])
 
   const hoverRoute = hoverCode ? byCode[hoverCode] : null
-  const OFFSET = 14
+  const MARGIN = 8
+  const MOUSE_GAP = 14
+  const TOUCH_GAP = 64
   const viewportW = typeof window !== 'undefined' ? window.innerWidth : 0
   const viewportH = typeof window !== 'undefined' ? window.innerHeight : 0
-  const tooltipLeft = Math.min(hoverPos.x + OFFSET, Math.max(8, viewportW - tooltipSize.w - 8))
-  const tooltipTop = Math.min(hoverPos.y + OFFSET, Math.max(8, viewportH - tooltipSize.h - 8))
+  const clampX = (v: number) => Math.max(MARGIN, Math.min(v, viewportW - tooltipSize.w - MARGIN))
+  const clampY = (v: number) => Math.max(MARGIN, Math.min(v, viewportH - tooltipSize.h - MARGIN))
+  let tooltipLeft: number
+  let tooltipTop: number
+  if (hoverTouch) {
+    const above = hoverPos.y - TOUCH_GAP - tooltipSize.h
+    tooltipTop = clampY(above >= MARGIN ? above : hoverPos.y + TOUCH_GAP)
+    tooltipLeft = clampX(hoverPos.x - tooltipSize.w / 2)
+  } else {
+    const right = hoverPos.x + MOUSE_GAP
+    const below = hoverPos.y + MOUSE_GAP
+    tooltipLeft = clampX(right + tooltipSize.w + MARGIN <= viewportW ? right : hoverPos.x - MOUSE_GAP - tooltipSize.w)
+    tooltipTop = clampY(below + tooltipSize.h + MARGIN <= viewportH ? below : hoverPos.y - MOUSE_GAP - tooltipSize.h)
+  }
 
   return (
     <div
