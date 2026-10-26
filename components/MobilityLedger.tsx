@@ -44,20 +44,20 @@ export default function MobilityLedger({ branch, programs, countries }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-        <div className="flex gap-2 w-fit">
+      <div className="flex items-center gap-2">
+        <div className="flex gap-2 shrink-0">
           {(['investment', 'processing'] as SortKey[]).map((key) => (
             <Button key={key} onClick={() => setSort(key)} variant="chip" size="sm" active={sort === key}>
               {key === 'investment' ? 'By investment' : 'By speed'}
             </Button>
           ))}
         </div>
-        <div className="relative">
+        <div className="relative flex-1 min-w-0 sm:max-w-xs">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search country"
-            className="px-3 py-1.5 pr-9 text-sm bg-surface rounded-xl text-text placeholder:text-muted focus:outline-none"
+            className={`w-full py-1 pl-3 text-sm bg-surface rounded-xl text-text placeholder:text-muted focus:outline-none ${query ? 'pr-9' : 'pr-3'}`}
           />
           {query && (
             <Button
