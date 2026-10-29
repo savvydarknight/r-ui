@@ -1,11 +1,16 @@
 import type { Route, StatusCounts, TerritoriesFile } from './types'
 import { statusLabels, statusColors, statusBg } from './theme'
 import unscoredDestinationsData from '@/data/unscored-destinations.json'
+import demonymsData from '@/data/demonyms.json'
 
 // Destinations carried out of the territories section for display (map, destination list,
 // condition sheet) but never counted toward score, rank, or any visa-free/reach total: their
 // status as a destination is disputed rather than functional (see Palestine, Western Sahara).
 export const UNSCORED_DESTINATION_CODES = new Set((unscoredDestinationsData as TerritoriesFile).codes)
+
+export function demonym(code: string, fallback?: string): string {
+  return (demonymsData as Record<string, string>)[code] ?? fallback ?? code
+}
 
 export function normalizeSearch(s: string): string {
   return s

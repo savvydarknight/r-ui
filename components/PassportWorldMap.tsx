@@ -151,7 +151,6 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
           stayDisplay={sheetRoute.stayDisplay}
           travelAdvisory={sheetRoute.travelAdvisory}
           viaCode={mode === 'combined' ? sheetRoute.passport : undefined}
-          viaName={mode === 'combined' ? countries[sheetRoute.passport] : undefined}
           onClose={closeSheet}
         />
       )}

@@ -7,6 +7,7 @@ import StatusBadge from './StatusBadge'
 import FlagImg from './FlagImg'
 import ConditionText from './ConditionText'
 import Button from './Button'
+import { demonym } from '@/lib/utils'
 
 interface Props {
   options: PassportOption[]
@@ -126,7 +127,7 @@ export default function VisaCheckerFull({ options, countries }: Props) {
 
           <div className="flex flex-col sm:flex-row gap-2 pt-2">
             <Button href={`/passport/${passportCode}`} variant="secondary">
-              View {passportName} passport
+              View {demonym(passportCode, passportName)} passport
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Button>
             <Button href={`/country/${destCode}`} variant="secondary">

@@ -12,7 +12,7 @@ import {
   fetchReferences,
   fetchInvestmentPrograms,
 } from '@/lib/data'
-import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS, TERRITORY_NAME_TO_CODE, UNSCORED_DESTINATION_CODES } from '@/lib/utils'
+import { countRoutesByStatus, STATUS_LABELS, getContinent, CONTINENTS, TERRITORY_NAME_TO_CODE, UNSCORED_DESTINATION_CODES, demonym } from '@/lib/utils'
 import FlagImg from '@/components/FlagImg'
 import StatusBadge from '@/components/StatusBadge'
 import DestinationList from '@/components/DestinationList'
@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rank = rankings.find((r) => r.passport === code)
   const vf = visaFreeCounts[code] ?? 0
   return {
-    title: `${name} Passport — Rank ${rank?.rank ?? '?'} | Passe`,
-    description: `${name} passport holders can visit ${vf} countries visa-free. Rank ${rank?.rank ?? '?'}, mobility score ${rank ? Math.round(rank.score) : '?'}.`,
+    title: `${demonym(code, name)} Passport — Rank ${rank?.rank ?? '?'} | Passe`,
+    description: `${demonym(code, name)} passport holders can visit ${vf} countries visa-free. Rank ${rank?.rank ?? '?'}, mobility score ${rank ? Math.round(rank.score) : '?'}.`,
   }
 }
 
@@ -94,13 +94,13 @@ export default async function PassportDetailPage({ params }: Props) {
 
   const territoriesContent = (
     <>
-      <TerritoryNotes entries={territoryNotes} passportName={name} references={references} />
+      <TerritoryNotes entries={territoryNotes} passportName={demonym(code, name)} references={references} />
       {territoryRoutes.length > 0 && (
         <section className="space-y-4 pt-8 border-t border-border">
           <div>
             <h2 className="text-lg font-semibold text-text">Territories</h2>
             <p className="text-xs text-muted mt-1">
-              Visa requirements for {name} passport holders at territories with their own immigration authority.
+              Visa requirements for {demonym(code, name)} passport holders at territories with their own immigration authority.
             </p>
           </div>
           <DestinationList routes={territoryRoutes} countries={countries} mode="destination" references={{ [code]: references }} imageMode="flag" />

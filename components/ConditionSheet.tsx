@@ -6,6 +6,7 @@ import ConditionText from './ConditionText'
 import FlagImg from './FlagImg'
 import StatusBadge from './StatusBadge'
 import Button from './Button'
+import { demonym } from '@/lib/utils'
 import type { Route } from '@/lib/types'
 
 interface Props {
@@ -22,7 +23,6 @@ interface Props {
   stayDisplay?: string
   travelAdvisory?: string
   viaCode?: string
-  viaName?: string
   onClose: () => void
 }
 
@@ -30,7 +30,7 @@ const DISMISS_DISTANCE = 90
 const DISMISS_VELOCITY = 0.6
 const VELOCITY_WINDOW_MS = 80
 
-export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, display, stayDisplay, travelAdvisory, viaCode, viaName, onClose }: Props) {
+export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, display, stayDisplay, travelAdvisory, viaCode, onClose }: Props) {
   const [visible, setVisible] = useState(false)
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -174,7 +174,7 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
           )}
           {viaCode && (
             <p className="flex items-center gap-1.5 pb-3 text-xs text-muted">
-              Using your <FlagImg code={viaCode} size={12} className="rounded-sm" /> {viaName ?? viaCode} passport
+              Using your <FlagImg code={viaCode} size={12} className="rounded-sm" /> {demonym(viaCode)} passport
             </p>
           )}
           {!countryCode && travelAdvisory && (
