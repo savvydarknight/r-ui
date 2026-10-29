@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import type { CountryMap, Matrix, PassportOption } from '@/lib/types'
+import type { CountryMap, Matrix, PassportOption, Route } from '@/lib/types'
 import { STATUS_LABELS, STATUS_COLORS, UNSCORED_DESTINATION_CODES } from '@/lib/utils'
 import FlagImg from './FlagImg'
 import PassportSelect from './PassportSelect'
+import PassportWorldMap from './PassportWorldMap'
 import Button from './Button'
 
 interface Props {
@@ -71,6 +72,22 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
     return { totals, unlocks: unlockLists }
   }, [selected, matrix, countries])
 
+  const mapRoutes = useMemo(() => {
+    const homeSet = new Set(selected)
+    const best: Record<string, Route> = {}
+    selected.forEach((code) => {
+      Object.entries(matrix[code] ?? {}).forEach(([dest, arr]) => {
+        if (homeSet.has(dest) || UNSCORED_DESTINATION_CODES.has(dest)) return
+        const status = (arr[0] ?? 'vr') as Route['status']
+        const prev = best[dest]
+        if (!prev || (EASE[status] ?? 0) > (EASE[prev.status] ?? 0)) {
+          best[dest] = { passport: code, destination: dest, status, days: arr[1] ?? '' }
+        }
+      })
+    })
+    return Object.values(best)
+  }, [selected, matrix])
+
   const availableOptions = options.filter((o) => !selected.includes(o.code))
 
   function addPassport(code: string) {
@@ -113,6 +130,8 @@ export default function PassportCombinePanel({ baseCode, countries, options, mat
           </div>
         ))}
       </div>
+
+      <PassportWorldMap code={selected} routes={mapRoutes} countries={countries} mode="combined" />
 
       <div className="space-y-2">
         <h3 className="text-sm font-semibold text-text">Harness the power of global mobility</h3>

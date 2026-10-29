@@ -15,10 +15,10 @@ interface GeoData {
 
 interface Props {
   geo: GeoData
-  code: string
+  code: string | string[]
   byCode: Record<string, Route>
   countries: Record<string, string>
-  mode: 'destination' | 'passport'
+  mode: 'destination' | 'passport' | 'combined'
   activeCode: string | null
   onOpen: (code: string) => void
   onClose: () => void

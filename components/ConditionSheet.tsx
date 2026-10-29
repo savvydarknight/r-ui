@@ -21,6 +21,8 @@ interface Props {
   display?: string
   stayDisplay?: string
   travelAdvisory?: string
+  viaCode?: string
+  viaName?: string
   onClose: () => void
 }
 
@@ -28,7 +30,7 @@ const DISMISS_DISTANCE = 90
 const DISMISS_VELOCITY = 0.6
 const VELOCITY_WINDOW_MS = 80
 
-export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, display, stayDisplay, travelAdvisory, onClose }: Props) {
+export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnoteIds, references, countryCode, countryName, status, days, display, stayDisplay, travelAdvisory, viaCode, viaName, onClose }: Props) {
   const [visible, setVisible] = useState(false)
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -169,6 +171,11 @@ export default function ConditionSheet({ notes, sourceUrl, reciprocity, footnote
                 </span>
               )}
             </div>
+          )}
+          {viaCode && (
+            <p className="flex items-center gap-1.5 pb-3 text-xs text-muted">
+              Using your <FlagImg code={viaCode} size={12} className="rounded-sm" /> {viaName ?? viaCode} passport
+            </p>
           )}
           {!countryCode && travelAdvisory && (
             <span className="flex w-fit items-center rounded-full px-2 py-0.5 text-[11px] font-medium bg-black text-white mb-3">

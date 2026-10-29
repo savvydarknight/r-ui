@@ -21,10 +21,10 @@ interface GeoData {
 
 interface Props {
   geo: GeoData
-  code: string
+  code: string | string[]
   byCode: Record<string, Route>
   countries: Record<string, string>
-  mode: 'destination' | 'passport'
+  mode: 'destination' | 'passport' | 'combined'
   activeCode: string | null
   onOpen: (code: string) => void
   fill?: boolean
@@ -60,6 +60,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
   }, [hoverCode])
 
   const hoverRoute = hoverCode ? byCode[hoverCode] : null
+  const homes = new Set(Array.isArray(code) ? code : [code])
   const MARGIN = 8
   const MOUSE_GAP = 14
   const TOUCH_GAP = 64
@@ -94,7 +95,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
         onPointerLeave={() => setHoverCode(null)}
       >
         {geo.features.map((f) => {
-          const isHome = f.code === code
+          const isHome = homes.has(f.code)
           const isActive = f.code === activeCode
           const route = byCode[f.code]
           const fill = isHome
@@ -129,6 +130,11 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
           <span className="shrink-0"><FlagImg code={hoverCode} size={14} /></span>
           <span className="shrink-0 text-xs text-text font-medium">{countries[hoverCode] ?? hoverCode}</span>
           <span className="shrink-0"><StatusBadge status={hoverRoute.status} days={hoverRoute.days} label={hoverRoute.display} stayDisplay={hoverRoute.stayDisplay} /></span>
+          {mode === 'combined' && hoverRoute.status !== 'vr' && (
+            <span className="shrink-0 flex items-center gap-1 text-[11px] text-muted">
+              via <FlagImg code={hoverRoute.passport} size={12} /> {countries[hoverRoute.passport] ?? hoverRoute.passport}
+            </span>
+          )}
         </div>,
         document.body
       )}
@@ -136,7 +142,7 @@ export default function MapCanvas({ geo, code, byCode, countries, mode, activeCo
   )
 }
 
-export function MapLegend({ mode }: { mode: 'destination' | 'passport' }) {
+export function MapLegend({ mode }: { mode: 'destination' | 'passport' | 'combined' }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-2 pt-3 pb-1">
       {statusOrder.map((s) => (
@@ -147,7 +153,7 @@ export function MapLegend({ mode }: { mode: 'destination' | 'passport' }) {
       ))}
       <div className="flex items-center gap-1.5">
         <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: 'var(--accent)', opacity: 0.9 }} />
-        <span className="text-xs text-muted">{mode === 'destination' ? 'This passport' : 'This destination'}</span>
+        <span className="text-xs text-muted">{mode === 'destination' ? 'This passport' : mode === 'combined' ? 'Your passports' : 'This destination'}</span>
       </div>
     </div>
   )

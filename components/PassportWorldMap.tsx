@@ -19,12 +19,14 @@ interface GeoData {
 }
 
 interface Props {
-  code: string
+  code: string | string[]
   routes: Route[]
   countries: CountryMap
-  mode?: 'destination' | 'passport'
+  mode?: 'destination' | 'passport' | 'combined'
   references?: Record<string, string> | ReferencesMap
 }
+
+type RouteDetail = Route & { references: Record<string, string> }
 
 let geoCache: GeoData | null = null
 let geoPromise: Promise<GeoData> | null = null
@@ -44,6 +46,8 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
   const [sheetCode, setSheetCode] = useState<string | null>(null)
   const [activeCode, setActiveCode] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
+  const [detail, setDetail] = useState<RouteDetail | null>(null)
+  const detailToken = useRef(0)
   const activeClearTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
@@ -57,25 +61,52 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
   }, [])
 
   const byCode: Record<string, Route> = {}
-  for (const r of routes) byCode[mode === 'destination' ? r.destination : r.passport] = r
+  for (const r of routes) byCode[mode === 'passport' ? r.passport : r.destination] = r
 
   function resolveReferences(route: Route): Record<string, string> | undefined {
+    if (mode === 'combined') return detail?.references
     if (!references) return undefined
     return mode === 'passport' ? (references as ReferencesMap)[route.passport] : (references as Record<string, string>)
   }
 
-  function openSheet(c: string) {
+  async function openSheet(c: string) {
     if (activeClearTimer.current) clearTimeout(activeClearTimer.current)
     setActiveCode(c)
+    if (mode !== 'combined') {
+      setSheetCode(c)
+      return
+    }
+    const base = byCode[c]
+    if (!base) return
+    const token = ++detailToken.current
+    let next: RouteDetail = { ...base, references: {} }
+    try {
+      const res = await fetch(`/api/check?passport=${encodeURIComponent(base.passport)}&dest=${encodeURIComponent(c)}`)
+      const d = await res.json()
+      next = {
+        ...base,
+        notes: d.notes || undefined,
+        sourceUrl: d.sourceUrl || undefined,
+        reciprocity: d.reciprocity || undefined,
+        footnoteIds: d.footnoteIds || undefined,
+        display: d.display || undefined,
+        stayDisplay: d.stayDisplay || undefined,
+        travelAdvisory: d.travelAdvisory || undefined,
+        references: d.references ?? {},
+      }
+    } catch {}
+    if (token !== detailToken.current) return
+    setDetail(next)
     setSheetCode(c)
   }
 
   function closeSheet() {
+    detailToken.current++
     setSheetCode(null)
     activeClearTimer.current = setTimeout(() => setActiveCode(null), 100)
   }
 
-  const sheetRoute = sheetCode ? byCode[sheetCode] : null
+  const sheetRoute = sheetCode ? (mode === 'combined' ? detail : byCode[sheetCode]) : null
 
   if (!geo) {
     return <div className="aspect-[1600/780] rounded-xl border border-border bg-surface animate-pulse" />
@@ -119,6 +150,8 @@ export default function PassportWorldMap({ code, routes, countries, mode = 'dest
           display={sheetRoute.display}
           stayDisplay={sheetRoute.stayDisplay}
           travelAdvisory={sheetRoute.travelAdvisory}
+          viaCode={mode === 'combined' ? sheetRoute.passport : undefined}
+          viaName={mode === 'combined' ? countries[sheetRoute.passport] : undefined}
           onClose={closeSheet}
         />
       )}
